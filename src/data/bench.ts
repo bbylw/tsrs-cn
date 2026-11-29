@@ -464,8 +464,13 @@ export const CONFORMANCE = [
   },
 ];
 
-/** Recent releases (GitHub releases API, fetched 2026-11-24). */
+/** Recent releases (GitHub releases API, fetched 2026-11-29). */
 export const RELEASES = [
+  {
+    v: '7.1.0-beta.tsrs6',
+    date: '2026-11-29',
+    note: '多项性能大幅提升（多小项目冷 -b 提速 26%、type-fest 检查提速 29%、webpack 声明映射生成提速 44% 且峰值内存降 65%、--fast 深层依赖文件调度优化）；升级 Rust 1.100.1；tsrs-lint 支持 wasm32-wasip1 并透传类型检查诊断类别；修复一批路径、LSP 内存与 Windows 控制台窗口问题。',
+  },
   {
     v: '7.1.0-beta.tsrs5',
     date: '2026-11-23',
