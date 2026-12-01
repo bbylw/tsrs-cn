@@ -12,7 +12,7 @@ import { Contributing } from './pages/Contributing';
 import { Playground } from './pages/Playground';
 import { BenchDoc, ConsistencyDoc, WatchDoc } from './pages/Evidence';
 
-export const SYNC_DATE = '2026-11-29';
+export const SYNC_DATE = '2026-12-01';
 
 const blob = (path: string) => `https://github.com/oxc-project/tsrs/blob/main/${path}`;
 

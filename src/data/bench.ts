@@ -464,8 +464,13 @@ export const CONFORMANCE = [
   },
 ];
 
-/** Recent releases (GitHub releases API, fetched 2026-11-29). */
+/** Recent releases (GitHub releases API, fetched 2026-12-01). */
 export const RELEASES = [
+  {
+    v: '7.1.0-beta.tsrs7',
+    date: '2026-12-01',
+    note: '类型检查器通过就地联合交叉（in-place union intersection）将 lobehub 检查耗时降低 49–66%；基准测试目录新增 opencode-core、lobehub 与 sentry；集中修复 30 余项 tsrs-lint 规则边界问题（涵盖 prefer-optional-chain、no-unnecessary-condition、no-unnecessary-type-assertion、await-thenable、dot-notation、unbound-method 等）；完善 Linux PGO 发布保护并改为维护者审批分阶段发布。',
+  },
   {
     v: '7.1.0-beta.tsrs6',
     date: '2026-11-29',
