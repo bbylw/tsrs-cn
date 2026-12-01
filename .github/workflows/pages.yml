@@ -20,16 +20,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
         with:
-          bun-version: latest
+          node-version: 24
+          cache: pnpm
 
       - name: Install
-        run: bun install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       # tsrs has a native binary on linux-x64, so CI type-checks with the compiler the site is about.
       - name: Type-check with tsrs, then build
-        run: bun run build
+        run: pnpm run build
 
       - uses: actions/configure-pages@v6
 
