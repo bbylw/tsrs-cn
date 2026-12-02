@@ -38,7 +38,7 @@ export function Lint() {
       <H2 id="lint-typecheck">--type-check 的语义</H2>
       <p>
         <code>--type-check</code> 让同一次运行顺带报告编译器类型错误。
-        <strong>当前版本（7.1.0-beta.tsrs7）的语义是：只报告 Oxlint 选定用于 lint 的文件</strong>
+        <strong>当前版本（7.1.0-beta.tsrs8）的语义是：只报告 Oxlint 选定用于 lint 的文件</strong>
         ，与 tsgolint 一致——README 的原话是「Oxlint 不 lint 的文件不会被类型检查，
         因此请保留一次单独的 <code>tsrs --noEmit</code> 来检查整个 tsconfig
         program」。范围历史上调整过几次：

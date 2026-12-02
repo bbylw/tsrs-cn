@@ -109,9 +109,9 @@ export function Foot() {
 
           <div>
             <p className="num mb-3 text-[11px] tracking-wider text-ash uppercase">版本与构建</p>
-            <p className="num text-[13px] leading-relaxed text-fog">7.1.0-beta.tsrs7</p>
+            <p className="num text-[13px] leading-relaxed text-fog">7.1.0-beta.tsrs8</p>
             <p className="num mt-1 text-xs leading-relaxed text-ash">
-              2026-12-01 发布 · 2026-12-01 同步
+              2026-12-02 发布 · 2026-12-03 同步
             </p>
             <p className="num mt-3 text-xs leading-relaxed text-ash">
               本站由 Vite+ 构建 · 类型检查由 tsrs 完成

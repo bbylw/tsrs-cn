@@ -5,7 +5,7 @@ export function Status() {
     <>
       <H2 id="status-now">当前状态</H2>
       <p>
-        最新发布是 <strong>7.1.0-beta.tsrs7</strong>（2026-12-01）。TypeScript 对齐版本从{' '}
+        最新发布是 <strong>7.1.0-beta.tsrs8</strong>（2026-12-02）。TypeScript 对齐版本从{' '}
         <strong>7.1.0-beta.tsrs3</strong>（2026-11-18）起直接发布到 npm 的 <code>latest</code>{' '}
         标签， 取代 <code>0.25.0-ts7.1.0-beta</code> 成为默认安装；更早的 tsrs1 只到达
         crates.io，tsrs2 是首个 TypeScript 对齐版本的 npm 发布（当时仍在 <code>next</code> 通道）。
@@ -16,7 +16,7 @@ export function Status() {
         rows={[
           [
             'latest',
-            '7.1.0-beta.tsrs7',
+            '7.1.0-beta.tsrs8',
             'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里',
           ],
           ['next', '不再发布', '旧通道，主包最后指向 7.1.0-beta.tsrs2，tsrs3 起不再维护'],
@@ -25,7 +25,7 @@ export function Status() {
       <Callout kind="info">
         <p>
           <code>ci(release): publish npm packages to latest (#1014)</code> 于 2026-11-17
-          落地，随后发布的 tsrs3 直接进入 <code>latest</code>，tsrs4、tsrs5、tsrs6、tsrs7
+          落地，随后发布的 tsrs3 直接进入 <code>latest</code>，tsrs4、tsrs5、tsrs6、tsrs7、tsrs8
           跟进。需要确定版本时仍建议写精确 版本号，不要把标签走向写进脚本或文档断言里。
         </p>
       </Callout>
@@ -132,6 +132,11 @@ export function Status() {
             '7.1.0-beta.tsrs7',
             '2026-12-01',
             '类型检查器通过就地联合交叉将 lobehub 检查耗时降低 49–66%；基准测试目录新增 opencode-core、lobehub 与 sentry；集中修复 30 余项 tsrs-lint 规则边界问题；完善 Linux PGO 发布保护并改为维护者审批分阶段发布',
+          ],
+          [
+            '7.1.0-beta.tsrs8',
+            '2026-12-02',
+            '多项目 lint 提速（480-tsconfig monorepo 提速 5.6 倍，t3code-server 降耗 29%）；优化 export * 解析与不等枚举成员比较；修复 Linux arm64 39-bit 地址空间内核启动与 tsrs-wasm 内存模式 -b 增量编辑检测；集中修复 20 余项 tsrs-lint 规则边界问题',
           ],
         ]}
       />
