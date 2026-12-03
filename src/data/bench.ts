@@ -467,6 +467,11 @@ export const CONFORMANCE = [
 /** Recent releases (GitHub releases API, fetched 2026-12-03). */
 export const RELEASES = [
   {
+    v: '7.1.0-beta.tsrs9',
+    date: '2026-12-03',
+    note: '按机器核心数与项目规模自适应调整 -b --fast 的 builder 与 checker 数量；停止向 type-only export * 映射复制名称（type-only barrel CPU 降 5%、峰值 RSS 降 9%）；在同一次 lint 请求的多个 program 间共享模块解析缓存（1,160-tsconfig monorepo CPU 降 19%、wall 提速 1.13 倍）。',
+  },
+  {
     v: '7.1.0-beta.tsrs8',
     date: '2026-12-02',
     note: '多项目 lint 提速（480-tsconfig monorepo 提速 5.6 倍，t3code-server 降耗 29%）；优化 export * 解析（嵌套 barrel 指令数降 66%）并跳过不等枚举成员的可比性检查；修复 Linux arm64 39-bit 地址空间内核启动问题与 tsrs-wasm 内存模式 -b 增量编辑检测；集中修复 20 余项 tsrs-lint 规则边界问题（涵盖 no-deprecated、no-duplicate-type-constituents、no-base-to-string、consistent-return 等）。',
