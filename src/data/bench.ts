@@ -464,8 +464,13 @@ export const CONFORMANCE = [
   },
 ];
 
-/** Recent releases (GitHub releases API, fetched 2026-12-03). */
+/** Recent releases (GitHub releases API, fetched 2026-12-06). */
 export const RELEASES = [
+  {
+    v: '7.1.0-rc.1',
+    date: '2026-12-05',
+    note: '启用新版本号规则（与 TypeScript 主次版本对齐，补丁号归 tsrs），上游对齐推进至 TypeScript 7.1.1-rc（microsoft/TypeScript@752806420946，同步 200+ 上游提交）；多项类型检查器性能优化（lobehub 联合/交叉构建降 10.9%、模板字面量降 5.8%，sentry 已知属性查找降 7.4%，export * 缓存降 8.6% CPU，菱形接口链 48s → 0.1s）；Linux 下 lint 模式启用大页内存；默认匹配 tsgo 实例化计数与 TS2589，并不再跨 tsrs 构建复用 .tsbuildinfo。',
+  },
   {
     v: '7.1.0-beta.tsrs9',
     date: '2026-12-03',

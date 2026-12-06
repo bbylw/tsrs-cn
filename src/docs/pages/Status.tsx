@@ -1,11 +1,11 @@
-import { H2, Callout, CodeBlock, DocTable, Ext } from '../bits';
+import { H2, Callout, DocTable, Ext } from '../bits';
 
 export function Status() {
   return (
     <>
       <H2 id="status-now">当前状态</H2>
       <p>
-        最新发布是 <strong>7.1.0-beta.tsrs9</strong>（2026-12-03）。TypeScript 对齐版本从{' '}
+        最新发布是 <strong>7.1.0-rc.1</strong>（2026-12-05）。TypeScript 对齐版本从{' '}
         <strong>7.1.0-beta.tsrs3</strong>（2026-11-18）起直接发布到 npm 的 <code>latest</code>{' '}
         标签， 取代 <code>0.25.0-ts7.1.0-beta</code> 成为默认安装；更早的 tsrs1 只到达
         crates.io，tsrs2 是首个 TypeScript 对齐版本的 npm 发布（当时仍在 <code>next</code> 通道）。
@@ -14,11 +14,7 @@ export function Status() {
       <DocTable
         head={['npm 标签', '当前指向', '说明']}
         rows={[
-          [
-            'latest',
-            '7.1.0-beta.tsrs9',
-            'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里',
-          ],
+          ['latest', '7.1.0-rc.1', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
           ['next', '不再发布', '旧通道，主包最后指向 7.1.0-beta.tsrs2，tsrs3 起不再维护'],
         ]}
       />
@@ -26,7 +22,7 @@ export function Status() {
         <p>
           <code>ci(release): publish npm packages to latest (#1014)</code> 于 2026-11-17
           落地，随后发布的 tsrs3 直接进入 <code>latest</code>
-          ，tsrs4、tsrs5、tsrs6、tsrs7、tsrs8、tsrs9 跟进。需要确定版本时仍建议写精确
+          ，tsrs4–tsrs9 与 7.1.0-rc.1 跟进。需要确定版本时仍建议写精确
           版本号，不要把标签走向写进脚本或文档断言里。
         </p>
       </Callout>
@@ -38,36 +34,32 @@ export function Status() {
 
       <H2 id="status-versioning">版本号规则</H2>
       <p>
-        版本保留 TypeScript 的数字版本，并追加一个不补零的 tsrs 修订号作为 SemVer
-        预发布标识（#961）：
+        自 <code>7.1.0-rc.1</code>（#1258）起，tsrs 采用与 TypeScript 主次版本（major.minor）对齐、
+        补丁号（patch）归 tsrs 自行递增的新规则：在 TypeScript beta 或 RC 阶段追加数字计数（如{' '}
+        <code>7.1.0-rc.1</code>、<code>7.1.0-rc.2</code>）；待对应 TypeScript
+        次版本稳定后，首个版本为 <code>7.1.0</code>，后续无论是 tsrs 修复还是跟进 TypeScript
+        补丁版本都递增补丁号。由于 TypeScript 将 RC 编为 <code>X.Y.1-rc</code>、首个稳定版编为{' '}
+        <code>X.Y.2</code>，两者的补丁号会有所不同：
       </p>
       <DocTable
-        head={['TypeScript 参考版本', '首个 tsrs 发布', '下一个 tsrs 修复']}
+        head={['事件', 'TypeScript 参考版本', 'tsrs 发布版本']}
         rows={[
-          ['7.0.2', '7.0.2-tsrs1', '7.0.2-tsrs2'],
-          ['7.1.0', '7.1.0-tsrs1', '7.1.0-tsrs2'],
-          ['7.1.0-beta', '7.1.0-beta.tsrs1', '7.1.0-beta.tsrs2'],
-          ['7.1.0-dev.20261112', '7.1.0-alpha.20261112.tsrs1', '7.1.0-alpha.20261112.tsrs2'],
+          ['旧格式最后一个版本', '7.1.0-beta', '7.1.0-beta.tsrs9'],
+          ['TypeScript 7.1 RC', '7.1.1-rc', '7.1.0-rc.1'],
+          ['tsrs 修复', '7.1.1-rc', '7.1.0-rc.2'],
+          ['TypeScript 7.1 稳定版', '7.1.2', '7.1.0'],
+          ['tsrs 修复', '7.1.2', '7.1.1'],
+          ['跟进 TypeScript 补丁', '7.1.3', '7.1.2'],
+          ['TypeScript 7.2 beta', '7.2.0-beta', '7.2.0-beta.1'],
+          ['TypeScript 7.2 RC', '7.2.1-rc', '7.2.0-rc.1'],
+          ['TypeScript 7.2 稳定版', '7.2.2', '7.2.0'],
         ]}
       />
-      <CodeBlock
-        lang="text"
-        code="7.1.0-alpha.20261112.tsrs1 < 7.1.0-beta.tsrs1 < 7.1.0-tsrs1 < 7.1.0-tsrs2"
-      />
       <p>
-        同一上游版本出修复时递增修订号，换上游版本时重置为 1；nightly 的 <code>dev</code> 标签映射成{' '}
-        <code>alpha</code>，以便排在 beta、rc 与稳定版之前。SemVer 禁止数字段前导零，因此{' '}
-        <code>7.1.0-beta.0001</code> 无效；构建元数据 <code>+tsrs1</code>{' '}
-        也不能替代预发布标识，因为排序时会被忽略。
+        新规则取代了早先的 <code>7.1.0-beta.tsrsN</code> 格式（因 SemVer 将 <code>tsrsN</code>{' '}
+        按文本比较，<code>tsrs10</code> 会排在 <code>tsrs9</code> 之前）。精确的 TypeScript
+        兼容版本与源码提交仍可通过 <code>tsrs --version</code> 与 npm 元数据查看。
       </p>
-      <Callout kind="warn">
-        <p>
-          SemVer 把 <code>tsrsN</code> 当作文本比较，所以 <code>tsrs10</code> 排在{' '}
-          <code>tsrs9</code> 之前。 同一 TypeScript 版本上的连续修订只能从 <code>tsrs1</code> 走到{' '}
-          <code>tsrs9</code>，再往下就必须换一个 TypeScript 版本；发布检查会拒绝任何在 SemVer
-          上倒退的迁移（包括 <code>tsrs9</code> 到 <code>tsrs10</code>）。
-        </p>
-      </Callout>
 
       <H2 id="status-timeline">近期发布时间线</H2>
       <DocTable
@@ -144,12 +136,17 @@ export function Status() {
             '2026-12-03',
             '按机器核心数与项目规模自适应调整 -b --fast 的 builder 与 checker 数量；停止向 type-only export * 映射复制名称（type-only barrel CPU 降 5%、峰值 RSS 降 9%）；在同一次 lint 请求的多个 program 间共享模块解析缓存（1,160-tsconfig monorepo CPU 降 19%、wall 提速 1.13 倍）',
           ],
+          [
+            '7.1.0-rc.1',
+            '2026-12-05',
+            '启用新版本号规则（与 TypeScript 主次版本对齐，补丁号归 tsrs），上游推进至 TypeScript 7.1.1-rc（microsoft/TypeScript@752806420946，同步 200+ 上游提交）；多项类型检查器性能优化（lobehub 联合/交叉 -10.9%、模板字面量 -5.8%，sentry 已知属性查找 -7.4%，export * 缓存 -8.6% CPU，菱形接口链 48s → 0.1s）；Linux 下 lint 模式启用大页内存；默认匹配 tsgo 实例化计数与 TS2589，并不再跨 tsrs 构建复用 .tsbuildinfo',
+          ],
         ]}
       />
 
       <H2 id="status-evidence">一致性与证据</H2>
       <p>
-        目标是对 TypeScript 7.1 稳定版做到 100% 一致：以 <code>3e9236361fa9</code> 的 Go
+        目标是对 TypeScript 7.1 稳定版做到 100% 一致：以 <code>752806420946</code> 的 Go
         实现为规格， 诊断内容、顺序、文本或退出码的差异都算 bug。记录在案的 beta 验证匹配全部{' '}
         <strong>13,700</strong> 条错误基线、各 <strong>12,998</strong> 条 <code>.types</code> 与{' '}
         <code>.symbols</code> 基线、<strong>13,626</strong> 条 JavaScript/声明基线、

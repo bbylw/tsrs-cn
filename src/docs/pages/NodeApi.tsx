@@ -8,9 +8,9 @@ export function NodeApi() {
       <p>
         Node API 随主包一起发布，服务端是同一个 <code>tsrs</code> 二进制的 <code>--api</code> 模式。
         客户端代码来自 TypeScript 7 的 <code>packages/typescript</code>，按上游相同的子路径导出，
-        编译器与 SDK 都跟随 <code>3e9236361fa9</code>（TypeScript 7.1 beta）。
+        编译器与 SDK 都跟随 <code>752806420946</code>（TypeScript 7.1.1-rc）。
       </p>
-      <Cmd text="pnpm add -D tsrs@7.1.0-beta.tsrs9" />
+      <Cmd text="pnpm add -D tsrs@7.1.0-rc.1" />
       <p>
         <code>require("tsrs")</code> 导出 <code>version</code>、<code>typescriptVersion</code> 和{' '}
         <code>typescriptCommit</code>。

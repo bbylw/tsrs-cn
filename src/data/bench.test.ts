@@ -64,11 +64,11 @@ describe('bench data', () => {
     }
   });
 
-  it('carries six conformance evidence cards and thirteen releases', () => {
+  it('carries six conformance evidence cards and fourteen releases', () => {
     expect(CONFORMANCE).toHaveLength(6);
-    expect(RELEASES).toHaveLength(13);
-    expect(RELEASES[0].v).toBe('7.1.0-beta.tsrs9');
-    expect(RELEASES[1].v).toBe('7.1.0-beta.tsrs8');
+    expect(RELEASES).toHaveLength(14);
+    expect(RELEASES[0].v).toBe('7.1.0-rc.1');
+    expect(RELEASES[1].v).toBe('7.1.0-beta.tsrs9');
   });
 });
 
