@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import {
   CONFORMANCE,
   LINT_ROWS,
@@ -64,11 +64,11 @@ describe('bench data', () => {
     }
   });
 
-  it('carries six conformance evidence cards and fourteen releases', () => {
+  it('carries six conformance evidence cards and fifteen releases', () => {
     expect(CONFORMANCE).toHaveLength(6);
-    expect(RELEASES).toHaveLength(14);
-    expect(RELEASES[0].v).toBe('7.1.0-rc.1');
-    expect(RELEASES[1].v).toBe('7.1.0-beta.tsrs9');
+    expect(RELEASES).toHaveLength(15);
+    expect(RELEASES[0].v).toBe('7.1.0-rc.2');
+    expect(RELEASES[1].v).toBe('7.1.0-rc.1');
   });
 });
 

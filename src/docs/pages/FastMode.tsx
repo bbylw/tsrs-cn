@@ -36,13 +36,23 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
         <code>locality</code> 会覆盖预设并关闭 work stealing。
       </p>
 
-      <H2 id="fast-caches">三类额外缓存</H2>
+      <H2 id="fast-caches">额外缓存与跨 checker 共享</H2>
       <DocTable
-        head={['缓存', '默认', 'fast']}
+        head={['特性', '默认', 'fast']}
         rows={[
           ['union-front 缓存', '关闭', '开启'],
           ['indexed-access 缓存', '关闭', '开启'],
           ['inference-walk 缓存', '关闭', '开启'],
+          [
+            '联合标签索引与快速路径',
+            '逐成员求值，对齐 tsgo 实例化计数',
+            '分布式条件类型仅求值字面量标签可匹配的联合成员，并跳过无类型变量的上下文类型 const 检查等实例化',
+          ],
+          [
+            '跨 checker 共享结果（TSRS_SHARED_RESULTS）',
+            '关闭',
+            '一次性多 checker 编译（批量或增量，不含 watch、--build、LSP、API 与 lint）下共享未注解顶层变量的计算结果；TSRS_SHARED_RESULTS=0 可关闭',
+          ],
         ]}
       />
 
@@ -100,10 +110,11 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
       <H2 id="fast-side-effects">副作用</H2>
       <Callout kind="warn">
         <p>
-          fast 模式改动调度、checker
-          历史与惰性实例化，在已知的检查顺序、递归类型与实例化上限案例中可能增减诊断、
-          改变其位置或消息文本，并改变退出码；更多 checker 线程与缓存也可能抵消内存收益。
-          切换历史或惰性成员设置会让不兼容的 <code>.tsbuildinfo</code>{' '}
+          fast 模式改动调度、checker 历史、惰性实例化与跨 checker
+          共享结果，在已知的检查顺序、递归类型与实例化上限案例中可能增减诊断、
+          改变其位置或消息文本（例如因类型创建顺序变化影响联合打印顺序或深层嵌套递归截断），并改变退出码；更多
+          checker 线程与缓存也可能抵消内存收益。可通过 <code>TSRS_SHARED_RESULTS=0</code> 单独关闭跨
+          checker 共享。 切换历史或惰性成员设置会让不兼容的 <code>.tsbuildinfo</code>{' '}
           缓存失效，下一次增量编译或构建可能需要全新检查。
           需要与参考编译器逐字节对齐时请留在默认模式，或用 <code>--fast false</code>{' '}
           并清除单项覆盖。

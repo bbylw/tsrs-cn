@@ -232,7 +232,7 @@ export function Quickstart() {
             <h3 className="mb-3 text-lg font-semibold text-bone">先装上它</h3>
             <Cmd compact text={addCmd(pm)} />
             <p className="lead-pretty mt-4 text-sm leading-relaxed text-ash">
-              <code className="num text-molten">latest</code> 指向 7.1.0-rc.1。包本身只是入口，
+              <code className="num text-molten">latest</code> 指向 7.1.0-rc.2。包本身只是入口，
               二进制按平台分发：macOS arm64/x64、Linux x64/arm64（gnu 与 musl）、Windows
               x64/arm64，共八个原生包。无原生包平台用 <b className="text-fog">@tsrs/wasm</b> 兜底。
             </p>

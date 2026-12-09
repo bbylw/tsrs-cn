@@ -5,7 +5,7 @@ export function Status() {
     <>
       <H2 id="status-now">当前状态</H2>
       <p>
-        最新发布是 <strong>7.1.0-rc.1</strong>（2026-12-05）。TypeScript 对齐版本从{' '}
+        最新发布是 <strong>7.1.0-rc.2</strong>（2026-12-08）。TypeScript 对齐版本从{' '}
         <strong>7.1.0-beta.tsrs3</strong>（2026-11-18）起直接发布到 npm 的 <code>latest</code>{' '}
         标签， 取代 <code>0.25.0-ts7.1.0-beta</code> 成为默认安装；更早的 tsrs1 只到达
         crates.io，tsrs2 是首个 TypeScript 对齐版本的 npm 发布（当时仍在 <code>next</code> 通道）。
@@ -14,7 +14,7 @@ export function Status() {
       <DocTable
         head={['npm 标签', '当前指向', '说明']}
         rows={[
-          ['latest', '7.1.0-rc.1', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
+          ['latest', '7.1.0-rc.2', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
           ['next', '不再发布', '旧通道，主包最后指向 7.1.0-beta.tsrs2，tsrs3 起不再维护'],
         ]}
       />
@@ -22,7 +22,7 @@ export function Status() {
         <p>
           <code>ci(release): publish npm packages to latest (#1014)</code> 于 2026-11-17
           落地，随后发布的 tsrs3 直接进入 <code>latest</code>
-          ，tsrs4–tsrs9 与 7.1.0-rc.1 跟进。需要确定版本时仍建议写精确
+          ，tsrs4–tsrs9 与 7.1.0-rc.1–rc.2 跟进。需要确定版本时仍建议写精确
           版本号，不要把标签走向写进脚本或文档断言里。
         </p>
       </Callout>
@@ -140,6 +140,11 @@ export function Status() {
             '7.1.0-rc.1',
             '2026-12-05',
             '启用新版本号规则（与 TypeScript 主次版本对齐，补丁号归 tsrs），上游推进至 TypeScript 7.1.1-rc（microsoft/TypeScript@752806420946，同步 200+ 上游提交）；多项类型检查器性能优化（lobehub 联合/交叉 -10.9%、模板字面量 -5.8%，sentry 已知属性查找 -7.4%，export * 缓存 -8.6% CPU，菱形接口链 48s → 0.1s）；Linux 下 lint 模式启用大页内存；默认匹配 tsgo 实例化计数与 TS2589，并不再跨 tsrs 构建复用 .tsbuildinfo',
+          ],
+          [
+            '7.1.0-rc.2',
+            '2026-12-08',
+            '--fast 模式大幅提速：分布式条件类型按字面量标签索引联合、一次性多 checker 编译共享未注解顶层变量类型结果（TSRS_SHARED_RESULTS），16 核 arm64 下 t3code-server 提速约 1.7x、opencode 提速约 1.2x；默认模式在全部 22 个基准目录项目上匹配 tsgo 实例化计数；修复孤立代理字符崩溃、-b --watch 同时间戳 .d.ts 漏检与 createModuleResolver 路径选项，macOS kqueue 32k 目录移除 1.5s → 0.5s，SymbolLinkStore 使用窄 ID 与无帧快路径',
           ],
         ]}
       />

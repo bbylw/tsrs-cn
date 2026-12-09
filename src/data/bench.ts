@@ -464,8 +464,13 @@ export const CONFORMANCE = [
   },
 ];
 
-/** Recent releases (GitHub releases API, fetched 2026-12-06). */
+/** Recent releases (GitHub releases API, fetched 2026-12-09). */
 export const RELEASES = [
+  {
+    v: '7.1.0-rc.2',
+    date: '2026-12-08',
+    note: '--fast 模式大幅提速：分布式条件类型按字面量标签索引联合、一次性多 checker 编译共享未注解顶层变量类型结果（TSRS_SHARED_RESULTS），16 核 arm64 下 t3code-server 提速约 1.7 倍、opencode 提速约 1.2 倍；默认模式在全部 22 个基准目录项目上匹配 tsgo 实例化计数；修复孤立代理字符崩溃、-b --watch 同时间戳 .d.ts 漏检与 createModuleResolver 路径选项，macOS kqueue 32k 目录移除由 1.5s 降至 0.5s，SymbolLinkStore 使用窄 ID 与无帧快路径。',
+  },
   {
     v: '7.1.0-rc.1',
     date: '2026-12-05',
