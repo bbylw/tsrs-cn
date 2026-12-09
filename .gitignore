@@ -4,3 +4,4 @@ dist/
 .workbuddy/
 *.log
 .DS_Store
+.vitest/
