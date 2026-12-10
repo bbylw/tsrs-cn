@@ -49,6 +49,11 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
             '分布式条件类型仅求值字面量标签可匹配的联合成员，并跳过无类型变量的上下文类型 const 检查等实例化',
           ],
           [
+            '返回类型推断上限（TSRS_DEAD_RETURN_INFERENCE）',
+            '沿用 Go 完整遍历',
+            '从调用的上下文类型遍历到未引用任何调用类型参数的声明返回类型时无法推断出候选，100,000 步后停止并报告 TS2589（elysia 上 --fast 提速 42 倍）；TSRS_DEAD_RETURN_INFERENCE=0 可关闭',
+          ],
+          [
             '跨 checker 共享结果（TSRS_SHARED_RESULTS）',
             '关闭',
             '一次性多 checker 编译（批量或增量，不含 watch、--build、LSP、API 与 lint）下共享未注解顶层变量的计算结果；TSRS_SHARED_RESULTS=0 可关闭',

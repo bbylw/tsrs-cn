@@ -428,9 +428,10 @@ export const CONFORMANCE = [
   {
     id: 'fourslash',
     label: 'Fourslash',
-    big: '4,149',
-    unit: '/ 4,562 组通过 · 0 失败',
-    detail: '语言服务交互测试门槛：至少 4,149 个被 exercised 的组，且拒绝任何失败组。',
+    big: '4,215',
+    unit: '/ 4,623 组通过 · 0 失败',
+    detail:
+      '语言服务交互测试门槛：至少 4,215 个被 exercised 的组（其余 408 组为上游跳过），且拒绝任何失败组。',
   },
   {
     id: 'nodeapi',
@@ -464,8 +465,13 @@ export const CONFORMANCE = [
   },
 ];
 
-/** Recent releases (GitHub releases API, fetched 2026-12-09). */
+/** Recent releases (GitHub releases API, fetched 2026-12-10). */
 export const RELEASES = [
+  {
+    v: '7.1.0-rc.3',
+    date: '2026-12-10',
+    note: '类型检查与语言服务多处提速：深层类链按槽位读取继承成员（stablyai/orca 8 核快 26%）、交叉类型保留基约束（eslint-plugin-svelte 快 25–27%）、多项目 API/LSP 加载快 1–14% 且 CPU 降 6–38%、多项目 monorepo 打开文件快 12–23%；行为变更：resolveModuleName 解析失败时省略 resolvedModule 而非返回 null（与 tsgo 一致）；tsrs-lint 遇到 EAGAIN 重试 stdout 写入并同步 6 条 tsgolint 规则修复；Linux glibc 启用 BOLT lite 模式缩小二进制约 13 MB。',
+  },
   {
     v: '7.1.0-rc.2',
     date: '2026-12-08',

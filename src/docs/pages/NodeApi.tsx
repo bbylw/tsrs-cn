@@ -10,7 +10,7 @@ export function NodeApi() {
         客户端代码来自 TypeScript 7 的 <code>packages/typescript</code>，按上游相同的子路径导出，
         编译器与 SDK 都跟随 <code>752806420946</code>（TypeScript 7.1.1-rc）。
       </p>
-      <Cmd text="pnpm add -D tsrs@7.1.0-rc.2" />
+      <Cmd text="pnpm add -D tsrs@7.1.0-rc.3" />
       <p>
         <code>require("tsrs")</code> 导出 <code>version</code>、<code>typescriptVersion</code> 和{' '}
         <code>typescriptCommit</code>。
@@ -63,7 +63,9 @@ api.close();`}
         <li>
           <code>initialize</code> 响应里的 <code>caseSensitivity</code> 是 TypeScript
           的枚举；推断项目不带 <code>configFileName</code>；snapshot 的 program 与 transpile
-          请求接受原始编译器选项，相对路径按 API 服务进程当前目录解析。
+          请求接受原始编译器选项，相对路径按 API 服务进程当前目录解析；自 <code>7.1.0-rc.3</code>{' '}
+          起，<code>resolveModuleName</code> 解析失败时省略 <code>resolvedModule</code> 而非返回{' '}
+          <code>null</code>（与 tsgo 一致）。
         </li>
         <li>
           同步 generator 实例在 <code>API.batch</code> 调用之间只能使用一次，重复使用抛{' '}
