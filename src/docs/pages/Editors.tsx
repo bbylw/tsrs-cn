@@ -45,7 +45,7 @@ export function Editors() {
         在 <strong>Windows</strong> 上应指向原生平台包的根目录。把与 <code>tsrs</code>{' '}
         同版本的平台包加为直接可选依赖， 升级时两者保持同版本：
       </p>
-      <Cmd text="pnpm add -O --save-exact @tsrs/win32-x64@7.1.0-rc.3" />
+      <Cmd text="pnpm add -O --save-exact @tsrs/win32-x64@7.1.0-rc.4" />
       <CodeBlock
         lang="jsonc"
         code={`{
@@ -67,7 +67,8 @@ export function Editors() {
         <code>/Users/&lt;you&gt;/.tsrs-tsdk</code>）， 执行 “TypeScript 7: Restart
         Server”（或重载窗口），输出面板会显示它实际启动的可执行文件。 content mapper（
         <code>js/ts.contentMappers.enabled</code>）只在受信任的工作区里运行，与 <code>tsrs -p</code>
-        、<code>tsrs -b</code> 相同。
+        、<code>tsrs -b</code> 相同；自 <code>7.1.0-rc.4</code> 起，content mapper 的启动超时由 5
+        秒放宽至 10 秒（对齐 <code>microsoft/TypeScript#65901</code>）。
       </p>
 
       <H2 id="editors-neovim">Neovim（0.11+ 内置客户端）</H2>

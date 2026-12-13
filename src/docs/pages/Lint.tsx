@@ -38,7 +38,7 @@ export function Lint() {
       <H2 id="lint-typecheck">--type-check 的语义</H2>
       <p>
         <code>--type-check</code> 让同一次运行顺带报告编译器类型错误。
-        <strong>当前版本（7.1.0-rc.3）的语义是：只报告 Oxlint 选定用于 lint 的文件</strong>
+        <strong>当前版本（7.1.0-rc.4）的语义是：只报告 Oxlint 选定用于 lint 的文件</strong>
         ，与 tsgolint 一致——README 的原话是「Oxlint 不 lint 的文件不会被类型检查，
         因此请保留一次单独的 <code>tsrs --noEmit</code> 来检查整个 tsconfig
         program」。范围历史上调整过几次：
@@ -104,7 +104,10 @@ OXLINT_TSGOLINT_PATH="$PWD/target/debug/tsrs-lint" oxlint --type-aware`}
         <code>--runExternalCode</code> 或 <code>TSRS_LINT_RUN_EXTERNAL_CODE=1</code>。自 tsrs3
         起，headless 诊断直接序列化、不再构建中间 JSON 值树（#1011），
         <code>no-unsafe-enum-assignment</code>{' '}
-        在两个受约束类型共享原始包装类型时跳过递归的原型成员比较（#1012）。
+        在两个受约束类型共享原始包装类型时跳过递归的原型成员比较（#1012）。<code>7.1.0-rc.4</code>{' '}
+        起，多项目 lint 或设置 <code>RAYON_NUM_THREADS</code> 时仍遵守 tsconfig 的{' '}
+        <code>&quot;checkers&quot;</code> 上限（#1355），并修复了{' '}
+        <code>typescript/no-base-to-string</code> 在递归元组联合上的内存溢出（#1370）。
       </p>
 
       <H2 id="lint-bench">基准</H2>

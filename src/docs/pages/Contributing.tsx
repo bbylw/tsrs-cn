@@ -99,7 +99,9 @@ cargo test --locked                                               # 各 crate �
       <p>
         改动不能丢掉已通过测试：比较前后 <code>target/test-results/pass.txt</code>（
         <code>comm -23 &lt;(sort before.txt) &lt;(sort target/test-results/pass.txt)</code>{' '}
-        必须无输出）。套件覆盖不到的 bug，请在 <code>testdata/regressions/&lt;name&gt;/</code> 下加{' '}
+        必须无输出）。一致性运行器按字节比对基线，将 <code>testdata/known-differences.txt</code>{' '}
+        中可接受的差异记为 <code>known</code>，若原登记的预期差异已恢复一致则记为 <code>stale</code>
+        。 套件覆盖不到的 bug，请在 <code>testdata/regressions/&lt;name&gt;/</code> 下加{' '}
         <code>a.ts</code>、<code>tsconfig.json</code> 与 <code>expected.txt</code>
         ，并在该目录用钉住的参考二进制跑 <code>-p . --pretty false --singleThreaded</code>{' '}
         收集输出。Rust 测试只放在每个 crate 唯一的 <code>tests/integration/main.rs</code>，不要在{' '}

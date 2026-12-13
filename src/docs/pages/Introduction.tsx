@@ -24,8 +24,8 @@ export function Introduction() {
 
       <H2 id="intro-status">当前状态</H2>
       <p>
-        截至同步日期（2026-12-09），上游最新发布为 <code>7.1.0-rc.3</code>
-        （2026-12-05）。npm 的 <code>latest</code> 标签自 <code>7.1.0-beta.tsrs3</code>
+        截至同步日期（2026-12-13），上游最新发布为 <code>7.1.0-rc.4</code>
+        （2026-12-12）。npm 的 <code>latest</code> 标签自 <code>7.1.0-beta.tsrs3</code>
         （2026-11-18）起指向 TypeScript 对齐版本，取代 <code>0.25.0-ts7.1.0-beta</code>{' '}
         成为默认安装，旧的 <code>next</code> 通道不再发布。tsrs 目标 TypeScript <code>7.1</code>
         ，源码钉在 <code>microsoft/TypeScript@752806420946</code>（TypeScript 7.1.1-rc）。
@@ -55,12 +55,12 @@ export function Introduction() {
 
       <H2 id="intro-versioning">版本号语义简述</H2>
       <p>
-        版本号由「所支持的 TypeScript 版本 + 不补零的 tsrs 修订号」组成：针对{' '}
-        <code>7.1.0-beta</code> 的首个发布是 <code>7.1.0-beta.tsrs1</code>，下一个修复是{' '}
-        <code>7.1.0-beta.tsrs2</code>；若针对稳定的 <code>7.1.0</code> 则为 <code>7.1.0-tsrs1</code>
-        。这些都属于 SemVer 预发布版本，现在随 npm 的 <code>latest</code> 标签发布。完整规则与 坑（
-        <code>tsrs10</code> 按文本排序会小于 <code>tsrs9</code>）见{' '}
-        <a href="#/docs/status">状态与版本</a>。
+        自 <code>7.1.0-rc.1</code>（#1258）起，tsrs 采用与 TypeScript 主次版本（major.minor）对齐、
+        补丁号归 tsrs 自行递增的规则：在 TypeScript beta 或 RC 阶段追加数字计数（如{' '}
+        <code>7.1.0-rc.4</code>）；待对应 TypeScript 次版本稳定后，首个发布为 <code>7.1.0</code>
+        ，后续无论是 tsrs 修复还是跟进 TypeScript 补丁都递增补丁号。这取代了早先的{' '}
+        <code>7.1.0-beta.tsrsN</code> 格式（<code>tsrs10</code> 按文本排序会排在 <code>tsrs9</code>{' '}
+        之前）。完整对照表见 <a href="#/docs/status">状态与版本</a>。
       </p>
 
       <H2 id="intro-license">许可证与归属</H2>

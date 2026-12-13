@@ -33,15 +33,24 @@ pnpm exec tsrs --noEmit --fast
 
 ## 版本号
 
-版本号由「所支持的 TypeScript 版本 + 不补零的 tsrs 修订号」组成。针对 TypeScript `7.1.0-beta`，
-`7.1.0-beta.tsrs1` 是首个 tsrs 发布，`7.1.0-beta.tsrs2` 是下一个修复；稳定的 TypeScript `7.1.0`
-使用 `7.1.0-tsrs1`。
+`tsrs` 从其移植的 TypeScript 发布中取主次版本号（major.minor），将补丁号留给自己递增。
+在 TypeScript beta 或 RC 阶段，每次发布追加一个 tsrs 计数：`7.1.0-rc.1`，随后 `7.1.0-rc.2`。一旦该 TypeScript
+次版本进入稳定版，首个发布即为 `7.1.0`，之后无论是修复 tsrs 还是跟进 TypeScript 补丁都会递增补丁号。由于 TypeScript 将 RC 编为 `X.Y.1-rc`、将首个稳定版编为 `X.Y.2`，两者的补丁号会有所不同：
 
-SemVer 把 `tsrsN` 当作文本比较，所以 `tsrs10` 排在 `tsrs9` 之前；同一 TypeScript 版本上的连续修订
-需要换一个 TypeScript 版本。这些版本都是 tsrs 预发布版本（包括面向稳定版 TypeScript 的），
-自 `7.1.0-beta.tsrs3` 起发布在 npm 的 `latest` 标签（`pnpm add -D tsrs`）。
-编译器的 TypeScript 兼容版本与精确源码提交仍可通过 `tsrs --version` 与 npm 元数据单独获得。
-nightly 版本与发布排序见
+| 事件                  | TypeScript 对齐版本 | tsrs 发布版本      |
+| --------------------- | ------------------- | ------------------ |
+| 旧格式最后一个发布    | `7.1.0-beta`        | `7.1.0-beta.tsrs9` |
+| TypeScript 7.1 RC     | `7.1.1-rc`          | `7.1.0-rc.1`       |
+| tsrs 修复             | `7.1.1-rc`          | `7.1.0-rc.2`       |
+| TypeScript 7.1 稳定版 | `7.1.2`             | `7.1.0`            |
+| tsrs 修复             | `7.1.2`             | `7.1.1`            |
+| 跟进 TypeScript 补丁  | `7.1.3`             | `7.1.2`            |
+| TypeScript 7.2 beta   | `7.2.0-beta`        | `7.2.0-beta.1`     |
+| TypeScript 7.2 RC     | `7.2.1-rc`          | `7.2.0-rc.1`       |
+| TypeScript 7.2 稳定版 | `7.2.2`             | `7.2.0`            |
+
+正式发布推送到 npm 的 `latest` 标签，精确的 TypeScript 兼容版本与源码提交仍可通过 `tsrs --version` 与 npm 元数据查看。
+发布规则与尚未构建的规则部分见
 [版本与发布](https://github.com/oxc-project/tsrs/blob/main/docs/RELEASING_CRATES.md#versioning)。
 
 ## fast 模式

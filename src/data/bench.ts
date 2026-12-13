@@ -465,8 +465,13 @@ export const CONFORMANCE = [
   },
 ];
 
-/** Recent releases (GitHub releases API, fetched 2026-12-10). */
+/** Recent releases (GitHub releases API, fetched 2026-12-13). */
 export const RELEASES = [
+  {
+    v: '7.1.0-rc.4',
+    date: '2026-12-12',
+    note: '默认模式与冷增量 --noEmit 同样释放已完成叶子文件（vscode 峰值内存降 14–15%、t3code-server 降约 5%），模块解析结构瘦身与 watch checker 区域复用再降峰值内存（t3code-server watch 降 8%）；默认模式启用推理遍历缓存（TSRS_INFER_MEMO，8 核下 solid 快 25%、directus 快 13%、vscode 快 6%）并直接应用条件类型 mapper，--fast 新增 keyof/重映射稳态缓存（mikro-orm 提速 1.6 倍）与 10 万步无进展返回类型推断上限（elysia 8.5s → 0.2s），vitest expect() CPU 降 9%，修复不可达 finally 指数级耗时；多项目 API 快照构建快 16% 且可一次打开 kibana 全部 1,610 个项目，修复 LSP OwnerCache panic、非配对代理字符、--watch 首次双重建与 -b --watch 同时间戳漏检，tsrs-lint 修复 no-base-to-string 递归元组 OOM 并遵守 tsconfig checkers 上限；一致性测试改按字节比对并以 testdata/known-differences.txt 登记已知差异。',
+  },
   {
     v: '7.1.0-rc.3',
     date: '2026-12-10',

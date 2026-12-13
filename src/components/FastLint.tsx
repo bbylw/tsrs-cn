@@ -7,8 +7,12 @@ const PRESET_ROWS: { what: string; def: string; fast: string }[] = [
   { what: 'checker 数量', def: '固定 4 个', fast: '自适应 · 每核一个 · 上限 32' },
   { what: '文件分配', def: 'Go 分配顺序', fast: '目录局部性 + work stealing' },
   { what: 'checker 历史', def: 'Go 历史', fast: '规范化历史' },
-  { what: '类型成员', def: 'eager', fast: '惰性解析与实例化' },
-  { what: '额外缓存', def: '无', fast: 'union-front · indexed-access · inference-walk' },
+  { what: '类型成员', def: '参考布局（类/接口/元组按需）', fast: '叠加惰性 keyof 与快捷路径' },
+  {
+    what: '额外缓存',
+    def: 'inference-walk（两模式均开）',
+    fast: '叠加 union-front · indexed-access · keyof 等',
+  },
   { what: '.d.ts 解析', def: 'eager', fast: '惰性（需 skipLibCheck / noCheck）' },
 ];
 
@@ -35,7 +39,7 @@ export function FastLint() {
           lead={
             <>
               0.20.0 起默认模式刻意保持 TypeScript 的行为；加一个 --fast（或 TSRS_FAST=1），自适应
-              checker、局部性调度、三类缓存与惰性成员全部打开。同一个引擎还接上了 Oxlint：type-aware
+              checker、局部性调度、额外缓存与惰性成员全部打开。同一个引擎还接上了 Oxlint：type-aware
               lint 与类型检查，一次运行做完。
             </>
           }

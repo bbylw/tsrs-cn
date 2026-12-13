@@ -42,7 +42,16 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
         rows={[
           ['union-front 缓存', '关闭', '开启'],
           ['indexed-access 缓存', '关闭', '开启'],
-          ['inference-walk 缓存', '关闭', '开启'],
+          [
+            'inference-walk 缓存（TSRS_INFER_MEMO）',
+            '开启（仅跳过不创建类型/无副作用的遍历，行为不变）',
+            '开启',
+          ],
+          [
+            'keyof 与重映射稳态缓存',
+            '关闭',
+            '开启（缓存映射/联合类型 keyof、重映射泛型检查与成员解析顶层别名实例化；mikro-orm 16 核提速 1.6 倍）',
+          ],
           [
             '联合标签索引与快速路径',
             '逐成员求值，对齐 tsgo 实例化计数',
@@ -64,9 +73,12 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
       <H2 id="fast-memory">内存优化</H2>
       <ul>
         <li>
-          <strong>惰性类型成员</strong>：类型成员的解析与实例化改为惰性，覆盖元组、条件/推理 mapper
-          以及属性缓存优化； <code>--noLazyMembers</code> 或 <code>TSRS_LAZY_MEMBERS=0</code> 可在
-          fast 模式下单独关掉。
+          <strong>惰性类型成员</strong>
+          ：默认模式已使用参考实现的成员布局（类、接口与元组按需实例化）并直接应用条件类型
+          mapper（可用 <code>TSRS_LAZY_COND_MAPPER=0</code> 关闭对比）；<code>--fast</code>{' '}
+          进一步开启惰性 <code>keyof</code> 映射成员以及推理 mapper 与元组字面量索引快捷路径，{' '}
+          <code>--noLazyMembers</code> 或 <code>TSRS_LAZY_MEMBERS=0</code> 可在 fast
+          模式下单独关掉。
         </li>
         <li>
           <strong>
@@ -78,10 +90,15 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
           单独控制，watch、LSP 与 API 模式不可用。
         </li>
         <li>
-          <strong>释放已完成的叶子文件</strong>：条件较严格——需要带压缩指针的 Unix
-          构建、规范化历史，且是非增量、非 watch、 不输出声明、未加 <code>--explainFiles</code> 的{' '}
-          <code>--noEmit</code> 运行；加载文件前算出的 checker 上界须不超过 16，
-          之后因项目小而降计数并不启用它。<code>TSRS_FREE_LEAVES=1</code> 只绕过这个数量上限。
+          <strong>释放已完成的叶子文件</strong>：已在<strong>默认与 fast 两种模式</strong>
+          下对符合条件的一次性 <code>--noEmit</code> 运行启用——需要带压缩指针的 Unix
+          构建、不输出声明、未加 <code>--explainFiles</code>，且加载文件前算出的 checker 上界不超过
+          16（之后因项目小而降计数并不启用它；
+          <code>TSRS_FREE_LEAVES=1</code> 只绕过这个数量上限，<code>TSRS_FREE_LEAVES=0</code>{' '}
+          可关闭）。
+          <strong>默认模式</strong>还会在尚无 <code>.tsbuildinfo</code> 的冷{' '}
+          <code>--incremental --noEmit</code> 检查中释放干净的叶子文件（vscode 非增量峰值降
+          14%、冷增量降 15%，t3code-server 降 3.5%–7%，释放页以 4 MiB 为批次归还系统）。
         </li>
         <li>
           另有显式内存目标 <code>--fast --maxMemory &lt;size&gt;</code>：超过后用一个新 checker

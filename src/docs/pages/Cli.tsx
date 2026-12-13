@@ -5,11 +5,11 @@ export function Cli() {
     <>
       <H2 id="cli-basic">基本用法</H2>
       <p>
-        安装 7.1.0-rc.3 后，用它取代 <code>tsc</code>：
+        安装 7.1.0-rc.4 后，用它取代 <code>tsc</code>：
       </p>
       <CodeBlock
         lang="sh"
-        code={`pnpm add -D tsrs@7.1.0-rc.3
+        code={`pnpm add -D tsrs@7.1.0-rc.4
 pnpm exec tsrs -p path/to/project           # 编译
 pnpm exec tsrs -p path/to/project --noEmit  # 只做类型检查
 pnpm exec tsrs -p path/to/project --fast    # 启用 tsrs 的性能模式
@@ -50,11 +50,20 @@ pnpm exec tsrs --version`}
           退出。
         </li>
       </ul>
+      <p>
+        自 <code>7.1.0-rc.4</code> 起，<code>-b --watch</code>{' '}
+        不再漏掉保持相同修改时间（mtime）的编辑：mtime
+        未变且无事件点名该文件时直接复用已解析结果、免去重新读取，否则仅在文本实际变化时重新解析；
+        <code>--watch</code> 在首次输出就绪行后的保存只触发一次重建，watch 模式下的 checker
+        区域也会复用已释放的内存块。
+      </p>
 
       <H2 id="cli-fast-table">性能选项：默认 vs fast 预设</H2>
       <p>
-        7.1.0-rc.3 的默认值就是被钉住的 TypeScript 的四 checker、文件分配与 checker 历史，成员 eager
-        实例化； 保持行为不变的内部优化（控制流记忆化、并行解析）在两种模式下都启用。
+        7.1.0-rc.4 的默认值就是被钉住的 TypeScript 的四 checker、文件分配与 checker
+        历史，类型成员沿用参考布局按需实例化； 保持行为不变的内部优化（控制流记忆化、inference-walk
+        缓存、直接应用条件类型 mapper、并行解析，以及符合条件的 <code>--noEmit</code>{' '}
+        叶子文件释放）在两种模式下都启用。
         <code>--fast</code> 或 <code>TSRS_FAST=1</code> 为编译、watch 与 <code>--build</code>{' '}
         开启预设：
       </p>
@@ -75,16 +84,34 @@ pnpm exec tsrs --version`}
           ['Checker 历史', 'Go 的行为', '对选定的历史依赖案例做规范化处理'],
           [
             '额外 checker 缓存',
-            'union-front、indexed-access、inference-walk 缓存关闭',
-            '上述三个缓存开启',
+            'union-front、indexed-access 关闭（inference-walk 缓存两种模式均开，仅跳过无副作用遍历）',
+            '开启 union-front、indexed-access，以及 keyof/重映射类型检查与成员解析顶层别名实例化的稳态缓存；跳过部分无必要实例化',
           ],
-          ['类型成员', 'eager', '惰性解析与实例化，含元组、条件/推理 mapper 与属性缓存优化'],
+          [
+            '返回类型推断',
+            '沿用 Go 完整遍历',
+            '返回类型未引用调用类型参数时最多 100,000 步后报 TS2589（TSRS_DEAD_RETURN_INFERENCE=0 可关）',
+          ],
+          [
+            '跨 checker 共享结果',
+            '关闭',
+            '一次性多 checker 编译共享未注解顶层变量类型结果（TSRS_SHARED_RESULTS=0 可关）',
+          ],
+          [
+            '类型成员',
+            '沿用参考布局：类、接口与元组按需实例化，条件类型直接应用 mapper',
+            '同左，叠加惰性 keyof 映射成员以及推理 mapper 与元组字面量索引快捷路径',
+          ],
           [
             '声明解析',
             'eager',
             '在批量/增量编译以及跳过声明检查的非 watch 构建中惰性解析 .d.ts 成员',
           ],
-          ['已完成的叶子文件', '保留', '在符合条件的非增量、非 watch 的 --noEmit 运行中释放'],
+          [
+            '已完成的叶子文件',
+            '在符合条件的一次性 --noEmit 运行中释放，含冷 --incremental 检查（TSRS_FREE_LEAVES=0 可关）',
+            '在符合条件的非增量一次性 --noEmit 运行中释放',
+          ],
         ]}
       />
       <p>
@@ -104,8 +131,9 @@ pnpm exec tsrs --version`}
           <strong>增减诊断、改变位置或消息文本，并改变退出码</strong>。
         </li>
         <li>
-          fast 模式通过惰性类型成员、惰性声明解析与释放叶子文件降低内存；更多的 checker
-          线程与缓存可能抵消这部分收益， 整体速度与峰值内存取决于工作负载。
+          fast 模式通过惰性类型成员与惰性声明解析降低内存（已完成叶子文件释放已在默认与 fast
+          两种模式下启用）；更多的 checker 线程与缓存可能抵消这部分收益，
+          整体速度与峰值内存取决于工作负载。
         </li>
         <li>
           类型、符号与实例化计数器反映的工作量不同：work stealing

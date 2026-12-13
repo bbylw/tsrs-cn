@@ -5,7 +5,7 @@ export function Status() {
     <>
       <H2 id="status-now">当前状态</H2>
       <p>
-        最新发布是 <strong>7.1.0-rc.3</strong>（2026-12-10）。TypeScript 对齐版本从{' '}
+        最新发布是 <strong>7.1.0-rc.4</strong>（2026-12-12）。TypeScript 对齐版本从{' '}
         <strong>7.1.0-beta.tsrs3</strong>（2026-11-18）起直接发布到 npm 的 <code>latest</code>{' '}
         标签， 取代 <code>0.25.0-ts7.1.0-beta</code> 成为默认安装；更早的 tsrs1 只到达
         crates.io，tsrs2 是首个 TypeScript 对齐版本的 npm 发布（当时仍在 <code>next</code> 通道）。
@@ -14,7 +14,7 @@ export function Status() {
       <DocTable
         head={['npm 标签', '当前指向', '说明']}
         rows={[
-          ['latest', '7.1.0-rc.3', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
+          ['latest', '7.1.0-rc.4', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
           ['next', '不再发布', '旧通道，主包最后指向 7.1.0-beta.tsrs2，tsrs3 起不再维护'],
         ]}
       />
@@ -22,7 +22,7 @@ export function Status() {
         <p>
           <code>ci(release): publish npm packages to latest (#1014)</code> 于 2026-11-17
           落地，随后发布的 tsrs3 直接进入 <code>latest</code>
-          ，tsrs4–tsrs9 与 7.1.0-rc.1–rc.3 跟进。需要确定版本时仍建议写精确
+          ，tsrs4–tsrs9 与 7.1.0-rc.1–rc.4 跟进。需要确定版本时仍建议写精确
           版本号，不要把标签走向写进脚本或文档断言里。
         </p>
       </Callout>
@@ -151,6 +151,11 @@ export function Status() {
             '2026-12-10',
             '类型检查与语言服务多处提速：深层类链按槽位读取继承成员（stablyai/orca 8 核快 26%）、交叉类型保留基约束（eslint-plugin-svelte 快 25–27%）、多项目 API/LSP 加载快 1–14% 且 CPU 降 6–38%、多项目 monorepo 打开文件快 12–23%；行为变更：resolveModuleName 解析失败时省略 resolvedModule 而非返回 null（与 tsgo 一致）；tsrs-lint 遇到 EAGAIN 重试 stdout 写入并同步 6 条 tsgolint 规则修复；Go tsc/tsbuild 场景回放成为 CI 门禁，Fourslash 门限提升至 4,215 / 4,623；Linux glibc 启用 BOLT lite 模式缩小二进制约 13 MB',
           ],
+          [
+            '7.1.0-rc.4',
+            '2026-12-12',
+            '默认模式与冷增量 --noEmit 同样释放已完成叶子文件（vscode 峰值降 14–15%、t3code-server 降约 5%），模块解析结果与纳入原因瘦身（vscode 再省 31 MiB）且 --watch checker 区域复用释放块（t3code-server watch 降 8%）；默认模式启用推理遍历缓存（8 核下 solid 快 25%、directus 快 13%、vscode 快 6%）并直接应用条件类型 mapper，--fast 新增 keyof/重映射稳态缓存（mikro-orm 16 核快 1.6 倍）与 10 万步无进展返回类型推断上限（elysia 8.5s → 0.2s），vitest expect() CPU 降 9%，修复不可达 finally 指数级耗时；多项目 API 快照构建快 16% 且可一次打开 kibana 全部 1,610 个项目，content mapper 超时增至 10 秒，修复 LSP OwnerCache panic、非配对代理字符、--watch 首次双重建、-b --watch 同 mtime 漏检与 tsrs-lint no-base-to-string 递归元组 OOM；一致性测试改按字节比对并以 testdata/known-differences.txt 登记已知差异',
+          ],
         ]}
       />
 
@@ -163,7 +168,11 @@ export function Status() {
         <strong>149</strong> 条 JavaScript map 与 <strong>156</strong> 条 source map 记录，且在 Go
         历史与规范化历史两种模式下都成立； Fourslash 门限要求至少 4,215
         个被执行的分组且不接受任何失败分组（4,215 / 4,623，其余 408 组为上游跳过）。 确定性对比覆盖
-        19 个基准项目的 456 组比较。上游质量门还包含 1,000 个热门仓库的对照运行。
+        19 个基准项目的 456 组比较。上游质量门还包含 1,000 个热门仓库的对照运行。自{' '}
+        <code>7.1.0-rc.4</code> 起，<code>tsrs-test</code>{' '}
+        改按字节逐一比对参考基线，并将已登记的已知差异（含{' '}
+        <code>regexInvalidUtf8WithUnicodeFlag</code> 及两项 fast 模式 work-stealing
+        检查顺序敏感案例）收录在 <code>testdata/known-differences.txt</code>。
       </p>
 
       <H2 id="status-gaps">已知限制入口</H2>
