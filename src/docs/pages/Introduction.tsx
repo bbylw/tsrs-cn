@@ -24,7 +24,7 @@ export function Introduction() {
 
       <H2 id="intro-status">当前状态</H2>
       <p>
-        截至同步日期（2026-12-13），上游最新发布为 <code>7.1.0-rc.4</code>
+        截至同步日期（2026-12-16），上游最新发布为 <code>7.1.0-rc.5</code>
         （2026-12-12）。npm 的 <code>latest</code> 标签自 <code>7.1.0-beta.tsrs3</code>
         （2026-11-18）起指向 TypeScript 对齐版本，取代 <code>0.25.0-ts7.1.0-beta</code>{' '}
         成为默认安装，旧的 <code>next</code> 通道不再发布。tsrs 目标 TypeScript <code>7.1</code>
@@ -57,7 +57,7 @@ export function Introduction() {
       <p>
         自 <code>7.1.0-rc.1</code>（#1258）起，tsrs 采用与 TypeScript 主次版本（major.minor）对齐、
         补丁号归 tsrs 自行递增的规则：在 TypeScript beta 或 RC 阶段追加数字计数（如{' '}
-        <code>7.1.0-rc.4</code>）；待对应 TypeScript 次版本稳定后，首个发布为 <code>7.1.0</code>
+        <code>7.1.0-rc.5</code>）；待对应 TypeScript 次版本稳定后，首个发布为 <code>7.1.0</code>
         ，后续无论是 tsrs 修复还是跟进 TypeScript 补丁都递增补丁号。这取代了早先的{' '}
         <code>7.1.0-beta.tsrsN</code> 格式（<code>tsrs10</code> 按文本排序会排在 <code>tsrs9</code>{' '}
         之前）。完整对照表见 <a href="#/docs/status">状态与版本</a>。

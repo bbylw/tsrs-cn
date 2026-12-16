@@ -5,7 +5,7 @@ export function Status() {
     <>
       <H2 id="status-now">当前状态</H2>
       <p>
-        最新发布是 <strong>7.1.0-rc.4</strong>（2026-12-12）。TypeScript 对齐版本从{' '}
+        最新发布是 <strong>7.1.0-rc.5</strong>（2026-12-15）。TypeScript 对齐版本从{' '}
         <strong>7.1.0-beta.tsrs3</strong>（2026-11-18）起直接发布到 npm 的 <code>latest</code>{' '}
         标签， 取代 <code>0.25.0-ts7.1.0-beta</code> 成为默认安装；更早的 tsrs1 只到达
         crates.io，tsrs2 是首个 TypeScript 对齐版本的 npm 发布（当时仍在 <code>next</code> 通道）。
@@ -14,7 +14,7 @@ export function Status() {
       <DocTable
         head={['npm 标签', '当前指向', '说明']}
         rows={[
-          ['latest', '7.1.0-rc.4', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
+          ['latest', '7.1.0-rc.5', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
           ['next', '不再发布', '旧通道，主包最后指向 7.1.0-beta.tsrs2，tsrs3 起不再维护'],
         ]}
       />
@@ -22,7 +22,7 @@ export function Status() {
         <p>
           <code>ci(release): publish npm packages to latest (#1014)</code> 于 2026-11-17
           落地，随后发布的 tsrs3 直接进入 <code>latest</code>
-          ，tsrs4–tsrs9 与 7.1.0-rc.1–rc.4 跟进。需要确定版本时仍建议写精确
+          ，tsrs4–tsrs9 与 7.1.0-rc.1–rc.5 跟进。需要确定版本时仍建议写精确
           版本号，不要把标签走向写进脚本或文档断言里。
         </p>
       </Callout>
@@ -155,6 +155,11 @@ export function Status() {
             '7.1.0-rc.4',
             '2026-12-12',
             '默认模式与冷增量 --noEmit 同样释放已完成叶子文件（vscode 峰值降 14–15%、t3code-server 降约 5%），模块解析结果与纳入原因瘦身（vscode 再省 31 MiB）且 --watch checker 区域复用释放块（t3code-server watch 降 8%）；默认模式启用推理遍历缓存（8 核下 solid 快 25%、directus 快 13%、vscode 快 6%）并直接应用条件类型 mapper，--fast 新增 keyof/重映射稳态缓存（mikro-orm 16 核快 1.6 倍）与 10 万步无进展返回类型推断上限（elysia 8.5s → 0.2s），vitest expect() CPU 降 9%，修复不可达 finally 指数级耗时；多项目 API 快照构建快 16% 且可一次打开 kibana 全部 1,610 个项目，content mapper 超时增至 10 秒，修复 LSP OwnerCache panic、非配对代理字符、--watch 首次双重建、-b --watch 同 mtime 漏检与 tsrs-lint no-base-to-string 递归元组 OOM；一致性测试改按字节比对并以 testdata/known-differences.txt 登记已知差异',
+          ],
+          [
+            '7.1.0-rc.5',
+            '2026-12-15',
+            '--fast 跨 checker 复用顶层函数、类方法与 getter 的推断返回类型（#1365），并修复复用缓存结果时偶发遗漏跨文件错误或误报未用 @ts-expect-error 的问题（#1371）；tsrs-lint 与 tsrs --lint 在规则运行完成后释放未引用叶子文件语法树（vscode 峰值内存降 11.73–12.75%，16 线程以上默认关闭，#1411），并为仅通过 compilerOptions.types 引入的 .d.ts 文件改用项目 tsconfig 以消除排除 DOM 时的误报 TS2403（#1401）',
           ],
         ]}
       />

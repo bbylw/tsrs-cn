@@ -465,8 +465,13 @@ export const CONFORMANCE = [
   },
 ];
 
-/** Recent releases (GitHub releases API, fetched 2026-12-13). */
+/** Recent releases (GitHub releases API, fetched 2026-12-16). */
 export const RELEASES = [
+  {
+    v: '7.1.0-rc.5',
+    date: '2026-12-15',
+    note: '--fast 跨 checker 复用推断返回类型（顶层函数、类方法与 getter）并修复复用缓存结果时偶发遗漏跨文件错误或误报未用 @ts-expect-error 的问题（#1365、#1371）；tsrs-lint / tsrs --lint 在规则运行完成后释放未引用叶子文件语法树（vscode 峰值内存降 11.73–12.75%，16 线程以上默认关闭，#1411），并为仅通过 compilerOptions.types 引入的 .d.ts 文件改用项目 tsconfig 以消除排除 DOM 时的误报 TS2403（#1401）。',
+  },
   {
     v: '7.1.0-rc.4',
     date: '2026-12-12',
