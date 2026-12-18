@@ -5,7 +5,7 @@ export function Status() {
     <>
       <H2 id="status-now">当前状态</H2>
       <p>
-        最新发布是 <strong>7.1.0-rc.5</strong>（2026-12-15）。TypeScript 对齐版本从{' '}
+        最新发布是 <strong>7.1.0</strong>（2026-12-18）。TypeScript 对齐版本从{' '}
         <strong>7.1.0-beta.tsrs3</strong>（2026-11-18）起直接发布到 npm 的 <code>latest</code>{' '}
         标签， 取代 <code>0.25.0-ts7.1.0-beta</code> 成为默认安装；更早的 tsrs1 只到达
         crates.io，tsrs2 是首个 TypeScript 对齐版本的 npm 发布（当时仍在 <code>next</code> 通道）。
@@ -14,7 +14,7 @@ export function Status() {
       <DocTable
         head={['npm 标签', '当前指向', '说明']}
         rows={[
-          ['latest', '7.1.0-rc.5', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
+          ['latest', '7.1.0', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
           ['next', '不再发布', '旧通道，主包最后指向 7.1.0-beta.tsrs2，tsrs3 起不再维护'],
         ]}
       />
@@ -22,7 +22,7 @@ export function Status() {
         <p>
           <code>ci(release): publish npm packages to latest (#1014)</code> 于 2026-11-17
           落地，随后发布的 tsrs3 直接进入 <code>latest</code>
-          ，tsrs4–tsrs9 与 7.1.0-rc.1–rc.5 跟进。需要确定版本时仍建议写精确
+          ，tsrs4–tsrs9、7.1.0-rc.1–rc.5 与 7.1.0 跟进。需要确定版本时仍建议写精确
           版本号，不要把标签走向写进脚本或文档断言里。
         </p>
       </Callout>
@@ -161,18 +161,24 @@ export function Status() {
             '2026-12-15',
             '--fast 跨 checker 复用顶层函数、类方法与 getter 的推断返回类型（#1365），并修复复用缓存结果时偶发遗漏跨文件错误或误报未用 @ts-expect-error 的问题（#1371）；tsrs-lint 与 tsrs --lint 在规则运行完成后释放未引用叶子文件语法树（vscode 峰值内存降 11.73–12.75%，16 线程以上默认关闭，#1411），并为仅通过 compilerOptions.types 引入的 .d.ts 文件改用项目 tsconfig 以消除排除 DOM 时的误报 TS2403（#1401）',
           ],
+          [
+            '7.1.0',
+            '2026-12-18',
+            '首个 TypeScript 7.1 稳定对齐版本：源码钉升至 TypeScript 7.1.2（microsoft/TypeScript@715a8bf8d11b，同步 13 项上游提交，#1426）；温增量运行同样释放已完成叶子文件（hub 编辑后峰值内存再降最高 14%，#1424），tsbuildinfo 引用集改存文件 ID 列表（温运行峰值内存降最高 9%，#1423），binder 压缩单声明切片（#1407）；lint 外部诊断 ID 改用 diagnostic.source() 前缀（#1413）；Fourslash 门槛提升至 4,243 / 4,651，Node API SDK 1,254 / 1,254 通过（协议 212 方法）',
+          ],
         ]}
       />
 
       <H2 id="status-evidence">一致性与证据</H2>
       <p>
-        目标是对 TypeScript 7.1 稳定版做到 100% 一致：以 <code>752806420946</code> 的 Go
-        实现为规格， 诊断内容、顺序、文本或退出码的差异都算 bug。记录在案的 beta 验证匹配全部{' '}
-        <strong>13,700</strong> 条错误基线、各 <strong>12,998</strong> 条 <code>.types</code> 与{' '}
-        <code>.symbols</code> 基线、<strong>13,626</strong> 条 JavaScript/声明基线、
-        <strong>149</strong> 条 JavaScript map 与 <strong>156</strong> 条 source map 记录，且在 Go
-        历史与规范化历史两种模式下都成立； Fourslash 门限要求至少 4,215
-        个被执行的分组且不接受任何失败分组（4,215 / 4,623，其余 408 组为上游跳过）。 确定性对比覆盖
+        目标是对 TypeScript 7.1 稳定版做到 100% 一致：以 <code>715a8bf8d11b</code>（TypeScript
+        7.1.2）的 Go 实现为规格，诊断内容、顺序、文本或退出码的差异都算 bug。7.1.2 一致性运行在两种
+        checker 历史下各对比 <strong>15,854</strong> 个变体且零意外差异、零崩溃与零超时；记录在案的
+        beta 验证匹配全部 <strong>13,700</strong> 条错误基线、各 <strong>12,998</strong> 条{' '}
+        <code>.types</code> 与 <code>.symbols</code> 基线、<strong>13,626</strong> 条
+        JavaScript/声明基线、<strong>149</strong> 条 JavaScript map 与 <strong>156</strong> 条
+        source map 记录，且在 Go 历史与规范化历史两种模式下都成立；Fourslash 门限要求至少 4,243
+        个被执行的分组且不接受任何失败分组（4,243 / 4,651，其余 408 组为上游跳过）。确定性对比覆盖
         19 个基准项目的 456 组比较。上游质量门还包含 1,000 个热门仓库的对照运行。自{' '}
         <code>7.1.0-rc.4</code> 起，<code>tsrs-test</code>{' '}
         改按字节逐一比对参考基线，并将已登记的已知差异（含{' '}

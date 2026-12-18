@@ -24,11 +24,11 @@ export function Introduction() {
 
       <H2 id="intro-status">当前状态</H2>
       <p>
-        截至同步日期（2026-12-16），上游最新发布为 <code>7.1.0-rc.5</code>
-        （2026-12-12）。npm 的 <code>latest</code> 标签自 <code>7.1.0-beta.tsrs3</code>
+        截至同步日期（2026-12-19），上游最新发布为 <code>7.1.0</code>
+        （2026-12-18）。npm 的 <code>latest</code> 标签自 <code>7.1.0-beta.tsrs3</code>
         （2026-11-18）起指向 TypeScript 对齐版本，取代 <code>0.25.0-ts7.1.0-beta</code>{' '}
         成为默认安装，旧的 <code>next</code> 通道不再发布。tsrs 目标 TypeScript <code>7.1</code>
-        ，源码钉在 <code>microsoft/TypeScript@752806420946</code>（TypeScript 7.1.1-rc）。
+        ，源码钉在 <code>microsoft/TypeScript@715a8bf8d11b</code>（TypeScript 7.1.2）。
       </p>
 
       <H2 id="intro-defaults">默认模式与 --fast</H2>

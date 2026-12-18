@@ -428,17 +428,17 @@ export const CONFORMANCE = [
   {
     id: 'fourslash',
     label: 'Fourslash',
-    big: '4,215',
-    unit: '/ 4,623 组通过 · 0 失败',
+    big: '4,243',
+    unit: '/ 4,651 组通过 · 0 失败',
     detail:
-      '语言服务交互测试门槛：至少 4,215 个被 exercised 的组（其余 408 组为上游跳过），且拒绝任何失败组。',
+      '语言服务交互测试门槛：至少 4,243 个被 exercised 的组（其余 408 组为上游跳过），且拒绝任何失败组。',
   },
   {
     id: 'nodeapi',
     label: 'Node API',
-    big: '968',
-    unit: '/ 968 测试通过',
-    detail: 'SDK 套件在两个编译器上全过；177 个方法中 170 个有成功响应。',
+    big: '1,254',
+    unit: '/ 1,254 测试通过',
+    detail: 'SDK 套件在两个编译器上全过；协议共 212 个方法。',
   },
   {
     id: 'determinism',
@@ -465,8 +465,13 @@ export const CONFORMANCE = [
   },
 ];
 
-/** Recent releases (GitHub releases API, fetched 2026-12-16). */
+/** Recent releases (GitHub releases API, fetched 2026-12-19). */
 export const RELEASES = [
+  {
+    v: '7.1.0',
+    date: '2026-12-18',
+    note: '首个 TypeScript 7.1 稳定对齐版本：源码钉升至 TypeScript 7.1.2（microsoft/TypeScript@715a8bf8d11b，同步 13 项上游提交，#1426）；温增量运行同样释放已完成叶子文件（hub 编辑后峰值内存再降最高 14%，#1424），tsbuildinfo 引用集改存文件 ID 列表（温运行峰值内存降最高 9%，#1423），binder 压缩单声明切片（#1407）；lint 外部诊断 ID 改用 diagnostic.source() 前缀（#1413）；Fourslash 门槛提升至 4,243 / 4,651，Node API SDK 1,254 / 1,254 通过（协议 212 方法）。',
+  },
   {
     v: '7.1.0-rc.5',
     date: '2026-12-15',

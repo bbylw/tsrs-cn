@@ -8,9 +8,9 @@ export function NodeApi() {
       <p>
         Node API 随主包一起发布，服务端是同一个 <code>tsrs</code> 二进制的 <code>--api</code> 模式。
         客户端代码来自 TypeScript 7 的 <code>packages/typescript</code>，按上游相同的子路径导出，
-        编译器与 SDK 都跟随 <code>752806420946</code>（TypeScript 7.1.1-rc）。
+        编译器与 SDK 都跟随 <code>715a8bf8d11b</code>（TypeScript 7.1.2）。
       </p>
-      <Cmd text="pnpm add -D tsrs@7.1.0-rc.5" />
+      <Cmd text="pnpm add -D tsrs@7.1.0" />
       <p>
         <code>require("tsrs")</code> 导出 <code>version</code>、<code>typescriptVersion</code> 和{' '}
         <code>typescriptCommit</code>。
@@ -93,8 +93,8 @@ api.close();`}
           <code>Snapshot.internal</code> 格式化别名，改用 <code>openProjects</code>、
           <code>project.parsedCommandLine</code> 和{' '}
           <code>project.languageService.formatNodeForInsertion</code>。<code>tsrs --api</code>{' '}
-          对协议中 177 个方法的覆盖还不完整 （记录在案的 SDK 套件在两个编译器上 968/968 通过，其中
-          170 个方法有成功响应），未实现的方法返回显式的 <code>api: unsupported: ...</code>{' '}
+          对协议中 212 个方法的覆盖还不完整（记录在案的 SDK 套件在两个编译器上 1,254/1,254
+          通过），未实现的方法返回显式的 <code>api: unsupported: ...</code>{' '}
           错误而非假成功；profiling 相关请求未实现。API 构建强制 <code>singleThreaded</code>，因此{' '}
           <code>--builders</code> 与 checker 并行不会加速 API 构建。
         </p>
