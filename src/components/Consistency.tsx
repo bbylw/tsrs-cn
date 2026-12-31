@@ -58,10 +58,11 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
                       type="button"
                       onClick={() => setOpen(expanded ? null : p.id)}
                       aria-expanded={expanded}
+                      title={p.name}
                       className={`check-tile ${expanded ? 'is-open' : ''}`}
                     >
-                      <span className="flex w-full items-center justify-between gap-2">
-                        <span className="num truncate text-[12px] font-semibold text-bone">
+                      <span className="flex w-full items-center justify-between gap-1">
+                        <span className="num truncate text-[12px] font-semibold tracking-[-0.01em] text-bone">
                           {p.name}
                         </span>
                         <span className="status-led green shrink-0" aria-hidden="true" />
@@ -171,10 +172,8 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
             <div key={c.id} className="flex flex-col justify-between bg-soot p-5 md:p-6">
               <div>
                 <p className="num mb-2 text-[11px] tracking-wider text-ash uppercase">{c.label}</p>
-                <p className="stat-figure mb-2 text-4xl text-bone">
-                  {c.big}
-                  <span className="ml-2 font-mono text-sm font-normal text-molten">{c.unit}</span>
-                </p>
+                <p className="stat-figure text-[2.5rem] leading-none text-bone">{c.big}</p>
+                <p className="num mt-2 text-xs leading-snug text-molten">{c.unit}</p>
               </div>
               <p className="lead-pretty text-[13px] leading-relaxed text-ash">{c.detail}</p>
             </div>

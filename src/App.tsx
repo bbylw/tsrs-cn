@@ -9,18 +9,20 @@ import { FastLint } from './components/FastLint';
 import { Quickstart } from './components/Quickstart';
 import { Story } from './components/Story';
 import { Credits, FinalCta, Foot } from './components/Closing';
+import { NotFoundPage } from './components/NotFound';
 import { DocsApp } from './docs/DocsApp';
-import { useRoute, useRouteScroll } from './lib/router';
+import { skipToMain, useRoute, useRouteScroll } from './lib/router';
 
 export default function App() {
   const route = useRoute();
   useRouteScroll(route);
 
   if (route.startsWith('docs')) return <DocsApp route={route} />;
+  if (route) return <NotFoundPage route={route} />;
 
   return (
     <>
-      <a href="#main-content" className="skip-link visually-hidden">
+      <a href="#main-content" className="skip-link visually-hidden" onClick={skipToMain}>
         跳到主要内容
       </a>
       <Nav />

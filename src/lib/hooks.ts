@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,6 +55,33 @@ export async function closeDialogWithMotion(dialog: HTMLDialogElement) {
   if (!dialog.hasAttribute('data-closing')) return;
   dialog.removeAttribute('data-closing');
   if (dialog.open) dialog.close();
+}
+
+/** Keeps keyboard focus inside an open modal `<dialog>` (native top-layer focus can slip). */
+export function trapDialogTab(event: KeyboardEvent<HTMLDialogElement>) {
+  if (event.key !== 'Tab') return;
+  const dialog = event.currentTarget;
+  const items = Array.from(
+    dialog.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  ).filter((el) => el.getClientRects().length > 0);
+  if (items.length === 0) {
+    event.preventDefault();
+    return;
+  }
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+  if (event.shiftKey) {
+    if (active === first || !dialog.contains(active)) {
+      event.preventDefault();
+      last.focus();
+    }
+  } else if (active === last || !dialog.contains(active)) {
+    event.preventDefault();
+    first.focus();
+  }
 }
 
 /** Adds `.on` when the element scrolls into view (once). */
@@ -146,11 +173,18 @@ export function useRace(lanes: number[], wallSeconds = 4) {
   const rafRef = useRef(0);
   const lanesRef = useRef(lanes);
   lanesRef.current = lanes;
+  const lanesKey = lanes.join('|');
   const slowest = Math.max(...lanes);
 
   const stop = () => {
     cancelAnimationFrame(rafRef.current);
     rafRef.current = 0;
+  };
+
+  const reset = () => {
+    stop();
+    setElapsed(0);
+    setRunning(false);
   };
 
   const replay = () => {
@@ -181,12 +215,21 @@ export function useRace(lanes: number[], wallSeconds = 4) {
     rafRef.current = requestAnimationFrame(tick);
   };
 
+  // Whenever the lane set changes, drop stale progress before a new race starts.
+  useLayoutEffect(() => {
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = 0;
+    setElapsed(0);
+    setRunning(false);
+  }, [lanesKey]);
+
   useEffect(() => stop, []);
 
   return {
     elapsed,
     running,
     replay,
+    reset,
     done: lanes.map((s) => elapsed >= s),
     pct: lanes.map((s) => Math.min(elapsed / s, 1) * 100),
     allDone: elapsed >= slowest,

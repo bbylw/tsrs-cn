@@ -1,5 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { closeDialogWithMotion, prefersReducedMotion, useScrollSpy } from '../lib/hooks';
+import {
+  closeDialogWithMotion,
+  prefersReducedMotion,
+  trapDialogTab,
+  useScrollSpy,
+} from '../lib/hooks';
 
 const LINKS = [
   { id: 'bench', label: '基准' },
@@ -203,6 +208,7 @@ export function Nav({ docs = false }: { docs?: boolean }) {
         onClick={(e) => {
           if (e.target === drawerRef.current) closeDrawer();
         }}
+        onKeyDown={trapDialogTab}
       >
         <div className="mb-6 flex items-center justify-between border-b border-seam pb-4">
           <span className="wordmark">

@@ -8,6 +8,14 @@ const parse = () => {
   return h.startsWith('#/') ? h.slice(2).replace(/\/+$/, '') : '';
 };
 
+export const SITE_TITLE = 'tsrs · TypeScript 编译器的 Rust 实现';
+
+/** Moves focus to the main landmark without touching the hash route. */
+export function skipToMain(event: { preventDefault(): void }) {
+  event.preventDefault();
+  document.getElementById('main-content')?.focus({ preventScroll: true });
+}
+
 export function useRoute() {
   const [route, setRoute] = useState(parse);
   const routeRef = useRef(route);

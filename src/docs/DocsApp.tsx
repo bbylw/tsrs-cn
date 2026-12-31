@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Nav } from '../components/Nav';
-import { closeDialogWithMotion, prefersReducedMotion } from '../lib/hooks';
-import { docHref } from '../lib/router';
+import { NotFoundBody } from '../components/NotFound';
+import { closeDialogWithMotion, prefersReducedMotion, trapDialogTab } from '../lib/hooks';
+import { SITE_TITLE, docHref, skipToMain } from '../lib/router';
 import { DOC_GROUPS, PAGES, SYNC_DATE } from './registry';
 
 function SidebarLinks({
@@ -145,9 +146,9 @@ export function DocsApp({ route }: { route: string }) {
       drawerRef.current.close();
     }
     setDrawerOpen(false);
-    document.title = page ? `${page.title} · tsrs 文档` : 'tsrs · TypeScript 编译器的 Rust 实现';
+    document.title = page ? `${page.title} · tsrs 文档` : '未找到页面 · tsrs';
     return () => {
-      document.title = 'tsrs · TypeScript 编译器的 Rust 实现';
+      document.title = SITE_TITLE;
     };
   }, [slug, page]);
 
@@ -185,7 +186,7 @@ export function DocsApp({ route }: { route: string }) {
 
   return (
     <>
-      <a href="#main-content" className="skip-link visually-hidden">
+      <a href="#main-content" className="skip-link visually-hidden" onClick={skipToMain}>
         跳到文档正文
       </a>
       <Nav docs />
@@ -209,6 +210,7 @@ export function DocsApp({ route }: { route: string }) {
         onClick={(e) => {
           if (e.target === drawerRef.current) closeDrawer();
         }}
+        onKeyDown={trapDialogTab}
       >
         <div className="mb-4 flex items-center justify-between border-b border-seam pb-3">
           <span className="num text-xs tracking-wider text-ash uppercase">文档目录</span>
@@ -391,18 +393,7 @@ export function DocsApp({ route }: { route: string }) {
                   </nav>
                 </>
               ) : (
-                <div className="py-20 text-center">
-                  <p className="num text-6xl font-extrabold text-seam2" aria-hidden="true">
-                    404
-                  </p>
-                  <h1 className="mt-4 text-lg font-bold text-bone" tabIndex={-1}>
-                    这一页不存在。
-                  </h1>
-                  <p className="mt-2 text-sm text-ash">地址可能拼错了，或者这份文档尚未收录。</p>
-                  <a className="btn-fire mt-8 inline-flex" href={docHref(PAGES[0].slug)}>
-                    回到文档首页
-                  </a>
-                </div>
+                <NotFoundBody path={`/docs/${slug}`} />
               )}
             </main>
             {page && !page.wide && <Toc slug={slug} />}

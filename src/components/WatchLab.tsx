@@ -46,6 +46,7 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
   const trigger = (nextIdx = idx) => {
     setIdx(nextIdx);
     setEdited(false);
+    race.reset();
     window.clearTimeout(editTimer.current);
     editTimer.current = window.setTimeout(() => {
       setEdited(true);
@@ -185,14 +186,10 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
                 <p className="lead-pretty max-w-md text-[13px] leading-relaxed text-ash">
                   {row.how}
                 </p>
-                <div className="flex items-center gap-3">
-                  {ratio && (
-                    <span
-                      className={`num text-xl font-bold transition-opacity ${race.done[1] ? 'text-molten opacity-100' : 'text-ash opacity-30'}`}
-                    >
-                      {ratio}×
-                    </span>
-                  )}
+                <div className="flex w-full items-center justify-end gap-3 sm:w-auto">
+                  <span className="num inline-flex min-w-14 justify-end text-xl font-bold">
+                    {race.done[1] && ratio ? <span className="text-molten">{ratio}×</span> : null}
+                  </span>
                   <button
                     type="button"
                     className="btn-fire !px-4 !py-2 text-sm"
@@ -235,25 +232,25 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
                 aria-labelledby={tableCaptionId}
                 className="doc-scroll"
               >
-                <table className="num w-full text-[11.5px]">
+                <table className="num w-full text-[11px]">
                   <caption id={tableCaptionId} className="visually-hidden">
                     --watch 与 -b --watch 五类编辑场景延迟对照表
                   </caption>
                   <thead>
                     <tr className="text-left text-[10.5px] text-ash">
-                      <th scope="col" className="sticky-col py-2 pr-2 pl-3 font-normal">
+                      <th scope="col" className="sticky-col py-2 pr-1.5 pl-2 font-normal">
                         场景
                       </th>
-                      <th scope="col" className="px-2 py-2 text-right font-normal">
+                      <th scope="col" className="px-1.5 py-2 text-right font-normal">
                         tsrs
                       </th>
-                      <th scope="col" className="px-2 py-2 text-right font-normal">
+                      <th scope="col" className="px-1.5 py-2 text-right font-normal">
                         tsgo
                       </th>
-                      <th scope="col" className="px-2 py-2 text-right font-normal">
+                      <th scope="col" className="px-1.5 py-2 text-right font-normal">
                         -b tsrs
                       </th>
-                      <th scope="col" className="py-2 pr-3 pl-2 text-right font-normal">
+                      <th scope="col" className="py-2 pr-2 pl-1.5 text-right font-normal">
                         -b tsgo
                       </th>
                     </tr>
@@ -263,20 +260,20 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
                       <tr key={w.id}>
                         <th
                           scope="row"
-                          className="sticky-col border-t border-seam/50 py-2 pr-2 pl-3 text-left font-normal text-fog"
+                          className="sticky-col border-t border-seam/50 py-2 pr-1.5 pl-2 text-left font-normal text-fog"
                         >
                           {w.label}
                         </th>
-                        <td className="border-t border-seam/50 px-2 py-2 text-right whitespace-nowrap text-flare">
+                        <td className="border-t border-seam/50 px-1.5 py-2 text-right whitespace-nowrap text-flare">
                           {w.tsrsLabel.split(' · ')[0]}
                         </td>
-                        <td className="border-t border-seam/50 px-2 py-2 text-right whitespace-nowrap text-tsgo">
+                        <td className="border-t border-seam/50 px-1.5 py-2 text-right whitespace-nowrap text-tsgo">
                           {w.tsgoLabel.split(' · ')[0]}
                         </td>
-                        <td className="border-t border-seam/50 px-2 py-2 text-right whitespace-nowrap text-flare/80">
+                        <td className="border-t border-seam/50 px-1.5 py-2 text-right whitespace-nowrap text-flare/80">
                           {w.buildTsrs}
                         </td>
-                        <td className="border-t border-seam/50 py-2 pr-3 pl-2 text-right whitespace-nowrap text-tsgo/80">
+                        <td className="border-t border-seam/50 py-2 pr-2 pl-1.5 text-right whitespace-nowrap text-tsgo/80">
                           {w.buildTsgo}
                         </td>
                       </tr>
@@ -284,6 +281,7 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
                   </tbody>
                 </table>
               </div>
+              <p className="num mt-2 text-[10.5px] text-ash sm:hidden">左右滑动表格查看全部列</p>
               <p className="num mt-3 text-[11px] leading-relaxed text-ash">
                 {WATCH_META.machine} · {WATCH_META.project}
               </p>
