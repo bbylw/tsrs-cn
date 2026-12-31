@@ -194,13 +194,11 @@ export function useRace(lanes: number[], wallSeconds = 4) {
 }
 
 /**
- * Tracks the currently active section id for scrollspy navigation.
- * Uses CSS `scroll-target-group: auto` + `:target-current` where supported to sync `aria-current`,
- * falling back to `IntersectionObserver` where unsupported.
+ * Tracks the currently active section id for scrollspy navigation
+ * using IntersectionObserver against the viewport's reading band.
  */
 export function useScrollSpy(ids: string[], enabled = true) {
   const [active, setActive] = useState('');
-  const isNative = typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto');
   const idsKey = ids.join('|');
 
   useEffect(() => {
@@ -208,22 +206,6 @@ export function useScrollSpy(ids: string[], enabled = true) {
       setActive('');
       return;
     }
-
-    if (isNative) {
-      const ac = new AbortController();
-      const syncFromNative = () => {
-        const currentLink = document.querySelector<HTMLAnchorElement>('.nav-spy a:target-current');
-        const href = currentLink?.getAttribute('href') ?? '';
-        setActive(href.startsWith('#') ? href.slice(1) : '');
-      };
-      const raf = requestAnimationFrame(syncFromNative);
-      document.addEventListener('scrollend', syncFromNative, { signal: ac.signal, passive: true });
-      return () => {
-        cancelAnimationFrame(raf);
-        ac.abort();
-      };
-    }
-
     if (!('IntersectionObserver' in window)) return;
 
     const visible = new Set<string>();
@@ -251,7 +233,7 @@ export function useScrollSpy(ids: string[], enabled = true) {
     }
 
     return () => io.disconnect();
-  }, [idsKey, enabled, isNative]);
+  }, [idsKey, enabled]);
 
-  return { active, isNative };
+  return { active, isNative: false };
 }

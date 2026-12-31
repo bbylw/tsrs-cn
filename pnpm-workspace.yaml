@@ -51,4 +51,5 @@ minimumReleaseAgeExclude:
   - '@typescript/typescript-win32-arm64@7.1.2'
   - '@typescript/typescript-win32-x64@7.1.2'
   - typescript@7.1.2
-  - '@fontsource-variable/newsreader@6.0.3'
+  - '@fontsource-variable/archivo@6.0.2'
+  - '@fontsource-variable/jetbrains-mono@6.0.2'

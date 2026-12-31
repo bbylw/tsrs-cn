@@ -2,12 +2,12 @@ import { Cmd, Reveal } from './ui';
 
 export function Credits() {
   return (
-    <section className="deferred-section relative border-t border-seam/70 py-14 md:py-16">
+    <section className="deferred-section relative border-t border-seam bg-soot/60 py-14 md:py-16">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4">
           <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
             <p className="tag">Colophon — 赞助与致谢</p>
-            <div className="flex flex-wrap items-baseline gap-x-7 gap-y-2 text-base font-semibold text-fog md:text-lg">
+            <div className="flex flex-wrap items-baseline gap-x-7 gap-y-2 text-base font-bold text-fog md:text-lg">
               <span>Depot CI</span>
               <span>Owner.com</span>
               <span>Max Schwenk</span>
@@ -28,21 +28,25 @@ export function Credits() {
 
 export function FinalCta() {
   return (
-    <section id="install" tabIndex={-1} className="deferred-section relative py-16 md:py-24">
+    <section
+      id="install"
+      tabIndex={-1}
+      className="band-paper deferred-section relative py-16 md:py-24"
+    >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal className="panel-raised panel-glow grid grid-cols-1 items-center gap-10 p-8 md:p-12 lg:grid-cols-2">
+        <Reveal className="panel-ink panel-glow grid grid-cols-1 items-center gap-10 overflow-hidden p-8 md:p-12 lg:grid-cols-2">
           <div>
-            <p className="tag mb-4">No. 09 — Get Started</p>
+            <p className="tag mb-5">No. 09 — Get Started</p>
             <h2 className="hero-h">
               先跑一遍，
               <br />
               <span className="fire-text">再决定。</span>
             </h2>
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="space-y-3">
-              <Cmd text="pnpm add -D tsrs" />
-              <Cmd text="pnpm exec tsrs --noEmit --fast" />
+              <Cmd wrap text="pnpm add -D tsrs" />
+              <Cmd wrap text="pnpm exec tsrs --noEmit --fast" />
             </div>
             <p className="lead-pretty mt-5 max-w-md text-sm leading-relaxed text-fog">
               不想在本地装包，也可直接在{' '}
@@ -71,7 +75,7 @@ export function Foot() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           <div>
             <p className="wordmark text-bone">
-              ts<span className="fire-text">rs</span>
+              ts<span className="wordmark-rs">rs</span>
             </p>
             <p className="lead-pretty mt-3 max-w-sm text-[13px] leading-relaxed text-ash">
               tsrs 是 TypeScript（版权归 Microsoft Corporation 所有）的衍生作品，基于 Apache-2.0
@@ -126,12 +130,12 @@ export function Foot() {
               className="issue-card flex items-center justify-between p-5"
             >
               <div>
-                <span className="block text-base leading-snug font-semibold">报 bug，不发 PR</span>
+                <span className="block text-base leading-snug font-bold">报 bug，不发 PR</span>
                 <span className="mt-1 block text-xs opacity-70">附最小复现前往 GitHub Issues</span>
               </div>
               <span
                 aria-hidden="true"
-                className="num flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-current text-sm"
+                className="num flex h-9 w-9 shrink-0 items-center justify-center border border-current text-sm"
               >
                 +
               </span>
@@ -139,10 +143,10 @@ export function Foot() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-seam/70 pt-6 text-xs text-ash">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-seam pt-6 text-xs text-ash">
           <p className="num">tsrs · Apache-2.0 · 与 Microsoft 无隶属关系</p>
           <a
-            className="group inline-flex h-8 w-8 items-center justify-center rounded-full border border-seam/70 text-ash transition-colors duration-200 hover:border-flare/50 hover:bg-flare/5 hover:text-flare"
+            className="group inline-flex h-9 w-9 items-center justify-center border border-seam2 text-ash transition-colors duration-200 hover:border-flare/60 hover:bg-flare/10 hover:text-flare"
             href="https://github.com/oxc-project/tsrs"
             rel="noreferrer"
             target="_blank"

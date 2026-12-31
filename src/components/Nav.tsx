@@ -86,114 +86,103 @@ export function Nav({ docs = false }: { docs?: boolean }) {
         style={{ transform: 'scaleX(0)' }}
         aria-hidden="true"
       />
-      <div
-        className={
-          docs
-            ? 'mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 md:px-8'
-            : 'mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 md:px-8'
-        }
-      >
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-5 px-5 md:px-8">
         <a
           href={docs ? '#/' : '#top'}
-          className="flex items-baseline gap-2.5 rounded-sm px-1 py-0.5"
+          className="flex shrink-0 items-center gap-2.5"
           onClick={() => closeDrawer()}
+          aria-label="tsrs"
         >
           <span className="wordmark">
-            ts<span className="fire-text">rs</span>
+            ts<span className="wordmark-rs">rs</span>
           </span>
-          <span className="vol-rule hidden sm:inline-block" aria-hidden="true" />
-          <span className="num hidden text-[10px] tracking-[0.12em] text-ash sm:inline">7.1.1</span>
+          <span className="num hidden text-[10px] tracking-[0.08em] text-ash sm:inline">
+            v7.1.1
+          </span>
         </a>
 
-        <nav
-          className={`ml-auto hidden items-center gap-1 md:flex ${docs ? '' : 'nav-spy'}`}
-          aria-label="页面"
-        >
-          {docs ? (
-            <>
-              <a
-                href="#/"
-                className="rounded-sm px-3 py-1.5 text-sm font-medium text-fog transition-colors hover:bg-slab hover:text-bone"
-              >
-                首页
-              </a>
-              <a
-                href="#/docs"
-                aria-current="page"
-                className="rounded-sm bg-ember/10 px-3 py-1.5 text-sm font-semibold text-flare"
-              >
-                文档
-              </a>
-              <a
-                href="https://github.com/oxc-project/tsrs"
-                rel="noreferrer"
-                target="_blank"
-                className="rounded-sm px-3 py-1.5 text-sm font-medium text-fog transition-colors hover:bg-slab hover:text-bone"
-              >
-                GitHub
-              </a>
-            </>
-          ) : (
-            <>
-              {LINKS.map((l, i) => {
-                const isActive = active === l.id;
-                return (
-                  <a
-                    key={l.id}
-                    href={`#${l.id}`}
-                    aria-current={isActive ? 'true' : undefined}
-                    className={`rounded-sm px-3 py-1.5 text-sm font-medium transition-colors ${
-                      !isNative && isActive
-                        ? 'target-current'
-                        : 'text-fog hover:bg-slab/80 hover:text-bone'
-                    }`}
-                  >
-                    <span className="nav-num num" aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    {l.label}
-                  </a>
-                );
-              })}
-              <a
-                href="#/docs"
-                className="ml-1 rounded-sm px-3 py-1.5 text-sm font-medium text-fog transition-colors hover:bg-slab/80 hover:text-bone"
-              >
-                文档
-              </a>
-            </>
-          )}
-          <a
-            className="btn-fire ml-2 !px-3.5 !py-1.5 text-sm"
-            href="https://www.npmjs.com/package/tsrs"
-            rel="noreferrer"
-            target="_blank"
-          >
-            安装 tsrs
-          </a>
-        </nav>
+        <div className="ml-auto flex items-center gap-3">
+          <span className="hidden items-center gap-2 font-mono text-[9.5px] tracking-[0.12em] text-ash uppercase xl:flex">
+            <i className="status-led green" aria-hidden="true" />
+            19/19 exact
+          </span>
 
-        <button
-          type="button"
-          className="ml-auto flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-sm border border-seam2 bg-soot/70 md:hidden"
-          aria-expanded={open}
-          aria-controls={drawerId}
-          aria-label={open ? '关闭菜单' : '打开菜单'}
-          onClick={() => (open ? closeDrawer() : openDrawer())}
-        >
-          <span
-            aria-hidden="true"
-            className={`h-[2px] w-4 rounded-full bg-bone transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? 'translate-y-[7px] rotate-45' : ''}`}
-          />
-          <span
-            aria-hidden="true"
-            className={`h-[2px] w-4 rounded-full bg-bone transition-opacity duration-200 ${open ? 'opacity-0' : ''}`}
-          />
-          <span
-            aria-hidden="true"
-            className={`h-[2px] w-4 rounded-full bg-bone transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? '-translate-y-[7px] -rotate-45' : ''}`}
-          />
-        </button>
+          <nav
+            className={`hidden items-center gap-0.5 md:flex ${docs ? '' : 'nav-spy'}`}
+            aria-label="页面"
+          >
+            {docs ? (
+              <>
+                <a href="#/" className="nav-link">
+                  首页
+                </a>
+                <a href="#/docs" aria-current="page" className="nav-link">
+                  文档
+                </a>
+                <a
+                  href="https://github.com/oxc-project/tsrs"
+                  rel="noreferrer"
+                  target="_blank"
+                  className="nav-link"
+                >
+                  GitHub
+                </a>
+              </>
+            ) : (
+              <>
+                {LINKS.map((l, i) => {
+                  const isActive = active === l.id;
+                  return (
+                    <a
+                      key={l.id}
+                      href={`#${l.id}`}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`nav-link ${!isNative && isActive ? 'target-current' : ''}`}
+                    >
+                      <span className="nav-num hidden 2xl:inline" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      {l.label}
+                    </a>
+                  );
+                })}
+                <a href="#/docs" className="nav-link">
+                  文档
+                </a>
+              </>
+            )}
+            <a
+              className="btn-fire ml-2 !min-h-9 !px-3.5 !py-1.5 text-sm"
+              href="https://www.npmjs.com/package/tsrs"
+              rel="noreferrer"
+              target="_blank"
+            >
+              安装 tsrs
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            className="flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-[5px] border border-seam2 bg-soot/70 md:hidden"
+            aria-expanded={open}
+            aria-controls={drawerId}
+            aria-label={open ? '关闭菜单' : '打开菜单'}
+            onClick={() => (open ? closeDrawer() : openDrawer())}
+          >
+            <span
+              aria-hidden="true"
+              className={`h-[2px] w-4 bg-bone transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? 'translate-y-[7px] rotate-45' : ''}`}
+            />
+            <span
+              aria-hidden="true"
+              className={`h-[2px] w-4 bg-bone transition-opacity duration-200 ${open ? 'opacity-0' : ''}`}
+            />
+            <span
+              aria-hidden="true"
+              className={`h-[2px] w-4 bg-bone transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? '-translate-y-[7px] -rotate-45' : ''}`}
+            />
+          </button>
+        </div>
       </div>
 
       <dialog
@@ -217,31 +206,30 @@ export function Nav({ docs = false }: { docs?: boolean }) {
       >
         <div className="mb-6 flex items-center justify-between border-b border-seam pb-4">
           <span className="wordmark">
-            ts<span className="fire-text">rs</span>
+            ts<span className="wordmark-rs">rs</span>
           </span>
           <button
             type="button"
             autoFocus
             onClick={closeDrawer}
             aria-label="关闭菜单"
-            className="num inline-flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm border border-seam2 px-3 text-xs font-semibold text-fog hover:border-flare hover:text-flare"
+            className="num inline-flex h-11 min-w-11 cursor-pointer items-center justify-center border border-seam2 px-3 text-[11px] font-semibold tracking-[0.08em] text-fog uppercase transition-colors hover:border-ember hover:text-ember"
           >
             关闭{' '}
-            <span aria-hidden="true" className="ml-1">
+            <span aria-hidden="true" className="ml-1.5 text-base leading-none">
               ×
             </span>
           </button>
         </div>
 
         <nav aria-label="页面（移动端）">
-          <ul className="flex flex-col gap-1">
+          <ul>
             {docs && (
               <li>
-                <a
-                  href="#/"
-                  className="flex min-h-11 items-center rounded-sm px-3 py-2.5 text-base font-medium text-fog hover:bg-slab hover:text-bone"
-                  onClick={closeDrawer}
-                >
+                <a href="#/" className="drawer-link" onClick={closeDrawer}>
+                  <span className="nav-num" aria-hidden="true">
+                    00
+                  </span>
                   首页
                 </a>
               </li>
@@ -252,14 +240,10 @@ export function Nav({ docs = false }: { docs?: boolean }) {
                   <a
                     href={`#${l.id}`}
                     aria-current={active === l.id ? 'true' : undefined}
-                    className={`flex min-h-11 items-center rounded-sm px-3 py-2.5 text-base font-medium ${
-                      active === l.id
-                        ? 'bg-ember/10 text-flare'
-                        : 'text-fog hover:bg-slab hover:text-bone'
-                    }`}
+                    className="drawer-link"
                     onClick={closeDrawer}
                   >
-                    <span className="nav-num num" aria-hidden="true">
+                    <span className="nav-num" aria-hidden="true">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     {l.label}
@@ -270,11 +254,12 @@ export function Nav({ docs = false }: { docs?: boolean }) {
               <a
                 href="#/docs"
                 aria-current={docs ? 'page' : undefined}
-                className={`flex min-h-11 items-center rounded-sm px-3 py-2.5 text-base font-medium ${
-                  docs ? 'bg-ember/10 text-flare' : 'text-fog hover:bg-slab hover:text-bone'
-                }`}
+                className="drawer-link"
                 onClick={closeDrawer}
               >
+                <span className="nav-num" aria-hidden="true">
+                  {docs ? '01' : '06'}
+                </span>
                 文档
               </a>
             </li>
@@ -288,6 +273,12 @@ export function Nav({ docs = false }: { docs?: boolean }) {
             安装 tsrs
           </a>
         </nav>
+
+        <p className="num mt-8 border-t border-seam pt-4 text-[10px] leading-relaxed tracking-[0.06em] text-ash">
+          7.1.1 / Apache-2.0
+          <br />
+          19/19 基准诊断逐项相同
+        </p>
       </dialog>
     </header>
   );

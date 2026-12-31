@@ -23,9 +23,6 @@ export default function App() {
       <a href="#main-content" className="skip-link visually-hidden">
         跳到主要内容
       </a>
-      <div className="grain-wrap" aria-hidden="true">
-        <div className="grain" />
-      </div>
       <Nav />
       <main id="main-content" tabIndex={-1}>
         <Hero />

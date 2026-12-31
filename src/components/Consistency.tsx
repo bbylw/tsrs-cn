@@ -12,7 +12,9 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
     <section
       id="consistency"
       tabIndex={-1}
-      className={`${docPage ? '' : 'deferred-section '}relative py-16 md:py-24`}
+      className={`${docPage ? '' : 'section-dark deferred-section '}relative ${
+        docPage ? 'py-8 md:py-10' : 'py-20 md:py-28'
+      }`}
     >
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionHead
@@ -20,12 +22,13 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
           headingLevel={docPage ? 'h1' : 'h2'}
           title={
             <>
-              <span className="text-acid">19 / 19</span>，诊断逐项相同。
+              <span className="text-acid">19 / 19</span>，<br className="md:hidden" />
+              诊断逐项相同。
             </>
           }
           lead={
             <>
-              最新一轮基准里，TypeScript、tsrs 与 tsrs --fast
+              最新一轮基准里，TypeScript、tsrs 与 tsrs <span className="num nw">--fast</span>
               在每个项目上报出的诊断——文件、位置、错误码——逐项一致，包括{' '}
               {totalErrors.toLocaleString('en-US')} 条真实错误。点击任意项目卡片查看三方读数。
             </>
@@ -36,13 +39,17 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
           <div>
             <Reveal className="mb-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
               <p className="num flex items-center gap-2 text-xs text-ash">
-                <i className="inline-block h-2 w-2 rounded-full bg-acid" aria-hidden="true" />
+                <i className="status-led green" aria-hidden="true" />
                 全部相同 · 数字为实测报错数
               </p>
               <p className="num text-xs text-ash">TypeScript = tsrs = tsrs --fast</p>
             </Reveal>
 
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4">
+            <div
+              className={`grid gap-2.5 ${
+                docPage ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4'
+              }`}
+            >
               {PROJECTS.map((p, i) => {
                 const expanded = open === p.id;
                 return (
@@ -51,29 +58,25 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
                       type="button"
                       onClick={() => setOpen(expanded ? null : p.id)}
                       aria-expanded={expanded}
-                      className={`flex w-full cursor-pointer flex-col gap-1.5 rounded-xl border p-3 text-left transition-colors ${
-                        expanded
-                          ? 'border-acid bg-acid/10 ring-1 ring-acid/50'
-                          : 'border-seam bg-soot hover:border-seam2 hover:bg-slab'
-                      }`}
+                      className={`check-tile ${expanded ? 'is-open' : ''}`}
                     >
                       <span className="flex w-full items-center justify-between gap-2">
                         <span className="num truncate text-[12px] font-semibold text-bone">
                           {p.name}
                         </span>
-                        <span
-                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-acid"
-                          aria-hidden="true"
-                        />
+                        <span className="status-led green shrink-0" aria-hidden="true" />
                       </span>
-                      <span className="num text-[11px] text-ash">
+                      <span className="num flex w-full items-center justify-between text-[11px] text-ash">
                         {p.errors === 0 ? (
-                          <span className="text-acid/90">0 错误 · 干净</span>
+                          <span className="text-acid">0 错误 · 干净</span>
                         ) : (
                           <span>
-                            <span className="text-acid">{p.errors}</span> 条一致
+                            <span className="font-semibold text-acid">{p.errors}</span> 条一致
                           </span>
                         )}
+                        <span className="text-[9.5px] tracking-[0.08em] text-ash/70">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
                       </span>
                     </button>
                   </Reveal>
@@ -105,7 +108,7 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
 
           <div className="space-y-4">
             <Reveal delay={60} className="panel p-5">
-              <CardHeading className="mb-2 font-semibold text-bone">
+              <CardHeading className="mb-2 font-bold text-bone">
                 默认模式就是 TypeScript 的行为
               </CardHeading>
               <p className="lead-pretty text-sm leading-relaxed text-ash">
@@ -116,7 +119,7 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
             </Reveal>
             <Reveal delay={110} className="panel p-5">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <CardHeading className="font-semibold text-bone">--fast 的已知边界</CardHeading>
+                <CardHeading className="font-bold text-bone">--fast 的已知边界</CardHeading>
                 <span className="chip !border-warn/30 !text-warn">可核验边界</span>
               </div>
               <p className="lead-pretty text-sm leading-relaxed text-ash">
@@ -130,11 +133,12 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
                 >
                   history-dependence 笔记
                 </a>{' '}
-                里逐个记录。本轮 19 个项目上 --fast 的诊断与 TypeScript 完全一致。
+                里逐个记录。本轮 19 个项目上 <span className="num nw">--fast</span> 的诊断与
+                TypeScript 完全一致。
               </p>
             </Reveal>
             <Reveal delay={160} className="panel p-5">
-              <CardHeading className="mb-2 font-semibold text-bone">证据可逐项核对</CardHeading>
+              <CardHeading className="mb-2 font-bold text-bone">证据可逐项核对</CardHeading>
               <p className="lead-pretty text-sm leading-relaxed text-ash">
                 哪些功能已支持、哪些还有差距，写在{' '}
                 <a
@@ -146,11 +150,11 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
                   兼容性与证据
                 </a>{' '}
                 里，每次发布都跟着改。
-                <code className="num rounded-sm border border-seam bg-slab px-1.5 py-0.5 text-[12px] text-fog">
+                <code className="num nw rounded-sm border border-seam bg-slab px-1.5 py-0.5 text-[12px] text-fog">
                   --init
                 </code>{' '}
                 暂不支持（退出码 5）；Windows 的{' '}
-                <code className="num rounded-sm border border-seam bg-slab px-1.5 py-0.5 text-[12px] text-fog">
+                <code className="num nw rounded-sm border border-seam bg-slab px-1.5 py-0.5 text-[12px] text-fog">
                   --watch
                 </code>{' '}
                 已在 7.1.1 补全，三平台均支持。
@@ -162,14 +166,14 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
         <Reveal className="mt-12">
           <p className="tag mb-5">证据清单 — {CONFORMANCE.length} 份</p>
         </Reveal>
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-seam2 bg-seam2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px overflow-hidden border border-seam2 bg-seam2 sm:grid-cols-2 lg:grid-cols-4">
           {CONFORMANCE.map((c) => (
             <div key={c.id} className="flex flex-col justify-between bg-soot p-5 md:p-6">
               <div>
                 <p className="num mb-2 text-[11px] tracking-wider text-ash uppercase">{c.label}</p>
-                <p className="stat-figure mb-2 text-4xl font-bold text-bone">
+                <p className="stat-figure mb-2 text-4xl text-bone">
                   {c.big}
-                  <span className="ml-2 font-sans text-sm font-normal text-molten">{c.unit}</span>
+                  <span className="ml-2 font-mono text-sm font-normal text-molten">{c.unit}</span>
                 </p>
               </div>
               <p className="lead-pretty text-[13px] leading-relaxed text-ash">{c.detail}</p>

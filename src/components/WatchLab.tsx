@@ -60,11 +60,13 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
     <section
       id="watch"
       tabIndex={-1}
-      className={`${docPage ? '' : 'deferred-section '}relative py-16 md:py-24`}
+      className={`${docPage ? '' : 'band-paper deferred-section '}relative ${
+        docPage ? 'py-8 md:py-10' : 'py-20 md:py-28'
+      }`}
     >
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionHead
-          tag="No. 05 — --watch · vscode · src/ 9.4k files"
+          tag="No. 05 — 增量编辑"
           headingLevel={docPage ? 'h1' : 'h2'}
           title={
             <>
@@ -81,9 +83,9 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
         />
 
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <Reveal className="panel panel-glow overflow-hidden">
-            <div className="flex flex-wrap items-center gap-2.5 border-b border-seam bg-coal/50 px-4 py-3">
-              <span className="num text-xs text-ash">场景</span>
+          <Reveal className="panel-ink panel-glow overflow-hidden">
+            <div className="flex flex-wrap items-center gap-2.5 border-b border-seam bg-coal px-4 py-3">
+              <span className="num text-xs tracking-[0.08em] text-ash uppercase">场景</span>
               <div className="seg flex-wrap" role="group" aria-label="watch 场景">
                 {WATCH.map((w, i) => (
                   <button
@@ -99,20 +101,24 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
             </div>
 
             <div className="px-4 py-5 md:px-6">
-              <div
-                className={`mb-5 overflow-hidden rounded-lg border transition-colors ${
-                  row.id === 'error' && edited
-                    ? 'border-danger/45 bg-danger/5'
-                    : 'border-seam bg-coal/90'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 border-b border-seam/70 bg-soot/60 px-3.5 py-2">
+              <div className="mb-5">
+                <div className="mb-1.5 flex items-center justify-between gap-2 px-0.5">
                   <span className="num truncate text-[11px] text-ash">{snippet.file}</span>
-                  <span className="num shrink-0 text-[11px] text-ash">保存即触发</span>
+                  <span className="num flex shrink-0 items-center gap-1.5 text-[11px] text-ash">
+                    <i
+                      className={`inline-block h-1.5 w-1.5 ${edited ? 'bg-ember' : 'bg-seam2'}`}
+                      aria-hidden="true"
+                    />
+                    保存即触发
+                  </span>
                 </div>
-                <p className="num flex items-center overflow-x-auto px-3.5 py-3 text-[13px] whitespace-nowrap">
+                <p
+                  className={`term-line overflow-x-auto text-[13px] whitespace-nowrap transition-colors ${
+                    row.id === 'error' && edited ? 'border-danger/50 !bg-danger/10' : ''
+                  }`}
+                >
                   <span
-                    className="mr-3 border-r border-seam pr-3 select-none text-seam2"
+                    className="mr-1 shrink-0 border-r border-seam2 pr-2.5 select-none text-seam2"
                     aria-hidden="true"
                   >
                     42
@@ -120,8 +126,9 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
                   <span className={edited ? 'text-bone' : 'text-ash'}>
                     {edited ? snippet.after : snippet.before}
                   </span>
+                  {edited && <span className="caret" aria-hidden="true" />}
                   {row.id === 'error' && edited && (
-                    <span className="num ml-3 rounded bg-danger/15 px-1.5 py-0.5 text-[11px] font-semibold text-danger">
+                    <span className="num ml-3 shrink-0 border border-danger/50 bg-danger/15 px-1.5 py-0.5 text-[11px] font-semibold text-danger">
                       TS2322
                     </span>
                   )}
@@ -150,22 +157,18 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
                   ] as const
                 ).map((lane) => (
                   <div key={lane.name}>
-                    <div className="num mb-1.5 flex items-baseline justify-between text-sm">
+                    <div className="num mb-1.5 flex items-baseline justify-between gap-3 text-sm">
                       <span className={`font-semibold ${lane.color}`}>{lane.name}</span>
                       <span
                         className={
                           lane.done ? (lane.cls === 'rs' ? 'text-acid' : 'text-fog') : 'text-ash'
                         }
                       >
-                        {lane.done ? (
-                          <>
-                            <span aria-hidden="true">✓ </span>本轮完成 · {lane.label}
-                          </>
-                        ) : race.running ? (
-                          '检查中…'
-                        ) : (
-                          '等待编辑'
-                        )}
+                        {lane.done
+                          ? `本轮完成 · ${lane.label}`
+                          : race.running
+                            ? '检查中…'
+                            : '等待编辑'}
                       </span>
                     </div>
                     <div className="lane h-3.5">
@@ -185,7 +188,7 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
                 <div className="flex items-center gap-3">
                   {ratio && (
                     <span
-                      className={`num text-lg font-bold transition-opacity ${race.done[1] ? 'text-molten opacity-100' : 'text-ash opacity-30'}`}
+                      className={`num text-xl font-bold transition-opacity ${race.done[1] ? 'text-molten opacity-100' : 'text-ash opacity-30'}`}
                     >
                       {ratio}×
                     </span>
@@ -195,7 +198,6 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
                     className="btn-fire !px-4 !py-2 text-sm"
                     onClick={() => trigger()}
                   >
-                    <span aria-hidden="true">{race.running ? '⟳ ' : ''}</span>
                     {race.running ? '再改一行' : '触发一次编辑'}
                   </button>
                 </div>
@@ -208,11 +210,11 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
               <p className="num mb-3 text-[11px] tracking-wider text-ash uppercase">
                 同一次会话的常驻内存（RSS）
               </p>
-              <div className="num grid grid-cols-1 gap-2 text-[13px] sm:grid-cols-2">
-                <span className="rounded-lg border border-tsgo/25 bg-tsgo/8 px-3 py-2 text-tsgo">
+              <div className="num grid grid-cols-1 gap-2 text-[13px] sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <span className="border border-tsgo/30 bg-tsgo/10 px-3 py-2 text-tsgo">
                   tsgo {WATCH_EXTRA.rss.tsgo}
                 </span>
-                <span className="rounded-lg border border-ember/25 bg-ember/8 px-3 py-2 text-flare">
+                <span className="border border-ember/30 bg-ember/10 px-3 py-2 text-flare">
                   tsrs {WATCH_EXTRA.rss.tsrs}
                 </span>
               </div>
@@ -231,7 +233,7 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
                 tabIndex={0}
                 role="region"
                 aria-labelledby={tableCaptionId}
-                className="doc-scroll overflow-x-auto"
+                className="doc-scroll"
               >
                 <table className="num w-full text-[11.5px]">
                   <caption id={tableCaptionId} className="visually-hidden">

@@ -92,12 +92,8 @@ export function CopyButton({
       <button
         type="button"
         aria-label={`${label}：${targetLabel ?? text}`}
-        className={`num shrink-0 cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
-          status === 'done'
-            ? 'border-acid/60 bg-acid/10 text-acid'
-            : status === 'failed'
-              ? 'border-danger/60 bg-danger/10 text-danger'
-              : 'border-seam2 bg-slab/60 text-fog hover:border-flare hover:text-flare'
+        className={`copy-btn num shrink-0 cursor-pointer ${
+          status === 'done' ? 'is-done' : status === 'failed' ? 'is-failed' : ''
         }`}
         onClick={handleCopy}
       >
@@ -120,6 +116,9 @@ export function CopyButton({
   );
 }
 
+const wrapUnits = (text: string) =>
+  text.includes('<(') ? text.split(/\s+(?=<\()/) : text.split(' ');
+
 export function Cmd({
   text,
   compact = false,
@@ -130,22 +129,23 @@ export function Cmd({
   wrap?: boolean;
 }) {
   return (
-    <div
-      className={`flex items-center gap-2.5 rounded-xl border border-seam bg-coal/90 ${
-        compact ? 'px-3 py-2.5' : 'px-4 py-3'
-      }`}
-    >
-      <span className="num select-none text-ember" aria-hidden="true">
+    <div className={`cmd-bar ${compact ? 'px-3 py-2' : 'px-3.5 py-2.5'}`}>
+      <span className="num select-none font-semibold text-ember" aria-hidden="true">
         $
       </span>
       <code
         className={`num min-w-0 flex-1 text-bone ${
-          wrap
-            ? 'whitespace-normal break-words leading-relaxed'
-            : 'overflow-x-auto whitespace-nowrap'
+          wrap ? 'leading-relaxed whitespace-normal' : 'overflow-x-auto whitespace-nowrap'
         } ${compact ? 'text-[12px]' : 'text-[13px]'}`}
       >
-        {text}
+        {wrap
+          ? wrapUnits(text).map((word, i) => (
+              <span key={`${word}-${i}`}>
+                {i > 0 ? ' ' : ''}
+                <span className="whitespace-nowrap">{word}</span>
+              </span>
+            ))
+          : text}
       </code>
       <CopyButton text={text} />
     </div>
@@ -166,12 +166,15 @@ export function SectionHead({
   const Heading = headingLevel;
   return (
     <Reveal className="mb-10 md:mb-14">
-      <p className="tag mb-4">{tag}</p>
-      <Heading className="h2 max-w-[680px]" tabIndex={headingLevel === 'h1' ? -1 : undefined}>
+      <div className="mb-5 flex items-center gap-3">
+        <p className="tag min-w-0">{tag}</p>
+        <span className="h-px min-w-6 flex-1 bg-bone/15" aria-hidden="true" />
+      </div>
+      <Heading className="h2 max-w-[760px]" tabIndex={headingLevel === 'h1' ? -1 : undefined}>
         {title}
       </Heading>
       {lead && (
-        <p className="lead-pretty mt-4 max-w-[65ch] text-sm leading-relaxed text-ash md:text-base">
+        <p className="lead-pretty mt-5 max-w-[66ch] text-sm leading-relaxed text-ash md:text-base">
           {lead}
         </p>
       )}

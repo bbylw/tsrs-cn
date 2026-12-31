@@ -5,14 +5,13 @@ const SEGMENTS: { text: string; accent?: boolean; br?: boolean }[] = [
   { text: '同一套 ' },
   { text: 'TypeScript 语义，' },
   { text: '零改配置直替。', br: true },
-  { text: '14,133 条编译基线与千仓验证，', accent: true },
-  { text: '把分钟级全量检查，' },
+  { text: '14,133 条编译基线与千仓验证，' },
+  { text: '把分钟级全量检查，', accent: true },
   { text: '压进毫秒与秒级响应。', accent: true },
 ];
 
 /**
- * Scroll-driven tagline reveal (landing-page-design B11):
- * segments illuminate smoothly in reading order as the section crosses the viewport.
+ * Scroll-driven tagline reveal: segments illuminate in reading order as the band crosses the viewport.
  */
 export function TaglineReveal() {
   const ref = useRef<HTMLElement | null>(null);
@@ -33,7 +32,6 @@ export function TaglineReveal() {
       raf = 0;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      // Progress from 0 when section enters lower 82% of viewport to 1 at upper 36%
       const progress = Math.min(Math.max((vh * 0.82 - rect.top) / (vh * 0.46), 0), 1);
       const next = Math.max(1, Math.ceil(progress * SEGMENTS.length));
       setLitCount((prev) => (prev === next ? prev : next));
@@ -62,10 +60,19 @@ export function TaglineReveal() {
   }, []);
 
   return (
-    <section ref={ref} className="deferred-section tagline-band relative py-20 md:py-28">
-      <div className="relative mx-auto max-w-5xl px-5 md:px-8">
-        <p className="tag mb-6">No. 02 — The Promise</p>
-        <p className="max-w-[960px] text-3xl leading-[1.34] font-bold tracking-tight md:text-[2.75rem] md:leading-[1.32]">
+    <section ref={ref} className="tagline-band deferred-section relative py-24 md:py-36">
+      <span className="tagline-ghost" aria-hidden="true">
+        ZERO DIFF
+      </span>
+      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+        <div className="mb-8 flex items-center gap-3">
+          <p className="tag min-w-0">02 / 契约</p>
+          <span className="h-px min-w-6 flex-1 bg-bone/15" aria-hidden="true" />
+          <span className="num hidden text-[10px] tracking-[0.14em] text-ash sm:inline">
+            SAME TSCONFIG / SAME DIAGNOSTICS
+          </span>
+        </div>
+        <p className="max-w-[1040px] text-3xl leading-[1.3] font-black tracking-[-0.03em] text-balance md:text-[3.1rem] md:leading-[1.24]">
           {SEGMENTS.map((seg, i) => (
             <span key={seg.text}>
               <span
@@ -76,6 +83,9 @@ export function TaglineReveal() {
               {seg.br && <br className="hidden sm:inline" />}
             </span>
           ))}
+        </p>
+        <p className="num mt-9 text-[10px] tracking-[0.14em] text-ash uppercase">
+          19/19 projects / 14,133 error baselines / 0 config changes
         </p>
       </div>
     </section>
