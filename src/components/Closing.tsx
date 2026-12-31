@@ -6,7 +6,7 @@ export function Credits() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4">
           <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
-            <p className="tag">赞助与致谢</p>
+            <p className="tag">Colophon — 赞助与致谢</p>
             <div className="flex flex-wrap items-baseline gap-x-7 gap-y-2 text-base font-semibold text-fog md:text-lg">
               <span>Depot CI</span>
               <span>Owner.com</span>
@@ -32,7 +32,7 @@ export function FinalCta() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="panel-raised panel-glow grid grid-cols-1 items-center gap-10 p-8 md:p-12 lg:grid-cols-2">
           <div>
-            <p className="tag mb-4">Get Started</p>
+            <p className="tag mb-4">No. 09 — Get Started</p>
             <h2 className="hero-h">
               先跑一遍，
               <br />
@@ -66,11 +66,11 @@ export function FinalCta() {
 
 export function Foot() {
   return (
-    <footer className="deferred-section border-t border-seam bg-soot/70">
+    <footer className="deferred-section footer-rule bg-soot/50">
       <div className="mx-auto max-w-7xl px-5 py-12 md:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           <div>
-            <p className="text-lg font-bold tracking-tight text-bone">
+            <p className="wordmark text-bone">
               ts<span className="fire-text">rs</span>
             </p>
             <p className="lead-pretty mt-3 max-w-sm text-[13px] leading-relaxed text-ash">
@@ -109,12 +109,12 @@ export function Foot() {
 
           <div>
             <p className="num mb-3 text-[11px] tracking-wider text-ash uppercase">版本与构建</p>
-            <p className="num text-[13px] leading-relaxed text-fog">7.1.0</p>
+            <p className="num text-[13px] leading-relaxed text-fog">7.1.1</p>
             <p className="num mt-1 text-xs leading-relaxed text-ash">
-              2026-12-18 发布 · 2026-12-19 同步
+              2026-12-31 发布 · 2026-12-31 同步
             </p>
             <p className="num mt-3 text-xs leading-relaxed text-ash">
-              本站由 Vite+ 构建 · 类型检查由 tsrs 完成
+              由 Vite+ 构建 · 类型检查由 tsrs 完成
             </p>
           </div>
 
@@ -123,27 +123,18 @@ export function Foot() {
               href="https://github.com/oxc-project/tsrs/issues"
               rel="noreferrer"
               target="_blank"
-              className="group flex items-center justify-between rounded-xl bg-[#c83706] p-5 text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#d93e09]"
+              className="issue-card flex items-center justify-between p-5"
             >
               <div>
                 <span className="block text-base leading-snug font-semibold">报 bug，不发 PR</span>
-                <span className="mt-1 block text-xs text-white/80">
-                  附最小复现前往 GitHub Issues
-                </span>
+                <span className="mt-1 block text-xs opacity-70">附最小复现前往 GitHub Issues</span>
               </div>
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
+              <span
                 aria-hidden="true"
-                className="shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="num flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-current text-sm"
               >
-                <path d="M7 17 L17 7" />
-                <path d="M9 7 H17 V15" />
-              </svg>
+                +
+              </span>
             </a>
           </div>
         </div>
@@ -155,7 +146,7 @@ export function Foot() {
             href="https://github.com/oxc-project/tsrs"
             rel="noreferrer"
             target="_blank"
-            aria-label="oxc-project/tsrs GitHub 仓库"
+            aria-label="oxc-project/tsrs on GitHub"
             title="oxc-project/tsrs"
           >
             <svg

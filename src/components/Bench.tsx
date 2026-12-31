@@ -160,7 +160,7 @@ export function Bench({ docPage = false }: { docPage?: boolean }) {
     >
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionHead
-          tag="Benchmarks · 19 projects"
+          tag="No. 03 — Benchmarks · 19 projects"
           headingLevel={docPage ? 'h1' : 'h2'}
           title={
             <>
@@ -255,7 +255,7 @@ export function Bench({ docPage = false }: { docPage?: boolean }) {
             />
           </search>
 
-          <div className="seg seg-blue ml-auto" role="group" aria-label="视图">
+          <div className="seg ml-auto" role="group" aria-label="视图">
             <button type="button" aria-pressed={view === 'race'} onClick={() => setView('race')}>
               赛道
             </button>

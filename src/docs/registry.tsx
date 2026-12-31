@@ -12,7 +12,7 @@ import { Contributing } from './pages/Contributing';
 import { Playground } from './pages/Playground';
 import { BenchDoc, ConsistencyDoc, WatchDoc } from './pages/Evidence';
 
-export const SYNC_DATE = '2026-12-03';
+export const SYNC_DATE = '2026-12-31';
 
 const blob = (path: string) => `https://github.com/oxc-project/tsrs/blob/main/${path}`;
 
@@ -81,7 +81,7 @@ export const PAGES: DocPage[] = [
   {
     slug: 'watch',
     title: '增量编辑（--watch）',
-    keywords: 'watch 增量 编辑 延迟 内存 rss fsevents inotify kqueue vscode',
+    keywords: 'watch 增量 编辑 延迟 内存 rss fsevents inotify kqueue windows vscode',
     wide: true,
     bare: true,
     Component: WatchDoc,
@@ -113,8 +113,9 @@ export const PAGES: DocPage[] = [
   {
     slug: 'lint',
     title: 'Type-aware lint',
-    keywords: 'lint oxlint tsrs-lint tsgolint 规则 type-aware type-check 62',
-    lead: 'tsrs-lint 替代 tsgolint 接入 Oxlint：62 条规则，lint 与类型检查一次跑完。',
+    keywords:
+      'lint oxlint tsrs-lint tsgolint 规则 type-aware type-check incremental 增量 contentMappers 62',
+    lead: 'tsrs-lint 替代 tsgolint 接入 Oxlint：62 条规则、增量 lint，类型检查一次跑完。',
     source: blob('tools/tsgolint/README.md'),
     Component: Lint,
   },
@@ -122,8 +123,8 @@ export const PAGES: DocPage[] = [
     slug: 'status',
     title: '状态与发布',
     keywords: '状态 路线图 roadmap 发布 release 版本 dist-tag next latest 限制',
-    lead: '发布节奏、版本号策略与已知限制，跟随上游 releases 同步。',
-    source: blob('docs/STATUS.md'),
+    lead: '发布节奏、版本号策略与已知限制，跟随官方发布说明同步。',
+    source: blob('docs/releases/7.1.1.md'),
     Component: Status,
   },
   {

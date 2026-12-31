@@ -15,9 +15,12 @@ export function Lint() {
       </p>
       <p>
         规则覆盖：实现钉住的 tsgolint 的 <strong>62/62 条 type-aware 规则</strong>
-        （7.1.0-beta.tsrs5 新增 <code>no-unsafe-class-instance-assignment</code>
-        ），基线语料以重建后的 tsgolint <strong>v7.0.2005</strong> 为参考，导入的 8,211 个 active
-        case 输入通过，上游显式 skip 28 个。
+        （7.1.0-beta.tsrs5 新增 <code>no-unsafe-class-instance-assignment</code>）， 7.1.1 又把{' '}
+        <code>no-unsafe-*</code>、promise/async、unnecessary-code、
+        <code>no-mixed-enums</code>、<code>no-redundant-type-constituents</code> 与{' '}
+        <code>no-unnecessary-type-assertion</code> 等规则同步到 tsgolint <strong>7.1.2000</strong>
+        。基线语料以重建后的 tsgolint <strong>v7.0.2005</strong> 为参考，导入的 8,211 个 active case
+        输入通过，官方显式 skip 28 个。
       </p>
 
       <H2 id="lint-setup">接入 Oxlint</H2>
@@ -38,7 +41,7 @@ export function Lint() {
       <H2 id="lint-typecheck">--type-check 的语义</H2>
       <p>
         <code>--type-check</code> 让同一次运行顺带报告编译器类型错误。
-        <strong>当前版本（7.1.0）的语义是：只报告 Oxlint 选定用于 lint 的文件</strong>
+        <strong>当前版本（7.1.1）的语义是：只报告 Oxlint 选定用于 lint 的文件</strong>
         ，与 tsgolint 一致——README 的原话是「Oxlint 不 lint 的文件不会被类型检查，
         因此请保留一次单独的 <code>tsrs --noEmit</code> 来检查整个 tsconfig
         program」。范围历史上调整过几次：
@@ -70,6 +73,13 @@ export function Lint() {
           tsgolint #1270 一致；<code>declaration</code> 或 <code>composite</code>{' '}
           开启时同时报告声明诊断。
         </li>
+        <li>
+          7.1.1：损坏的 <code>tsconfig</code> 会直接报告错误，不再悄悄退回默认编译选项继续 lint。 带{' '}
+          <code>contentMappers</code> 的项目也可以 lint
+          映射后的文件：报告只在起止两端都能映射回原文件时保留（整文件报告保留原范围）， fix 与
+          suggestion 会被丢弃；mapper 的 <code>Ignore</code> 范围内的报告同样被丢弃。引用项目自己的
+          mapper 在 <code>--runExternalCode</code> 下运行。
+        </li>
       </ul>
       <Callout kind="info">
         <p>
@@ -83,10 +93,43 @@ export function Lint() {
         </p>
       </Callout>
 
+      <H2 id="lint-incremental">增量 lint（7.1.1）</H2>
+      <p>
+        <code>tsrs-lint headless --incremental</code>{' '}
+        只对自上次运行以来发生变化、可能受影响的文件做类型检查与 lint，其余文件直接报告上次的结果；
+        输出与一次完整运行一致。Oxlint 自己不会传额外标志，因此用环境变量开启：
+      </p>
+      <CodeBlock
+        lang="sh"
+        code={`TSRS_LINT_INCREMENTAL=1 TSRS_LINT_BUILD_INFO_DIR=.cache/tsrs-lint oxlint --type-aware --type-check`}
+      />
+      <p>
+        <code>--build-info-dir &lt;directory&gt;</code>（或 <code>TSRS_LINT_BUILD_INFO_DIR</code>
+        ）指定结果保存位置，默认是 <code>node_modules/.cache/tsrs-lint</code>；每个 tsconfig
+        对应两个文件。变更按内容而非修改时间识别，路径相对 tsconfig 保存，因此 CI 可以缓存并在另一个
+        checkout 中恢复该目录。
+      </p>
+      <ul>
+        <li>
+          函数体内的编辑只重跑一个文件；修改导出类型还会重跑按名字导入它的文件，以及通过别名看到该类型的文件；
+          新增导出或删除文件会重跑导入它的文件。
+        </li>
+        <li>
+          修改全局声明，或影响超过项目五分之一的变更，会重跑所有文件；修改规则、规则顺序或选项时重跑这些规则覆盖的文件，
+          修改 tsconfig 或换用另一个 tsrs 构建时也全量重跑。<code>--fix</code>{' '}
+          会重跑有报告的文件；首次运行因要计算各模块声明而慢于普通运行。
+        </li>
+        <li>
+          带 <code>contentMappers</code> 或引用这类项目的工程始终全量 lint。
+          <code>TSRS_LINT_INCREMENTAL_STATS=1</code> 会打印每个 tsconfig 实际 lint 的文件数。
+          <code>--incremental</code> 需要知道自己 commit 的 tsrs 构建，否则退回全量 lint。
+        </li>
+      </ul>
+
       <H2 id="lint-headless">headless 协议与本地开发</H2>
       <p>
         输入是 stdin 上的 V1 或 V2 JSON 载荷（不配对的 JSON surrogate
-        转义会被拒绝），输出沿用上游的二进制帧： 4 字节小端 JSON 长度、1 字节消息类型、随后是 UTF-8
+        转义会被拒绝），输出沿用既有的二进制帧： 4 字节小端 JSON 长度、1 字节消息类型、随后是 UTF-8
         JSON。诊断与协议错误写 stdout，CLI 错误写 stderr。 支持的标志为 <code>headless</code>、
         <code>-fix</code>、<code>-fix-suggestions</code>、<code>-debug timings</code>
         （双横线别名同样接受）。
@@ -113,7 +156,8 @@ OXLINT_TSGOLINT_PATH="$PWD/target/debug/tsrs-lint" oxlint --type-aware`}
         11.73–12.75%，16 线程以上默认关闭，#1411），并为仅通过 <code>compilerOptions.types</code>{' '}
         引入的 <code>.d.ts</code> 文件改用项目 <code>tsconfig</code>（避免排除 DOM 时的误报
         TS2403，#1401）。<code>7.1.0</code> 起，外部诊断 ID 改用 <code>diagnostic.source()</code>{' '}
-        前缀（#1413）。
+        前缀（#1413）。<code>7.1.1</code> 在 16 核机器上把冷启动 lint 墙钟时间削减
+        5–37%，并让同一文件内的规则共享表达式类型（指令数最多再降 4%）。
       </p>
 
       <H2 id="lint-bench">基准</H2>

@@ -7,10 +7,10 @@ export function NodeApi() {
       <H2 id="api-install">安装与元信息</H2>
       <p>
         Node API 随主包一起发布，服务端是同一个 <code>tsrs</code> 二进制的 <code>--api</code> 模式。
-        客户端代码来自 TypeScript 7 的 <code>packages/typescript</code>，按上游相同的子路径导出，
+        客户端代码来自 TypeScript 7 的 <code>packages/typescript</code>，按相同的子路径导出，
         编译器与 SDK 都跟随 <code>715a8bf8d11b</code>（TypeScript 7.1.2）。
       </p>
-      <Cmd text="pnpm add -D tsrs@7.1.0" />
+      <Cmd text="pnpm add -D tsrs@7.1.1" />
       <p>
         <code>require("tsrs")</code> 导出 <code>version</code>、<code>typescriptVersion</code> 和{' '}
         <code>typescriptCommit</code>。
@@ -30,7 +30,7 @@ export function NodeApi() {
           ['tsrs/path', '强类型路径构造器与辅助函数'],
           [
             'tsrs/vscode',
-            'createTypeScriptModuleLoader 与上游编辑器 SDK 类型；tsrs 不打包 VS Code 扩展',
+            'createTypeScriptModuleLoader 与编辑器 SDK 类型；tsrs 不打包 VS Code 扩展',
           ],
         ]}
       />
@@ -80,7 +80,7 @@ api.close();`}
           缺少 disposal symbol 时请显式调用 <code>close()</code> / <code>dispose()</code>。
         </li>
         <li>
-          与上游有意的一处差异：服务端进程死亡后，异步 API 会让所有在途与后续请求以{' '}
+          有意保留的一处差异：服务端进程死亡后，异步 API 会让所有在途与后续请求以{' '}
           <code>API server connection lost: </code> 开头的错误被拒绝，而不是一直挂起。
         </li>
       </ul>
@@ -93,10 +93,11 @@ api.close();`}
           <code>Snapshot.internal</code> 格式化别名，改用 <code>openProjects</code>、
           <code>project.parsedCommandLine</code> 和{' '}
           <code>project.languageService.formatNodeForInsertion</code>。<code>tsrs --api</code>{' '}
-          对协议中 212 个方法的覆盖还不完整（记录在案的 SDK 套件在两个编译器上 1,254/1,254
-          通过），未实现的方法返回显式的 <code>api: unsupported: ...</code>{' '}
-          错误而非假成功；profiling 相关请求未实现。API 构建强制 <code>singleThreaded</code>，因此{' '}
-          <code>--builders</code> 与 checker 并行不会加速 API 构建。
+          对协议中 212 个方法的覆盖还不完整：记录在案的 SDK 套件在两个编译器上 1,254/1,254
+          通过，其中 205 个方法成功响应，另有 15 个 malformed checker
+          请求按已知差异返回错误；未实现的方法返回显式的 错误而非假成功；profiling
+          相关请求未实现。API 构建强制 <code>singleThreaded</code>，因此 <code>--builders</code> 与
+          checker 并行不会加速 API 构建。
         </p>
       </Callout>
       <p>

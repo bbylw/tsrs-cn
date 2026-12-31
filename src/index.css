@@ -23,28 +23,31 @@
 }
 
 @theme {
-  /* 熔炉色板：深炭底色分层，锈橙为主场，tsgo 蓝为对照，酸性绿报一致 */
-  --color-coal: #0a0c12;
-  --color-soot: #10131c;
-  --color-slab: #161a26;
-  --color-raised: #1d2231;
-  --color-seam: #252b3d;
-  --color-seam2: #38405a;
-  --color-edge: #5d6785;
-  --color-ash: #9098ad;
-  --color-fog: #c2c8d8;
-  --color-bone: #ece7dd;
-  --color-ember: #ff5a1f;
-  --color-flare: #ff8a3d;
-  --color-molten: #ffb347;
-  --color-tsgo: #4da6ff;
-  --color-cobalt: #2f6fd0;
-  --color-acid: #9bec4e;
-  --color-warn: #ffc53d;
-  --color-danger: #ff5470;
-  --color-info: #35d0e0;
+  /* 活字校样工坊：暖纸、墨黑、铜红单一点缀，赭石与苔绿只作读数辅助 */
+  --color-coal: #f2ecdf;
+  --color-soot: #faf6ec;
+  --color-slab: #eae2d1;
+  --color-raised: #e1d7c3;
+  --color-seam: #d8cdb8;
+  --color-seam2: #bfb198;
+  --color-edge: #8c7f6b;
+  --color-ash: #6a6052;
+  --color-fog: #3b342b;
+  --color-bone: #1a1712;
+  --color-ember: #b23a1b;
+  --color-flare: #972f14;
+  --color-molten: #8a5a1a;
+  --color-tsgo: #6f6556;
+  --color-cobalt: #857a68;
+  --color-acid: #4c6237;
+  --color-warn: #8a5a1a;
+  --color-danger: #a52a17;
+  --color-info: #6f5a43;
 
   --font-disp:
+    'Newsreader Variable', 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', STSong, SimSun,
+    Georgia, 'Times New Roman', serif;
+  --font-body:
     'Schibsted Grotesk', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Source Han Sans SC',
     'Microsoft YaHei', system-ui, sans-serif;
   --font-mono:
@@ -55,18 +58,15 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   accent-color: var(--color-ember);
   --target-size: 24px;
-  --in-oklab: ;
-  --scrollbar-thumb: #586280;
+  --scrollbar-thumb: #bfb198;
   --scrollbar-track: var(--color-coal);
-}
-
-@supports (background: linear-gradient(in oklab, white, black)) {
-  :root {
-    --in-oklab: in oklab;
-  }
+  --ink: #1a1712;
+  --paper: #f2ecdf;
+  --paper-bright: #faf6ec;
+  --copper: #b23a1b;
 }
 
 @media (pointer: coarse) {
@@ -77,11 +77,11 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --color-ash: #bdc4d8;
-    --color-seam: #485272;
-    --color-edge: #828eb3;
-    --scrollbar-thumb: #ffffff;
-    --scrollbar-track: #000000;
+    --color-ash: #4b4338;
+    --color-seam: #9f927d;
+    --color-seam2: #6f6250;
+    --color-edge: #4b4338;
+    --scrollbar-thumb: #1a1712;
   }
 }
 
@@ -106,7 +106,7 @@ html {
   }
   ::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
-    border-radius: 6px;
+    border-radius: 0;
     border: 2px solid var(--scrollbar-track);
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -115,25 +115,34 @@ html {
 }
 
 body {
-  background: var(--color-coal);
+  background-color: var(--color-coal);
+  background-image:
+    radial-gradient(ellipse 74% 52% at 82% -8%, rgb(178 58 27 / 0.065), transparent 62%),
+    radial-gradient(ellipse 56% 48% at -6% 34%, rgb(138 90 26 / 0.055), transparent 66%),
+    repeating-linear-gradient(0deg, rgb(26 23 18 / 0.016) 0 1px, transparent 1px 4px);
   color: var(--color-bone);
-  font-family: var(--font-disp);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-ember) 72%, transparent);
-  color: #fff;
+  background: var(--color-bone);
+  color: var(--color-coal);
 }
 
 :where(a, code) {
   overflow-wrap: anywhere;
 }
 
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
   outline: 2px solid var(--color-ember);
   outline-offset: 3px;
+}
+
+:where([tabindex='-1']):focus,
+:where([tabindex='-1']):focus-visible {
+  outline: none;
 }
 
 :where(button, select, input[type='search'], header nav a, [role='button']) {
@@ -161,21 +170,28 @@ body {
   inset-block-start: calc(0.75rem + env(safe-area-inset-top, 0px));
   inset-inline-start: calc(0.75rem + env(safe-area-inset-left, 0px));
   z-index: 100;
-  border-radius: 8px;
-  border: 1px solid var(--color-ember);
-  background: var(--color-soot);
+  border-radius: 2px;
+  border: 1px solid var(--color-bone);
+  background: var(--color-bone);
   padding: 0.5rem 0.9rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-bone);
+  color: var(--color-coal);
   text-decoration: none;
-  box-shadow: 0 10px 30px -8px rgb(5 7 12 / 0.85);
+  box-shadow: 4px 4px 0 rgb(178 58 27 / 0.45);
 }
 
 .num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
+}
+
+.latin-em,
+em.latin {
+  font-family: var(--font-disp);
+  font-style: italic;
+  font-weight: 500;
 }
 
 /* ---------- 顶部滚动进度条 ---------- */
@@ -201,13 +217,35 @@ body {
   }
 }
 
-/* ---------- 悬浮顶栏与 Scrollspy ---------- */
-.floating-nav {
-  background: color-mix(in oklab, var(--color-soot) 84%, transparent);
-  border: 1px solid color-mix(in oklab, var(--color-seam2) 55%, transparent);
-  box-shadow:
-    0 1px 0 color-mix(in oklab, #fff 5%, transparent) inset,
-    0 16px 40px -16px rgb(5 7 12 / 0.85);
+/* ---------- 期刊式版头与 Scrollspy ---------- */
+.site-masthead {
+  background: color-mix(in oklab, var(--color-coal) 93%, transparent);
+  border-bottom: 3px double color-mix(in oklab, var(--color-bone) 70%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.wordmark {
+  font-family: var(--font-disp);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.vol-rule {
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  background: var(--color-seam2);
+}
+
+.nav-num {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+  margin-inline-end: 4px;
+  vertical-align: 0.12em;
 }
 
 .nav-spy {
@@ -222,7 +260,7 @@ body {
 }
 
 .nav-spy a:is(:target-current, .target-current) {
-  background: color-mix(in oklab, var(--color-ember) 14%, transparent);
+  background: color-mix(in oklab, var(--color-ember) 10%, transparent);
   color: var(--color-flare);
   font-weight: 600;
 }
@@ -232,9 +270,48 @@ body {
   position: absolute;
   inset-inline: 0.65rem;
   inset-block-end: 2px;
-  height: 2px;
-  border-radius: 999px;
+  height: 1px;
   background: var(--color-ember);
+}
+
+/* ---------- 首屏版次条 ---------- */
+.masthead-strip {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--color-bone);
+  border-bottom: 1px solid var(--color-seam2);
+  padding: 0.55rem 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+
+.masthead-strip > :last-child {
+  text-align: right;
+}
+
+.masthead-strip > :nth-child(2) {
+  font-family: var(--font-disp);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--color-ember);
+}
+
+@media (max-width: 640px) {
+  .masthead-strip {
+    grid-template-columns: 1fr auto;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .masthead-strip > :nth-child(2) {
+    display: none;
+  }
 }
 
 /* ---------- 移动端抽屉（原生 top-layer dialog） ---------- */
@@ -248,9 +325,8 @@ body {
   block-size: 100dvh;
   max-block-size: none;
   border: 0;
-  border-inline-start: 1px solid var(--color-seam);
-  background: color-mix(in oklab, var(--color-soot) 96%, transparent);
-  backdrop-filter: blur(20px);
+  border-inline-start: 1px solid var(--color-seam2);
+  background: var(--color-soot);
   color: var(--color-bone);
   padding: calc(1rem + env(safe-area-inset-top, 0px))
     calc(1.25rem + env(safe-area-inset-right, 0px)) calc(1.25rem + env(safe-area-inset-bottom, 0px))
@@ -288,7 +364,7 @@ body {
 }
 
 .nav-drawer::backdrop {
-  background: rgb(5 7 12 / 0);
+  background: rgb(26 23 18 / 0);
   backdrop-filter: blur(0px);
   transition-property: background-color, backdrop-filter, display, overlay;
   transition-duration: 0.3s;
@@ -297,11 +373,11 @@ body {
 }
 
 .nav-drawer[open]:where(:not([data-closing]))::backdrop {
-  background: rgb(5 7 12 / 0.72);
-  backdrop-filter: blur(6px);
+  background: rgb(26 23 18 / 0.55);
+  backdrop-filter: blur(4px);
 
   @starting-style {
-    background: rgb(5 7 12 / 0);
+    background: rgb(26 23 18 / 0);
     backdrop-filter: blur(0px);
   }
 }
@@ -319,18 +395,22 @@ body {
   contain-intrinsic-block-size: auto 640px;
 }
 
+main > section + section {
+  border-top: 1px solid var(--color-seam);
+}
+
 /* ---------- 背景层 ---------- */
 .blueprint {
   background-image:
-    linear-gradient(color-mix(in oklab, var(--color-seam) 36%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in oklab, var(--color-bone) 7%, transparent) 1px, transparent 1px),
     linear-gradient(
       90deg,
-      color-mix(in oklab, var(--color-seam) 36%, transparent) 1px,
+      color-mix(in oklab, var(--color-bone) 7%, transparent) 1px,
       transparent 1px
     );
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 85% 68% at 50% 8%, black 22%, transparent 78%);
-  mask-image: radial-gradient(ellipse 85% 68% at 50% 8%, black 22%, transparent 78%);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 46% 8%, black 18%, transparent 76%);
+  mask-image: radial-gradient(ellipse 85% 70% at 46% 8%, black 18%, transparent 76%);
 }
 
 .grain-wrap {
@@ -344,7 +424,8 @@ body {
 .grain {
   position: absolute;
   inset: -12%;
-  opacity: 0.035;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -380,7 +461,7 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
     transition:
       opacity 0.65s var(--ease-ui),
       transform 0.65s var(--ease-ui);
@@ -399,7 +480,7 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .stage-in {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
     animation: stage-in 0.75s var(--ease-ui) forwards;
     animation-delay: var(--sd, 0ms);
   }
@@ -412,66 +493,96 @@ body {
   }
 }
 
-/* ---------- 滚动逐词点亮宣言 ---------- */
+/* ---------- 滚动逐词点亮宣言（墨黑横幅） ---------- */
+.tagline-band {
+  position: relative;
+  overflow: hidden;
+  border: 0 !important;
+  background: var(--color-bone) !important;
+  color: var(--color-coal);
+}
+
+.tagline-band::before {
+  content: 'PROOF';
+  position: absolute;
+  right: 3%;
+  top: 4%;
+  font-family: var(--font-disp);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(6rem, 19vw, 17rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: color-mix(in oklab, var(--color-coal) 6%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.tagline-band .tag {
+  color: #dd916e;
+}
+
+.tagline-band .tag::before {
+  background: #dd916e;
+}
+
+.tagline-band p:not(.tag) {
+  font-family: var(--font-disp);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
 .tagline-word {
-  color: color-mix(in oklab, var(--color-bone) 26%, transparent);
+  color: color-mix(in oklab, var(--color-coal) 26%, transparent);
   transition: color 0.55s var(--ease-ui);
 }
 .tagline-word.lit {
-  color: var(--color-bone);
+  color: var(--color-coal);
 }
 .tagline-word.lit.accent {
-  color: var(--color-flare);
+  color: #e39870;
 }
 @media (prefers-reduced-motion: reduce) {
   .tagline-word {
-    color: var(--color-bone);
+    color: var(--color-coal);
     transition: none;
   }
   .tagline-word.accent {
-    color: var(--color-flare);
+    color: #e39870;
   }
 }
 
 /* ---------- 文字 ---------- */
 .hero-h {
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-family: var(--font-disp);
+  font-weight: 600;
+  letter-spacing: -0.025em;
   line-height: 1.06;
-  font-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.75rem);
+  font-size: clamp(2.65rem, 1.7rem + 4.2vw, 5.1rem);
   text-wrap: balance;
 }
+.hero-h em,
+.h2 em {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
 .h2 {
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  font-size: clamp(1.85rem, 1.15rem + 2.6vw, 3rem);
+  font-family: var(--font-disp);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  font-size: clamp(1.95rem, 1.25rem + 2.5vw, 3.3rem);
   text-wrap: balance;
 }
 .lead-pretty {
   text-wrap: pretty;
 }
 .fire-text {
-  background: linear-gradient(
-    95deg var(--in-oklab),
-    var(--color-molten) 0%,
-    var(--color-ember) 52%,
-    var(--color-danger) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-ember);
 }
 .ice-text {
-  background: linear-gradient(
-    95deg var(--in-oklab),
-    var(--color-info),
-    var(--color-tsgo) 60%,
-    var(--color-cobalt)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-ember);
 }
 
 .tag {
@@ -479,77 +590,75 @@ body {
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-flare);
+  color: var(--color-ember);
 }
 .tag::before {
   content: '';
   display: inline-block;
-  width: 20px;
+  width: 24px;
   height: 1px;
   background: var(--color-ember);
 }
 
-/* ---------- 面板与控件 ---------- */
+/* ---------- 面板与控件（校样纸卡） ---------- */
 .panel {
-  background: var(--color-soot);
-  border: 1px solid var(--color-seam);
-  border-radius: 16px;
+  background: color-mix(in oklab, var(--color-soot) 88%, transparent);
+  border: 1px solid var(--color-seam2);
+  border-radius: 3px;
   box-shadow:
-    0 1px 0 color-mix(in oklab, #fff 4%, transparent) inset,
-    0 20px 48px -28px rgb(5 7 12 / 0.85);
+    4px 4px 0 -1px color-mix(in oklab, var(--color-bone) 8%, transparent),
+    0 1px 0 rgb(255 255 255 / 0.55) inset;
 }
 .panel-raised {
-  background: var(--color-slab);
-  border: 1px solid var(--color-seam2);
-  border-radius: 16px;
+  background: var(--color-soot);
+  border: 1px solid var(--color-bone);
+  border-radius: 3px;
   box-shadow:
-    0 1px 0 color-mix(in oklab, #fff 6%, transparent) inset,
-    0 24px 60px -28px rgb(5 7 12 / 0.9);
+    8px 8px 0 -2px color-mix(in oklab, var(--color-bone) 12%, transparent),
+    0 1px 0 rgb(255 255 255 / 0.6) inset;
 }
 .panel-glow {
   position: relative;
 }
-.panel-glow::before {
+.panel-glow::before,
+.panel-glow::after {
   content: '';
   position: absolute;
-  inset: -1px;
-  border-radius: 17px;
-  padding: 1px;
-  background: linear-gradient(
-    140deg,
-    color-mix(in oklab, var(--color-ember) 48%, transparent),
-    transparent 35%,
-    transparent 65%,
-    color-mix(in oklab, var(--color-tsgo) 38%, transparent)
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
+  width: 22px;
+  height: 22px;
   pointer-events: none;
+  z-index: 1;
+}
+.panel-glow::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--color-ember);
+  border-left: 2px solid var(--color-ember);
+}
+.panel-glow::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid var(--color-ember);
+  border-bottom: 2px solid var(--color-ember);
 }
 
 .seg {
   display: inline-flex;
   flex-wrap: wrap;
-  padding: 3px;
+  padding: 2px;
   gap: 2px;
-  background: var(--color-coal);
-  border: 1px solid var(--color-edge);
-  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-soot) 70%, transparent);
+  border: 1px solid var(--color-seam2);
+  border-radius: 3px;
 }
 .seg > button {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: 2px;
   color: var(--color-ash);
   cursor: pointer;
   transition:
@@ -561,18 +670,19 @@ body {
 }
 .seg > button:hover:not(:disabled) {
   color: var(--color-bone);
+  background: color-mix(in oklab, var(--color-slab) 70%, transparent);
 }
 .seg > button:active:not(:disabled) {
   transform: scale(0.97);
 }
 .seg > button[aria-pressed='true'] {
-  color: #fff;
-  background: #c43606;
-  box-shadow: 0 2px 10px -2px color-mix(in oklab, var(--color-ember) 50%, transparent);
+  color: var(--color-coal);
+  background: var(--color-bone);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset;
 }
 .seg.seg-blue > button[aria-pressed='true'] {
-  background: #1f5fb8;
-  box-shadow: 0 2px 10px -2px color-mix(in oklab, var(--color-tsgo) 50%, transparent);
+  color: var(--color-coal);
+  background: var(--color-bone);
 }
 
 .btn-fire {
@@ -582,28 +692,27 @@ body {
   gap: 8px;
   font-weight: 600;
   padding: 10px 20px;
-  border-radius: 10px;
-  color: #fff;
+  border-radius: 2px;
+  color: var(--color-coal);
   cursor: pointer;
-  background: #c83706;
-  border: 1px solid color-mix(in oklab, var(--color-flare) 35%, transparent);
-  box-shadow:
-    0 1px 0 color-mix(in oklab, #fff 20%, transparent) inset,
-    0 10px 26px -10px color-mix(in oklab, var(--color-ember) 65%, transparent);
+  background: var(--color-bone);
+  border: 1px solid var(--color-bone);
+  box-shadow: 3px 3px 0 color-mix(in oklab, var(--color-ember) 55%, transparent);
   transition:
     transform 0.25s var(--ease-ui),
     background-color 0.25s var(--ease-ui),
+    border-color 0.25s var(--ease-ui),
     box-shadow 0.25s var(--ease-ui);
 }
 .btn-fire:hover:not(:disabled) {
-  background: #d93e09;
-  transform: translateY(-1px);
-  box-shadow:
-    0 1px 0 color-mix(in oklab, #fff 24%, transparent) inset,
-    0 14px 34px -10px color-mix(in oklab, var(--color-ember) 75%, transparent);
+  background: var(--color-ember);
+  border-color: var(--color-ember);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 color-mix(in oklab, var(--color-bone) 28%, transparent);
 }
 .btn-fire:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 color-mix(in oklab, var(--color-bone) 28%, transparent);
 }
 .btn-fire:disabled {
   opacity: 0.68;
@@ -617,10 +726,10 @@ body {
   gap: 8px;
   font-weight: 600;
   padding: 10px 18px;
-  border-radius: 10px;
+  border-radius: 2px;
   color: var(--color-fog);
-  border: 1px solid var(--color-edge);
-  background: color-mix(in oklab, var(--color-slab) 70%, transparent);
+  border: 1px solid var(--color-seam2);
+  background: transparent;
   cursor: pointer;
   transition:
     border-color 0.25s var(--ease-ui),
@@ -630,8 +739,8 @@ body {
 }
 .btn-ghost:hover:not(:disabled) {
   color: var(--color-bone);
-  border-color: var(--color-tsgo);
-  background: color-mix(in oklab, var(--color-cobalt) 14%, transparent);
+  border-color: var(--color-bone);
+  background: color-mix(in oklab, var(--color-slab) 55%, transparent);
   transform: translateY(-1px);
 }
 .btn-ghost:active:not(:disabled) {
@@ -640,9 +749,9 @@ body {
 
 .chip {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 3px 9px;
-  border-radius: 6px;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 2px;
   border: 1px solid var(--color-seam2);
   background: var(--color-slab);
   color: var(--color-ash);
@@ -650,25 +759,25 @@ body {
 }
 
 .link-u {
-  color: var(--color-tsgo);
+  color: var(--color-flare);
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--color-tsgo) 45%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--color-ember) 45%, transparent);
   text-underline-offset: 3px;
   transition:
     color 0.25s var(--ease-ui),
     text-decoration-color 0.25s var(--ease-ui);
 }
 .link-u:hover {
-  color: var(--color-info);
-  text-decoration-color: var(--color-info);
+  color: var(--color-bone);
+  text-decoration-color: var(--color-bone);
   text-decoration-thickness: 2px;
 }
 
 input[type='search'],
 select {
-  background: var(--color-coal);
-  border: 1px solid var(--color-edge);
-  border-radius: 10px;
+  background: var(--color-soot);
+  border: 1px solid var(--color-seam2);
+  border-radius: 2px;
   color: var(--color-bone);
   font-size: 0.82rem;
   padding: 8px 12px;
@@ -679,7 +788,7 @@ select {
 input[type='search']:focus-visible,
 select:focus-visible {
   border-color: var(--color-ember);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ember) 22%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ember) 18%, transparent);
 }
 input[type='search']::placeholder {
   color: color-mix(in oklab, var(--color-ash) 78%, transparent);
@@ -703,21 +812,22 @@ select option {
     align-items: center;
     gap: 0.5rem;
     min-inline-size: 9.5rem;
-    background: var(--color-coal);
+    background: var(--color-soot);
     color: var(--color-bone);
-    border: 1px solid var(--color-edge);
-    border-radius: 10px;
-    padding: 8px 12px;
+    border: 1px solid var(--color-seam2);
+    border-radius: 2px;
+    padding: 6px 10px;
+    font-size: 0.76rem;
   }
 
   select.brand-select::picker(select) {
     background: var(--color-soot);
     color: var(--color-bone);
-    border: 1px solid var(--color-edge);
-    border-radius: 12px;
-    padding: 0.35rem;
+    border: 1px solid var(--color-seam2);
+    border-radius: 2px;
+    padding: 0.3rem;
     margin-block-start: 4px;
-    box-shadow: 0 18px 40px -12px rgb(5 7 12 / 0.85);
+    box-shadow: 6px 6px 0 -2px rgb(26 23 18 / 0.16);
   }
 
   select.brand-select::picker-icon {
@@ -725,8 +835,8 @@ select option {
   }
 
   select.brand-select option {
-    padding: 0.45rem 0.6rem;
-    border-radius: 8px;
+    padding: 0.42rem 0.6rem;
+    border-radius: 2px;
     cursor: pointer;
     color: var(--color-fog);
   }
@@ -737,7 +847,7 @@ select option {
   }
 
   select.brand-select option:checked {
-    background: color-mix(in oklab, var(--color-ember) 18%, transparent);
+    background: color-mix(in oklab, var(--color-ember) 14%, transparent);
     color: var(--color-flare);
     font-weight: 600;
   }
@@ -751,34 +861,24 @@ select option {
 .lane {
   position: relative;
   display: block;
-  border-radius: 4px;
+  border-radius: 1px;
   overflow: hidden;
-  background: color-mix(in oklab, var(--color-seam) 48%, transparent);
+  background: color-mix(in oklab, var(--color-seam) 62%, transparent);
 }
 .lane-fill {
   position: absolute;
   inset: 0 auto 0 0;
-  border-radius: 4px;
+  border-radius: 1px;
   transition: width 0.6s var(--ease-ui);
 }
 .lane-fill.go {
-  background: linear-gradient(90deg var(--in-oklab), var(--color-cobalt), var(--color-tsgo));
+  background: linear-gradient(90deg, #b7ac9a, var(--color-tsgo));
 }
 .lane-fill.rs {
-  background: linear-gradient(
-    90deg var(--in-oklab),
-    #c83706,
-    var(--color-ember) 60%,
-    var(--color-molten)
-  );
+  background: linear-gradient(90deg, #c95733, var(--color-ember) 65%, var(--color-flare));
 }
 .lane-fill.fast {
-  background: linear-gradient(
-    90deg var(--in-oklab),
-    var(--color-ember),
-    var(--color-molten) 55%,
-    var(--color-acid)
-  );
+  background: linear-gradient(90deg, #b07a2f, var(--color-molten));
 }
 .lane-fill.live {
   transition: none;
@@ -792,7 +892,7 @@ select option {
     background: linear-gradient(
       90deg,
       transparent,
-      color-mix(in oklab, #fff 30%, transparent),
+      color-mix(in oklab, #fff 36%, transparent),
       transparent
     );
     animation: shimmer 0.9s linear infinite;
@@ -811,12 +911,12 @@ select option {
 /* ---------- 跑马灯 ---------- */
 .marquee {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
 }
 .marquee-track {
   display: flex;
-  gap: 3rem;
+  gap: 2.5rem;
   width: max-content;
 }
 .marquee-dupe {
@@ -830,7 +930,7 @@ select option {
   .marquee-track {
     flex-wrap: wrap;
     width: auto;
-    gap: 0.75rem 1.75rem;
+    gap: 0.5rem 1.5rem;
   }
   .marquee-dupe {
     display: none;
@@ -838,7 +938,7 @@ select option {
 }
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track {
-    animation: marquee 38s linear infinite;
+    animation: marquee 44s linear infinite;
   }
   .marquee:hover .marquee-track,
   .marquee:focus-within .marquee-track,
@@ -852,17 +952,25 @@ select option {
   }
 }
 
-/* ---------- 终端 ---------- */
+/* ---------- 终端与印刷色标 ---------- */
 .term-dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 999px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-bone) 25%, transparent);
+}
+.term-line {
+  background: var(--color-bone);
+  color: #efe6d4;
+  border: 1px solid var(--color-bone);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 color-mix(in oklab, var(--color-ember) 45%, transparent);
 }
 .caret {
   display: inline-block;
-  width: 8px;
+  width: 7px;
   height: 1.05em;
-  background: var(--color-ember);
+  background: #e39870;
   vertical-align: text-bottom;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -895,7 +1003,7 @@ select option {
 }
 
 .story-img {
-  filter: saturate(0.86) contrast(1.04);
+  filter: sepia(0.22) saturate(0.82) contrast(1.03);
   transition: filter 0.5s var(--ease-ui);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -909,17 +1017,48 @@ select option {
   }
 }
 .story-fig:hover .story-img {
-  filter: saturate(1.02) contrast(1.06);
+  filter: sepia(0.08) saturate(0.98) contrast(1.05);
 }
 
 section[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 88px;
 }
 .nw {
   white-space: nowrap;
 }
 
+/* ---------- 页脚求助卡 ---------- */
+.issue-card {
+  background: var(--color-bone);
+  color: var(--color-coal);
+  border: 1px solid var(--color-bone);
+  border-radius: 2px;
+  box-shadow: 5px 5px 0 color-mix(in oklab, var(--color-ember) 55%, transparent);
+  transition:
+    background-color 0.3s var(--ease-ui),
+    transform 0.3s var(--ease-ui),
+    box-shadow 0.3s var(--ease-ui);
+}
+.issue-card:hover {
+  background: var(--color-ember);
+  border-color: var(--color-ember);
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 color-mix(in oklab, var(--color-bone) 22%, transparent);
+}
+
 /* ---------- 视图过渡 ---------- */
+/* 旧页像一张校样纸从新页上方退场：新页保持不透明，避免两页文字重影。 */
+::view-transition-old(root) {
+  animation: 200ms cubic-bezier(0.4, 0, 0.2, 1) both proof-out;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+@keyframes proof-out {
+  to {
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -957,7 +1096,15 @@ section[id] {
     background: Highlight;
     forced-color-adjust: none;
   }
-  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]:not([tabindex='-1'])
+  ):focus-visible {
     outline: 2px solid Highlight;
   }
 }
@@ -965,8 +1112,9 @@ section[id] {
 /* ---------- 文档排版 ---------- */
 .prose-tsrs {
   color: var(--color-fog);
-  font-size: 0.95rem;
-  line-height: 1.85;
+  font-size: 1rem;
+  line-height: 1.9;
+  counter-reset: sec;
 }
 .prose-tsrs > * + * {
   margin-top: 1.1em;
@@ -977,16 +1125,27 @@ section[id] {
   text-wrap: pretty;
 }
 .prose-tsrs h2 {
-  font-size: 1.45rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  counter-increment: sec;
+  font-family: var(--font-disp);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
   line-height: 1.25;
   color: var(--color-bone);
-  margin-top: 2.2em;
+  margin-top: 2.6em;
   padding-top: 1.4em;
-  border-top: 1px solid var(--color-seam);
+  border-top: 1px solid var(--color-seam2);
   scroll-margin-top: 96px;
   text-wrap: balance;
+}
+.prose-tsrs h2::before {
+  content: '§ ' counter(sec, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--color-ember);
 }
 .prose-tsrs h2:first-child {
   margin-top: 0;
@@ -994,10 +1153,11 @@ section[id] {
   border-top: 0;
 }
 .prose-tsrs h3 {
-  font-size: 1.08rem;
-  font-weight: 700;
+  font-family: var(--font-disp);
+  font-size: 1.22rem;
+  font-weight: 600;
   color: var(--color-bone);
-  margin-top: 1.8em;
+  margin-top: 2em;
   scroll-margin-top: 96px;
   text-wrap: balance;
 }
@@ -1007,25 +1167,37 @@ section[id] {
   font-weight: 700;
 }
 .prose-tsrs a {
-  color: var(--color-tsgo);
+  color: var(--color-flare);
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--color-tsgo) 40%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--color-ember) 42%, transparent);
   text-underline-offset: 3px;
-  transition: color 0.25s var(--ease-ui);
+  transition:
+    color 0.25s var(--ease-ui),
+    text-decoration-color 0.25s var(--ease-ui);
 }
 .prose-tsrs a:hover {
-  color: var(--color-info);
+  color: var(--color-bone);
+  text-decoration-color: var(--color-bone);
   text-decoration-thickness: 2px;
 }
 .prose-tsrs code {
   font-family: var(--font-mono);
   font-size: 0.84em;
-  background: color-mix(in oklab, var(--color-raised) 80%, transparent);
+  background: var(--color-slab);
   border: 1px solid var(--color-seam);
-  border-radius: 6px;
+  border-radius: 2px;
   padding: 0.12em 0.4em;
-  color: var(--color-molten);
+  color: var(--color-flare);
   overflow-wrap: anywhere;
+}
+.prose-tsrs pre {
+  background: var(--color-bone);
+  border: 1px solid var(--color-bone);
+  border-radius: 2px;
+  padding: 1rem 1.15rem;
+  color: #efe6d4;
+  overflow-x: auto;
+  box-shadow: 4px 4px 0 -1px color-mix(in oklab, var(--color-bone) 14%, transparent);
 }
 .prose-tsrs pre code {
   white-space: pre;
@@ -1033,7 +1205,9 @@ section[id] {
   background: none;
   border: 0;
   padding: 0;
-  color: var(--color-bone);
+  color: #efe6d4;
+  font-size: 0.82rem;
+  line-height: 1.75;
 }
 .prose-tsrs ul,
 .prose-tsrs ol {
@@ -1050,11 +1224,11 @@ section[id] {
   content: '';
   position: absolute;
   left: -1em;
-  top: 0.82em;
+  top: 0.86em;
   width: 7px;
   height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--color-ember), var(--color-molten));
+  border-radius: 0;
+  background: var(--color-ember);
 }
 .prose-tsrs ol {
   list-style: decimal;
@@ -1069,37 +1243,37 @@ section[id] {
 }
 .prose-tsrs blockquote {
   border-left: 3px solid var(--color-ember);
-  background: color-mix(in oklab, var(--color-ember) 7%, transparent);
-  border-radius: 0 10px 10px 0;
+  background: color-mix(in oklab, var(--color-ember) 5%, transparent);
+  border-radius: 0 2px 2px 0;
   padding: 0.8em 1.1em;
   color: var(--color-fog);
 }
 .prose-tsrs hr {
   border: 0;
-  border-top: 1px solid var(--color-seam);
+  border-top: 1px solid var(--color-seam2);
   margin: 2em 0;
 }
 .prose-tsrs table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
 }
 .prose-tsrs th {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-ash);
   text-align: left;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--color-seam2);
+  border-bottom: 1px solid var(--color-bone);
   white-space: nowrap;
   text-wrap: balance;
 }
 .prose-tsrs td {
   padding: 9px 12px;
-  border-bottom: 1px solid color-mix(in oklab, var(--color-seam) 60%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-seam) 78%, transparent);
   vertical-align: top;
 }
 .prose-tsrs tr:hover td {
@@ -1108,9 +1282,9 @@ section[id] {
 .doc-scroll {
   overflow-x: auto;
   max-inline-size: 100%;
-  border: 1px solid var(--color-seam);
-  border-radius: 12px;
-  background: color-mix(in oklab, var(--color-coal) 72%, transparent);
+  border: 1px solid var(--color-seam2);
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--color-soot) 72%, transparent);
 }
 .doc-scroll table {
   margin: 0;
@@ -1130,11 +1304,12 @@ section[id] {
 .callout {
   display: flex;
   gap: 12px;
-  border-radius: 12px;
+  border-radius: 2px;
   border: 1px solid;
+  border-left-width: 3px;
   padding: 14px 16px;
-  font-size: 0.88rem;
-  line-height: 1.7;
+  font-size: 0.9rem;
+  line-height: 1.75;
 }
 .callout .callout-ico {
   font-family: var(--font-mono);
@@ -1142,30 +1317,112 @@ section[id] {
   flex-shrink: 0;
 }
 .callout-info {
-  border-color: color-mix(in oklab, var(--color-info) 40%, transparent);
-  background: color-mix(in oklab, var(--color-info) 8%, transparent);
+  border-color: var(--color-seam2);
+  border-left-color: var(--color-ember);
+  background: color-mix(in oklab, var(--color-slab) 42%, transparent);
 }
 .callout-info .callout-ico {
-  color: var(--color-info);
+  color: var(--color-ember);
 }
 .callout-warn {
   border-color: color-mix(in oklab, var(--color-warn) 40%, transparent);
-  background: color-mix(in oklab, var(--color-warn) 8%, transparent);
+  border-left-color: var(--color-warn);
+  background: color-mix(in oklab, var(--color-warn) 7%, transparent);
 }
 .callout-warn .callout-ico {
   color: var(--color-warn);
 }
 .callout-acid {
-  border-color: color-mix(in oklab, var(--color-acid) 40%, transparent);
-  background: color-mix(in oklab, var(--color-acid) 8%, transparent);
+  border-color: color-mix(in oklab, var(--color-acid) 38%, transparent);
+  border-left-color: var(--color-acid);
+  background: color-mix(in oklab, var(--color-acid) 7%, transparent);
 }
 .callout-acid .callout-ico {
   color: var(--color-acid);
 }
 .callout-danger {
-  border-color: color-mix(in oklab, var(--color-danger) 40%, transparent);
-  background: color-mix(in oklab, var(--color-danger) 8%, transparent);
+  border-color: color-mix(in oklab, var(--color-danger) 38%, transparent);
+  border-left-color: var(--color-danger);
+  background: color-mix(in oklab, var(--color-danger) 6%, transparent);
 }
 .callout-danger .callout-ico {
   color: var(--color-danger);
+}
+
+/* ---------- 墨色代码样张 ---------- */
+.code-slip {
+  background: var(--color-bone);
+  border-color: var(--color-bone);
+  color: #efe6d4;
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 -1px color-mix(in oklab, var(--color-bone) 14%, transparent);
+}
+.code-slip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(242 236 223 / 0.16);
+  padding: 0.45rem 0.9rem;
+}
+.code-slip-head > span {
+  color: rgb(242 236 223 / 0.55);
+}
+.code-slip pre {
+  color: #efe6d4;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.code-slip button {
+  border-color: rgb(242 236 223 / 0.28) !important;
+  background: rgb(242 236 223 / 0.06) !important;
+  color: #e7dcc7 !important;
+}
+.code-slip button:hover {
+  border-color: #e39870 !important;
+  color: #f4c4a8 !important;
+}
+
+/* ---------- 图例与统计巨字 ---------- */
+.legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 0;
+}
+.legend-ts {
+  background: var(--color-tsgo);
+}
+.legend-rs {
+  background: var(--color-ember);
+}
+.legend-fast {
+  background: var(--color-molten);
+}
+
+.stat-figure {
+  font-family: var(--font-disp);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.footer-rule {
+  border-top: 3px double color-mix(in oklab, var(--color-bone) 45%, transparent);
+}
+.story-fig {
+  border-radius: 2px;
+  box-shadow: 5px 5px 0 -1px color-mix(in oklab, var(--color-bone) 12%, transparent);
+}
+.doc-body h1 {
+  letter-spacing: -0.02em;
+}
+.doc-body .panel {
+  transition:
+    transform 0.25s var(--ease-ui),
+    border-color 0.25s var(--ease-ui);
+}
+.doc-body .panel:hover {
+  border-color: var(--color-bone);
+}
+.doc-body .nav-drawer {
+  box-shadow: none;
 }

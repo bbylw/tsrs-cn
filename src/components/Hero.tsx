@@ -40,7 +40,7 @@ function Sparks() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const COLORS = ['255,90,31', '255,179,71', '77,166,255'];
+    const COLORS = ['178,58,27', '138,90,26', '76,98,55'];
     const parts = Array.from({ length: 34 }, () => ({
       x: Math.random(),
       y: Math.random(),
@@ -198,11 +198,11 @@ function RaceTerminal() {
       </div>
 
       <div className="space-y-4 px-4 py-5 md:px-5">
-        <p className="num rounded-lg border border-seam/80 bg-coal/80 px-3 py-2 text-xs text-ash">
-          <span className="text-ember" aria-hidden="true">
+        <p className="term-line num px-3.5 py-2.5 text-xs">
+          <span className="text-[#e39870]" aria-hidden="true">
             $
           </span>{' '}
-          <span className="text-fog">tsrs --noEmit --fast -p {project.name}</span>
+          <span className="text-[#efe6d4]">tsrs --noEmit --fast -p {project.name}</span>
           {!race.allDone && <span className="caret ml-1" aria-hidden="true" />}
         </p>
 
@@ -258,9 +258,17 @@ export function Hero() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">
+    <section id="top" className="relative overflow-hidden pt-24 pb-14 md:pt-28 md:pb-20">
       <div className="blueprint absolute inset-0" aria-hidden="true" />
       <Sparks />
+
+      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+        <div className="masthead-strip stage-in mb-9 md:mb-12">
+          <span>第 07 卷 · 校样 7.1.1</span>
+          <span>Type Foundry Proof</span>
+          <span>2026-12-31 · Apache-2.0</span>
+        </div>
+      </div>
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 md:px-8 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:gap-12">
         <div className="min-w-0 max-w-[680px]">
@@ -275,16 +283,22 @@ export function Hero() {
           >
             同一份语义，
             <br />
-            <span className="fire-text">Rust 的速度。</span>
+            <span className="fire-text">
+              <em>Rust</em> 的速度。
+            </span>
           </h1>
           <p
-            className="lead-pretty stage-in mt-5 max-w-[58ch] text-base leading-relaxed text-fog md:text-lg"
+            className="lead-pretty stage-in mt-6 max-w-[58ch] text-base leading-[1.85] text-fog md:text-[17px]"
             style={{ '--sd': '160ms' } as CSSProperties}
           >
-            tsrs 是 TypeScript 7 编译器与语言服务器的 Rust 直替。默认模式与官方行为逐项对齐；开启{' '}
-            <code className="num rounded bg-slab px-1.5 py-0.5 text-sm text-bone">--fast</code> 后在
-            19 个大型项目上提速 <span className="num font-semibold text-bone">1.71×–6.62×</span>
-            ，峰值内存降低 <span className="num font-semibold text-bone">1.70×–2.75×</span>。
+            tsrs 7.1.1 是 TypeScript 7 编译器与语言服务器的 Rust
+            直替。默认模式与官方行为逐项对齐；开启{' '}
+            <code className="num rounded-sm border border-seam bg-slab px-1.5 py-0.5 text-sm text-bone">
+              --fast
+            </code>{' '}
+            后在 19 个大型项目上提速{' '}
+            <span className="num nw font-semibold text-bone">1.71×–6.62×</span>，峰值内存降低{' '}
+            <span className="num nw font-semibold text-bone">1.70×–2.75×</span>。
           </p>
 
           <div
@@ -293,30 +307,19 @@ export function Hero() {
           >
             <a className="btn-fire text-base" href="#start">
               三步跑通
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" />
-              </svg>
             </a>
             <a
-              className="link-u inline-flex items-center gap-1.5 text-sm font-semibold text-fog hover:text-bone"
+              className="link-u inline-flex items-center gap-1.5 text-sm font-semibold"
               href="https://tsrs-playground.void.app"
               rel="noreferrer"
               target="_blank"
             >
-              浏览器 playground <span aria-hidden="true">↗</span>
+              浏览器 playground
             </a>
           </div>
 
           <div
-            className="stage-in mt-7 flex max-w-md items-center gap-3 rounded-xl border border-seam bg-soot px-3.5 py-2.5"
+            className="stage-in mt-7 flex max-w-md items-center gap-3 rounded-sm border border-seam2 bg-soot/80 px-3.5 py-2.5"
             style={{ '--sd': '320ms' } as CSSProperties}
           >
             <span className="num select-none text-ember" aria-hidden="true">
@@ -329,10 +332,10 @@ export function Hero() {
           </div>
 
           <p
-            className="stage-in num mt-5 text-xs text-ash"
+            className="stage-in num mt-5 text-[10px] tracking-[0.03em] text-ash sm:text-[11px]"
             style={{ '--sd': '400ms' } as CSSProperties}
           >
-            7.1.0 · Apache-2.0 · 目标 TypeScript 7.1.2 · 19/19 基准零差异
+            7.1.1 · Apache-2.0 · 目标 TypeScript 7.1.2 · 19/19 基准零差异
           </p>
         </div>
 
@@ -343,32 +346,34 @@ export function Hero() {
 
       <div className="relative mx-auto mt-14 max-w-7xl px-5 md:mt-20 md:px-8">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="num text-[11px] tracking-[0.18em] text-ash uppercase">已在这些项目上验证</p>
+          <p className="num text-[10px] tracking-[0.18em] text-ash uppercase">
+            受检项目 · 19 Index
+          </p>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="num cursor-pointer rounded-md px-2 py-1 text-[11px] text-ash transition-colors hover:bg-slab hover:text-bone"
+            className="num cursor-pointer rounded-sm px-2 py-1 text-[11px] text-ash transition-colors hover:bg-slab hover:text-bone"
           >
             {paused ? '继续滚动' : '暂停滚动'}
           </button>
         </div>
         <div
-          className="marquee border-y border-seam/70 py-3"
+          className="marquee border-y border-bone/70 py-3"
           data-paused={paused ? 'true' : undefined}
         >
-          <div className="marquee-track num text-sm text-ash">
-            {marqueeNames.map((n) => (
-              <span key={n} className="flex items-center gap-3">
-                <span className="text-ember/60" aria-hidden="true">
-                  ◆
+          <div className="marquee-track num text-sm text-fog">
+            {marqueeNames.map((n, i) => (
+              <span key={n} className="flex items-baseline gap-2">
+                <span className="text-[10px] text-ember" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
                 {n}
               </span>
             ))}
             <span className="marquee-dupe" aria-hidden="true">
-              {marqueeNames.map((n) => (
-                <span key={`dup-${n}`} className="flex items-center gap-3">
-                  <span className="text-ember/60">◆</span>
+              {marqueeNames.map((n, i) => (
+                <span key={`dup-${n}`} className="flex items-baseline gap-2">
+                  <span className="text-[10px] text-ember">{String(i + 1).padStart(2, '0')}</span>
                   {n}
                 </span>
               ))}

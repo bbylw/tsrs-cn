@@ -23,8 +23,9 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
       <p>
         默认模式固定 4 个 checker（按文件数封顶）。fast 模式下：16 核以内每核一个，之后取 16
         与核数一半的较大值， 上限 <strong>32</strong>；若平均每个 checker 分到的待检查文件少于 32
-        个，数量会递减，最少 4， 且永远不会超过文件数。<code>--build</code> 在两种模式下都是每个项目
-        4 个。两种编译器最终都把数量夹在 1–256 与文件数之间。
+        个，数量会递减，最少 4， 且永远不会超过文件数。<code>--build</code> 默认仍是每个项目 4 个；
+        <code>--build --fast</code> 则按每 32 个待检查文件分配 1 个 checker，至少为每 8 核 1
+        个（1–4），上限与普通 fast 模式相同。两种编译器最终都把数量夹在 1–256 与文件数之间。
       </p>
 
       <H2 id="fast-scheduling">目录局部性与 work stealing</H2>
@@ -40,17 +41,23 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
       <DocTable
         head={['特性', '默认', 'fast']}
         rows={[
-          ['union-front 缓存', '关闭', '开启'],
+          ['union-front 缓存', '开启（只跳过不创建类型、不产生实例化的遍历，行为不变）', '开启'],
           ['indexed-access 缓存', '关闭', '开启'],
           [
             'inference-walk 缓存（TSRS_INFER_MEMO）',
             '开启（仅跳过不创建类型/无副作用的遍历，行为不变）',
             '开启',
           ],
+          ['exact keyof 缓存', '开启（保留实例化计数）', '开启'],
           [
             'keyof 与重映射稳态缓存',
             '关闭',
             '开启（缓存映射/联合类型 keyof、重映射泛型检查与成员解析顶层别名实例化；mikro-orm 16 核提速 1.6 倍）',
+          ],
+          [
+            '联合成员遍历顺序',
+            '按 Go 顺序逐个检查',
+            '联合同时含 indexed access 与条件类型时，若检查失败即可停止则先试条件类型，可避免递归实例化并改变 TS2589 是否触发；会报错的检查、按位置匹配联合成员或使用 --checkerAssignment go 时仍按 Go 顺序',
           ],
           [
             '联合标签索引与快速路径',
@@ -74,11 +81,10 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
       <ul>
         <li>
           <strong>惰性类型成员</strong>
-          ：默认模式已使用参考实现的成员布局（类、接口与元组按需实例化）并直接应用条件类型
-          mapper（可用 <code>TSRS_LAZY_COND_MAPPER=0</code> 关闭对比）；<code>--fast</code>{' '}
-          进一步开启惰性 <code>keyof</code> 映射成员以及推理 mapper 与元组字面量索引快捷路径，{' '}
-          <code>--noLazyMembers</code> 或 <code>TSRS_LAZY_MEMBERS=0</code> 可在 fast
-          模式下单独关掉。
+          ：默认模式使用参考实现的成员布局（类、接口与元组按需实例化）；<code>--fast</code>{' '}
+          进一步开启惰性 <code>keyof</code> 映射成员，以及条件/inference mapper
+          与元组字面量索引快捷路径， <code>--noLazyMembers</code> 或{' '}
+          <code>TSRS_LAZY_MEMBERS=0</code> 可在 fast 模式下单独关掉。
         </li>
         <li>
           <strong>
@@ -90,15 +96,13 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
           单独控制，watch、LSP 与 API 模式不可用。
         </li>
         <li>
-          <strong>释放已完成的叶子文件</strong>：已在<strong>默认与 fast 两种模式</strong>
-          下对符合条件的一次性 <code>--noEmit</code> 运行启用——需要带压缩指针的 Unix
-          构建、不输出声明、未加 <code>--explainFiles</code>，且加载文件前算出的 checker 上界不超过
+          <strong>释放已完成的叶子文件</strong>：两种模式都会对符合条件的非增量一次性{' '}
+          <code>--noEmit</code> 运行启用——需要带压缩指针的 Unix 构建、不输出声明、未加{' '}
+          <code>--explainFiles</code>，且加载文件前算出的 checker 上界不超过
           16（之后因项目小而降计数并不启用它；
           <code>TSRS_FREE_LEAVES=1</code> 只绕过这个数量上限，<code>TSRS_FREE_LEAVES=0</code>{' '}
-          可关闭）。
-          <strong>默认模式</strong>还会在尚无 <code>.tsbuildinfo</code> 的冷{' '}
-          <code>--incremental --noEmit</code> 检查中释放干净的叶子文件（vscode 非增量峰值降
-          14%、冷增量降 15%，t3code-server 降 3.5%–7%，释放页以 4 MiB 为批次归还系统）。
+          可关闭）。<strong>默认模式</strong>
+          还会在符合条件的增量检查中释放干净的叶子文件（冷、热运行均可）。
         </li>
         <li>
           另有显式内存目标 <code>--fast --maxMemory &lt;size&gt;</code>：超过后用一个新 checker
@@ -108,8 +112,8 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
 
       <H2 id="fast-bench">基准收益</H2>
       <p>
-        上游公开的发布对比测于 2026-10-28，机器为 Apple M3 Max（14 核、36 GB、Darwin
-        arm64），二进制为 tsrs <code>0.20.1-ts7.1.0-beta</code> 与 TypeScript 7.1.0-beta，命令为{' '}
+        公开的发布对比测于 2026-10-28，机器为 Apple M3 Max（14 核、36 GB、Darwin arm64），二进制为
+        tsrs <code>0.20.1-ts7.1.0-beta</code> 与 TypeScript 7.1.0-beta，命令为{' '}
         <code>-p &lt;project&gt; --noEmit --incremental false --pretty false</code>（fast 列另加{' '}
         <code>--fast</code>）， 取交错运行的中位数（tsrs 10 次、TypeScript 5 次，Hyperfine 2.0.0）：
       </p>

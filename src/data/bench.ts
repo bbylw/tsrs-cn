@@ -363,7 +363,7 @@ export const WATCH_EXTRA = {
   },
   idle: '签名作业完成后，30 秒内 0 次中断唤醒、0 ms CPU。',
   ctrlc: 'Ctrl-C 空闲时 88 ms 退出，周期中 23 ms。',
-  suites: 'tscWatch 39/42 · tsbuildWatch 57/65 场景基线通过（与 Linux 相同）。',
+  suites: 'tscWatch 40/42 · tsbuildWatch 65/65 场景基线通过（Linux、macOS 与 Windows）。',
   memoryFix:
     '分支往返（4,037 个文件改写）8 轮后 RSS：修复前 2.5→16.6 GB（+1.85 GB/轮），修复后 2.5→6.2 GB（约 0.5 GB/轮）；-b --watch 4 轮 2.3→6.9 GB 降到 2.4→3.8 GB。',
 };
@@ -420,10 +420,10 @@ export const CONFORMANCE = [
   {
     id: 'baselines',
     label: '编译器基线',
-    big: '13,700',
+    big: '14,133',
     unit: '条错误基线全匹配',
     detail:
-      '另有 12,998 条 .types 与 .symbols 基线、13,626 条 JS/声明基线、149 条 JS map、156 条 source-map 记录，Go 与 canonical 两种 checker 历史下都匹配。',
+      'fast 预设匹配 14,122 条；另有 13,380 条 .types 与 .symbols 基线（fast 13,369）、14,057 条 JS 基线（fast 14,046）、153 条 JS map 与 160 条 source-map 记录。',
   },
   {
     id: 'fourslash',
@@ -431,14 +431,23 @@ export const CONFORMANCE = [
     big: '4,243',
     unit: '/ 4,651 组通过 · 0 失败',
     detail:
-      '语言服务交互测试门槛：至少 4,243 个被 exercised 的组（其余 408 组为上游跳过），且拒绝任何失败组。',
+      '语言服务交互测试门槛：至少 4,243 个被执行的组（其余 408 组被 TypeScript 自身跳过），且拒绝任何失败组。',
   },
   {
     id: 'nodeapi',
     label: 'Node API',
     big: '1,254',
     unit: '/ 1,254 测试通过',
-    detail: 'SDK 套件在两个编译器上全过；协议共 212 个方法。',
+    detail:
+      'SDK 套件在两个编译器上全过；协议共 212 个方法，其中 205 个成功响应，15 个 malformed checker 请求为已知差异。',
+  },
+  {
+    id: 'buildwatch',
+    label: '构建与监听',
+    big: '65 / 65',
+    unit: 'tsbuildWatch 场景通过',
+    detail:
+      '--build 通过 297/300 tsbuild 与 342/365 tsc 场景；--watch 通过 40/42 tscWatch，三项平台为 Linux、macOS 与 Windows（7.1.1 补齐 Windows 后端）。',
   },
   {
     id: 'determinism',
@@ -452,9 +461,9 @@ export const CONFORMANCE = [
     id: 'repos',
     label: '千仓对照',
     big: '1,000',
-    unit: '个热门 TS 仓库',
+    unit: '个热门 TS 代码库',
     detail:
-      'qualifying 变更合入 main 后，与 pinned tsgo 对照诊断（默认与严格 --checkers 4 两种模式）；报告含 diff 与覆盖率。通过率在 workflow 报告里，仓库未提交汇总数字。',
+      'qualifying 变更合入 main 后，与 pinned tsgo 对照诊断（默认与严格 --checkers 4 两种模式）；报告含 diff 与覆盖率。通过率在 workflow 报告里，项目未提交汇总数字。',
   },
   {
     id: 'wasm',
@@ -463,14 +472,27 @@ export const CONFORMANCE = [
     unit: '例样本字节级一致',
     detail: '@tsrs/wasm 与原生 --singleThreaded 在 2,000 例一致性样本上输出字节相同。',
   },
+  {
+    id: 'platforms',
+    label: '预编译平台',
+    big: '8',
+    unit: '个原生平台包',
+    detail:
+      'macOS arm64/x64、Linux x64/arm64（glibc 与 musl）、Windows x64/arm64，另有 @tsrs/wasm；7.1.1 起 Linux arm64 兼容 ARMv8.0，musl 默认 PGO+BOLT，glibc 要求降至 2.34。',
+  },
 ];
 
-/** Recent releases (GitHub releases API, fetched 2026-12-19). */
+/** Recent releases (GitHub releases API, fetched 2026-12-31). */
 export const RELEASES = [
+  {
+    v: '7.1.1',
+    date: '2026-12-31',
+    note: 'tsrs 补丁发布：新增 tsrs-lint headless --incremental 增量 lint（#1591）、content-mapped 文件 lint 与 Ignore 范围处理（#1257、#1259）；移植 Windows 的 --watch / -b --watch 后端（#1584）；noEmitOnError 下并行 emit 让冷构建最多省 38% 时间（#1586），--noCheck JS emit 快 34%（#1592），paths 查找缓存让 mui-docs 声明 emit 快 24%（#1583），LSP Find Implementations 最多快 13 倍（#1573）且每请求只建一次 import map（#1571）；Linux arm64 支持 ARMv8.0（#1460），musl 构建启用 PGO+BOLT 使 Alpine 检查快 13–16%（#1545）；glibc 要求下调至 2.34（#1499），Node.js 钉到 26.15.1；lint 规则同步 tsgolint 7.1.2000，并修复一批 checker、scanner、emit、watch 与 LSP 边界问题。',
+  },
   {
     v: '7.1.0',
     date: '2026-12-18',
-    note: '首个 TypeScript 7.1 稳定对齐版本：源码钉升至 TypeScript 7.1.2（microsoft/TypeScript@715a8bf8d11b，同步 13 项上游提交，#1426）；温增量运行同样释放已完成叶子文件（hub 编辑后峰值内存再降最高 14%，#1424），tsbuildinfo 引用集改存文件 ID 列表（温运行峰值内存降最高 9%，#1423），binder 压缩单声明切片（#1407）；lint 外部诊断 ID 改用 diagnostic.source() 前缀（#1413）；Fourslash 门槛提升至 4,243 / 4,651，Node API SDK 1,254 / 1,254 通过（协议 212 方法）。',
+    note: '首个 TypeScript 7.1 稳定对齐版本：源码钉升至 TypeScript 7.1.2（microsoft/TypeScript@715a8bf8d11b，同步 13 项 TypeScript 提交，#1426）；温增量运行同样释放已完成叶子文件（hub 编辑后峰值内存再降最高 14%，#1424），tsbuildinfo 引用集改存文件 ID 列表（温运行峰值内存降最高 9%，#1423），binder 压缩单声明切片（#1407）；lint 外部诊断 ID 改用 diagnostic.source() 前缀（#1413）；Fourslash 门槛提升至 4,243 / 4,651，Node API SDK 1,254 / 1,254 通过（协议 212 方法）。',
   },
   {
     v: '7.1.0-rc.5',
@@ -495,7 +517,7 @@ export const RELEASES = [
   {
     v: '7.1.0-rc.1',
     date: '2026-12-05',
-    note: '启用新版本号规则（与 TypeScript 主次版本对齐，补丁号归 tsrs），上游对齐推进至 TypeScript 7.1.1-rc（microsoft/TypeScript@752806420946，同步 200+ 上游提交）；多项类型检查器性能优化（lobehub 联合/交叉构建降 10.9%、模板字面量降 5.8%，sentry 已知属性查找降 7.4%，export * 缓存降 8.6% CPU，菱形接口链 48s → 0.1s）；Linux 下 lint 模式启用大页内存；默认匹配 tsgo 实例化计数与 TS2589，并不再跨 tsrs 构建复用 .tsbuildinfo。',
+    note: '启用新版本号规则（与 TypeScript 主次版本对齐，补丁号归 tsrs），对齐推进至 TypeScript 7.1.1-rc（microsoft/TypeScript@752806420946，同步 200+ TypeScript 提交）；多项类型检查器性能优化（lobehub 联合/交叉构建降 10.9%、模板字面量降 5.8%，sentry 已知属性查找降 7.4%，export * 缓存降 8.6% CPU，菱形接口链 48s → 0.1s）；Linux 下 lint 模式启用大页内存；默认匹配 tsgo 实例化计数与 TS2589，并不再跨 tsrs 构建复用 .tsbuildinfo。',
   },
   {
     v: '7.1.0-beta.tsrs9',
@@ -540,7 +562,7 @@ export const RELEASES = [
   {
     v: '0.25.0',
     date: '2026-11-12',
-    note: 'Windows ARM64 原生包 @tsrs/win32-arm64；headless lint 并发处理多 tsconfig（约 40 个 tsconfig 的仓库墙钟时间省约三分之一）。',
+    note: 'Windows ARM64 原生包 @tsrs/win32-arm64；headless lint 并发处理多 tsconfig（约 40 个 tsconfig 的代码库墙钟时间省约三分之一）。',
   },
   {
     v: '0.24.0',

@@ -64,7 +64,7 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
     >
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionHead
-          tag="--watch · vscode · src/ 9.4k files"
+          tag="No. 05 — --watch · vscode · src/ 9.4k files"
           headingLevel={docPage ? 'h1' : 'h2'}
           title={
             <>
@@ -74,7 +74,8 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
           lead={
             <>
               vscode 的 9.4k 个源文件，一次注释编辑动不到别人。选一个场景触发模拟编辑，对比 tsrs 与
-              tsgo 的响应耗时。macOS（FSEvents）与 Linux（inotify）已支持，Windows 尚未移植。
+              tsgo 的响应耗时。Linux（inotify）、macOS（FSEvents / kqueue）与
+              Windows（ReadDirectoryChangesW，7.1.1 新增）均已支持。
             </>
           }
         />
@@ -194,7 +195,7 @@ export function WatchLab({ docPage = false }: { docPage?: boolean }) {
                     className="btn-fire !px-4 !py-2 text-sm"
                     onClick={() => trigger()}
                   >
-                    <span aria-hidden="true">{race.running ? '⟳ ' : '✎ '}</span>
+                    <span aria-hidden="true">{race.running ? '⟳ ' : ''}</span>
                     {race.running ? '再改一行' : '触发一次编辑'}
                   </button>
                 </div>

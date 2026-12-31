@@ -29,16 +29,16 @@ export function Callout({
 
 export function CodeBlock({ code, lang = 'sh' }: { code: string; lang?: string }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-seam bg-coal/80">
-      <div className="flex items-center justify-between border-b border-seam/70 px-4 py-2">
-        <span className="num text-[11px] tracking-wider text-ash uppercase">{lang}</span>
+    <div className="code-slip overflow-hidden rounded-sm border border-bone">
+      <div className="code-slip-head">
+        <span className="num text-[11px] tracking-wider uppercase">{lang}</span>
         <CopyButton text={code} targetLabel={`${lang} 代码示例`} />
       </div>
       <pre
         tabIndex={0}
         role="region"
         aria-label={`${lang} 代码示例`}
-        className="num overflow-x-auto px-4 py-3.5 text-[13px] leading-relaxed text-bone"
+        className="num overflow-x-auto px-4 py-3.5 leading-relaxed"
       >
         <code>{code}</code>
       </pre>
@@ -96,7 +96,7 @@ export function DocTable({
 export function Ext({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} rel="noreferrer" target="_blank">
-      {children} <span aria-hidden="true">↗</span>
+      {children}
     </a>
   );
 }

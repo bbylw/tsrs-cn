@@ -79,54 +79,30 @@ export function Nav({ docs = false }: { docs?: boolean }) {
   };
 
   return (
-    <header
-      className={
-        docs
-          ? 'fixed inset-x-0 top-0 z-50 border-b border-seam/80 bg-coal/88 backdrop-blur-xl'
-          : 'pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4'
-      }
-      style={
-        docs
-          ? undefined
-          : {
-              paddingInlineStart: 'max(0.75rem, env(safe-area-inset-left, 0px))',
-              paddingInlineEnd: 'max(0.75rem, env(safe-area-inset-right, 0px))',
-            }
-      }
-    >
-      {docs && (
-        <div
-          ref={progressRef}
-          className="scroll-progress absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-ember via-molten to-tsgo"
-          style={{ transform: 'scaleX(0)' }}
-          aria-hidden="true"
-        />
-      )}
+    <header className="site-masthead fixed inset-x-0 top-0 z-50">
+      <div
+        ref={progressRef}
+        className="scroll-progress absolute inset-x-0 top-0 h-[2px] bg-ember"
+        style={{ transform: 'scaleX(0)' }}
+        aria-hidden="true"
+      />
       <div
         className={
           docs
             ? 'mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 md:px-8'
-            : 'floating-nav pointer-events-auto relative mx-auto flex h-14 max-w-5xl items-center gap-4 overflow-hidden rounded-2xl px-4 backdrop-blur-xl md:px-5'
+            : 'mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 md:px-8'
         }
       >
-        {!docs && (
-          <div
-            ref={progressRef}
-            className="scroll-progress absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-ember via-molten to-tsgo"
-            style={{ transform: 'scaleX(0)' }}
-            aria-hidden="true"
-          />
-        )}
-
         <a
           href={docs ? '#/' : '#top'}
-          className="flex items-baseline gap-2.5 rounded-lg px-1 py-0.5"
+          className="flex items-baseline gap-2.5 rounded-sm px-1 py-0.5"
           onClick={() => closeDrawer()}
         >
-          <span className="text-lg font-bold tracking-tight">
+          <span className="wordmark">
             ts<span className="fire-text">rs</span>
           </span>
-          <span className="num hidden text-[11px] text-ash sm:inline">7.1.0</span>
+          <span className="vol-rule hidden sm:inline-block" aria-hidden="true" />
+          <span className="num hidden text-[10px] tracking-[0.12em] text-ash sm:inline">7.1.1</span>
         </a>
 
         <nav
@@ -137,14 +113,14 @@ export function Nav({ docs = false }: { docs?: boolean }) {
             <>
               <a
                 href="#/"
-                className="rounded-lg px-3 py-1.5 text-sm font-medium text-fog transition-colors hover:bg-slab hover:text-bone"
+                className="rounded-sm px-3 py-1.5 text-sm font-medium text-fog transition-colors hover:bg-slab hover:text-bone"
               >
                 首页
               </a>
               <a
                 href="#/docs"
                 aria-current="page"
-                className="rounded-lg bg-ember/15 px-3 py-1.5 text-sm font-semibold text-flare"
+                className="rounded-sm bg-ember/10 px-3 py-1.5 text-sm font-semibold text-flare"
               >
                 文档
               </a>
@@ -152,33 +128,36 @@ export function Nav({ docs = false }: { docs?: boolean }) {
                 href="https://github.com/oxc-project/tsrs"
                 rel="noreferrer"
                 target="_blank"
-                className="rounded-lg px-3 py-1.5 text-sm font-medium text-fog transition-colors hover:bg-slab hover:text-bone"
+                className="rounded-sm px-3 py-1.5 text-sm font-medium text-fog transition-colors hover:bg-slab hover:text-bone"
               >
-                GitHub <span aria-hidden="true">↗</span>
+                GitHub
               </a>
             </>
           ) : (
             <>
-              {LINKS.map((l) => {
+              {LINKS.map((l, i) => {
                 const isActive = active === l.id;
                 return (
                   <a
                     key={l.id}
                     href={`#${l.id}`}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                    className={`rounded-sm px-3 py-1.5 text-sm font-medium transition-colors ${
                       !isNative && isActive
                         ? 'target-current'
                         : 'text-fog hover:bg-slab/80 hover:text-bone'
                     }`}
                   >
+                    <span className="nav-num num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                     {l.label}
                   </a>
                 );
               })}
               <a
                 href="#/docs"
-                className="ml-1 rounded-lg px-3 py-1.5 text-sm font-medium text-fog transition-colors hover:bg-slab/80 hover:text-bone"
+                className="ml-1 rounded-sm px-3 py-1.5 text-sm font-medium text-fog transition-colors hover:bg-slab/80 hover:text-bone"
               >
                 文档
               </a>
@@ -196,7 +175,7 @@ export function Nav({ docs = false }: { docs?: boolean }) {
 
         <button
           type="button"
-          className="ml-auto flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-xl border border-edge/80 bg-coal/60 md:hidden"
+          className="ml-auto flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-sm border border-seam2 bg-soot/70 md:hidden"
           aria-expanded={open}
           aria-controls={drawerId}
           aria-label={open ? '关闭菜单' : '打开菜单'}
@@ -237,7 +216,7 @@ export function Nav({ docs = false }: { docs?: boolean }) {
         }}
       >
         <div className="mb-6 flex items-center justify-between border-b border-seam pb-4">
-          <span className="text-lg font-bold tracking-tight">
+          <span className="wordmark">
             ts<span className="fire-text">rs</span>
           </span>
           <button
@@ -245,7 +224,7 @@ export function Nav({ docs = false }: { docs?: boolean }) {
             autoFocus
             onClick={closeDrawer}
             aria-label="关闭菜单"
-            className="num inline-flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-edge px-3 text-xs font-semibold text-fog hover:border-flare hover:text-flare"
+            className="num inline-flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm border border-seam2 px-3 text-xs font-semibold text-fog hover:border-flare hover:text-flare"
           >
             关闭{' '}
             <span aria-hidden="true" className="ml-1">
@@ -255,12 +234,12 @@ export function Nav({ docs = false }: { docs?: boolean }) {
         </div>
 
         <nav aria-label="页面（移动端）">
-          <ul className="flex flex-col gap-1.5">
+          <ul className="flex flex-col gap-1">
             {docs && (
               <li>
                 <a
                   href="#/"
-                  className="flex min-h-11 items-center rounded-lg px-3 py-2.5 text-base font-medium text-fog hover:bg-slab hover:text-bone"
+                  className="flex min-h-11 items-center rounded-sm px-3 py-2.5 text-base font-medium text-fog hover:bg-slab hover:text-bone"
                   onClick={closeDrawer}
                 >
                   首页
@@ -268,18 +247,21 @@ export function Nav({ docs = false }: { docs?: boolean }) {
               </li>
             )}
             {!docs &&
-              LINKS.map((l) => (
+              LINKS.map((l, i) => (
                 <li key={l.id}>
                   <a
                     href={`#${l.id}`}
                     aria-current={active === l.id ? 'true' : undefined}
-                    className={`flex min-h-11 items-center rounded-lg px-3 py-2.5 text-base font-medium ${
+                    className={`flex min-h-11 items-center rounded-sm px-3 py-2.5 text-base font-medium ${
                       active === l.id
-                        ? 'bg-ember/15 text-flare'
+                        ? 'bg-ember/10 text-flare'
                         : 'text-fog hover:bg-slab hover:text-bone'
                     }`}
                     onClick={closeDrawer}
                   >
+                    <span className="nav-num num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                     {l.label}
                   </a>
                 </li>
@@ -288,8 +270,8 @@ export function Nav({ docs = false }: { docs?: boolean }) {
               <a
                 href="#/docs"
                 aria-current={docs ? 'page' : undefined}
-                className={`flex min-h-11 items-center rounded-lg px-3 py-2.5 text-base font-medium ${
-                  docs ? 'bg-ember/15 text-flare' : 'text-fog hover:bg-slab hover:text-bone'
+                className={`flex min-h-11 items-center rounded-sm px-3 py-2.5 text-base font-medium ${
+                  docs ? 'bg-ember/10 text-flare' : 'text-fog hover:bg-slab hover:text-bone'
                 }`}
                 onClick={closeDrawer}
               >

@@ -45,7 +45,7 @@ export function Editors() {
         在 <strong>Windows</strong> 上应指向原生平台包的根目录。把与 <code>tsrs</code>{' '}
         同版本的平台包加为直接可选依赖， 升级时两者保持同版本：
       </p>
-      <Cmd text="pnpm add -O --save-exact @tsrs/win32-x64@7.1.0" />
+      <Cmd text="pnpm add -O --save-exact @tsrs/win32-x64@7.1.1" />
       <CodeBlock
         lang="jsonc"
         code={`{
@@ -83,17 +83,24 @@ vim.lsp.enable('tsrs')`}
       />
       <p>
         请为同一批 buffer 关掉其他 TypeScript 服务器（如 <code>ts_ls</code>、<code>vtsls</code>
-        ），以免结果重复。 上游以 Neovim 0.11.6
-        无界面验证过：客户端能挂上、打开文件的类型错误作为诊断到达、hover 返回 quick info；{' '}
+        ），以免结果重复。Neovim 0.11.6
+        已做过无界面验证：客户端能挂上、打开文件的类型错误作为诊断到达、hover 返回 quick info；{' '}
         <code>:checkhealth vim.lsp</code> 可查看已连接的客户端，
         <code>vim.lsp.set_log_level('debug')</code> 记录协议。
       </p>
 
       <H2 id="editors-other">其他编辑器</H2>
       <p>
-        上游文档目前只给出 VS Code 与 Neovim 两份配置。任何允许自定义 LSP 启动命令的编辑器，
-        使用同一条 <code>tsrs --lsp -stdio</code> 即可。注意 Linux 上的内置文件监视被禁用（与 Go
-        相同）， 需要客户端支持 <code>workspace/didChangeWatchedFiles</code> 的动态注册。
+        现有文档给出 VS Code 与 Neovim 两份配置。任何允许自定义 LSP 启动命令的编辑器， 使用同一条{' '}
+        <code>tsrs --lsp -stdio</code> 即可。Linux 上的内置文件监视被禁用（与 Go 相同），
+        需要客户端支持 <code>workspace/didChangeWatchedFiles</code> 的动态注册；macOS 与 Windows
+        则可以使用内置监视器（Windows 的 <code>ReadDirectoryChangesW</code> 支持在 7.1.1 补全）。
+      </p>
+      <p>
+        <code>7.1.1</code> 还为语言服务带来两项明显的性能改进：一次 Find Implementations
+        请求只构建一次 import map（指令数最多减少
+        99%，#1571），并且每个名字的匹配只计算一次（成员上的查找最多快 13
+        倍，#1573）；同时修复了一批项目状态、watcher 关闭与路径拼写相关的边界问题。
       </p>
       <p>
         编辑器扩展还可以经由语言服务器拿到一个 TypeScript 7 Node API 会话：{' '}

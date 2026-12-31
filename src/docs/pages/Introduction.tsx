@@ -24,11 +24,11 @@ export function Introduction() {
 
       <H2 id="intro-status">当前状态</H2>
       <p>
-        截至同步日期（2026-12-19），上游最新发布为 <code>7.1.0</code>
-        （2026-12-18）。npm 的 <code>latest</code> 标签自 <code>7.1.0-beta.tsrs3</code>
-        （2026-11-18）起指向 TypeScript 对齐版本，取代 <code>0.25.0-ts7.1.0-beta</code>{' '}
-        成为默认安装，旧的 <code>next</code> 通道不再发布。tsrs 目标 TypeScript <code>7.1</code>
-        ，源码钉在 <code>microsoft/TypeScript@715a8bf8d11b</code>（TypeScript 7.1.2）。
+        截至同步日期（2026-12-31），最新发布为 <code>7.1.1</code>（2026-12-31）。这是
+        <code>7.1.0</code> 之后的 tsrs 补丁发布：补齐 Windows 的 <code>--watch</code> 后端，加入增量
+        type-aware lint 与 content-mapped 文件支持，并带入一批 checker、emit 与 LSP
+        的性能优化和修复。TypeScript 兼容基线仍是 <code>7.1.2</code>，源码钉在{' '}
+        <code>microsoft/TypeScript@715a8bf8d11b</code>。
       </p>
 
       <H2 id="intro-defaults">默认模式与 --fast</H2>
@@ -36,15 +36,17 @@ export function Introduction() {
         默认模式下 tsrs 沿用被钉住的 TypeScript 编译器的 checker 行为：<strong>4 个 checker</strong>
         （按文件数封顶）、 Go 的文件分配与 checker 历史、eager
         成员实例化。性能优化不是默认行为，而是可选预设 <code>--fast</code>（等价于{' '}
-        <code>TSRS_FAST=1</code>），自 0.20.0 起可用。详见 <a href="#/docs/fast">fast 模式</a>与{' '}
-        <a href="#/docs/cli">CLI 用法</a>。
+        <code>TSRS_FAST=1</code>），自 0.20.0 起可用。7.1.1 起，默认模式也启用只跳过无效工作的
+        union-front 与 inference-walk 缓存，以及一个保持实例化计数的 exact <code>keyof</code> 缓存；
+        fast 预设则在此基础上开启 indexed-access 缓存与更多稳态缓存。详见{' '}
+        <a href="#/docs/fast">fast 模式</a>与 <a href="#/docs/cli">CLI 用法</a>。
       </p>
 
       <H2 id="intro-conformance">一致性目标与已知边界</H2>
       <p>
         参考默认值下，与钉住的 Go 编译器在诊断内容、顺序、文本或退出码上的任何差异都被视为 tsrs 的
         bug，即使 tsrs 的输出看起来更合理。TypeScript 自身的诊断在某些情况下会随 checker
-        数量或文件顺序变化，默认模式刻意保留这一 上游敏感性；fast
+        数量或文件顺序变化，默认模式刻意保留这一敏感性；fast
         预设改动了调度、历史与惰性实例化，在已知案例中可能增减诊断或改变退出码。支持范围与已知缺口见{' '}
         <Ext href="https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md">
           COMPATIBILITY
@@ -67,8 +69,8 @@ export function Introduction() {
       <Callout kind="info">
         <p>
           tsrs 以 <strong>Apache-2.0</strong> 许可发布，是 TypeScript（Copyright Microsoft
-          Corporation）的衍生作品， 打包的 <code>lib.*.d.ts</code> 来自 TypeScript，归属信息见仓库的
-          NOTICE。项目与 Microsoft 无隶属关系， 也未获其背书。
+          Corporation）的衍生作品， 打包的 <code>lib.*.d.ts</code> 来自
+          TypeScript，归属信息见项目中的 NOTICE。项目与 Microsoft 无隶属关系， 也未获其背书。
         </p>
       </Callout>
     </>

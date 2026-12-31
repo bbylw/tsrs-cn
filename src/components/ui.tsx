@@ -183,24 +183,15 @@ export function Legend() {
   return (
     <p className="num flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ash">
       <span className="flex items-center gap-2">
-        <i
-          className="inline-block h-[3px] w-4 rounded-full bg-gradient-to-r from-cobalt to-tsgo"
-          aria-hidden="true"
-        />
+        <i className="legend-swatch legend-ts" aria-hidden="true" />
         TypeScript 7.1 beta
       </span>
       <span className="flex items-center gap-2">
-        <i
-          className="inline-block h-[3px] w-4 rounded-full bg-gradient-to-r from-ember to-molten"
-          aria-hidden="true"
-        />
+        <i className="legend-swatch legend-rs" aria-hidden="true" />
         tsrs
       </span>
       <span className="flex items-center gap-2">
-        <i
-          className="inline-block h-[3px] w-4 rounded-full bg-gradient-to-r from-molten to-acid"
-          aria-hidden="true"
-        />
+        <i className="legend-swatch legend-fast" aria-hidden="true" />
         tsrs --fast
       </span>
     </p>

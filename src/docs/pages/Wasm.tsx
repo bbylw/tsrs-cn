@@ -12,7 +12,7 @@ export function Wasm() {
       </p>
       <CodeBlock
         lang="sh"
-        code={`pnpm add @tsrs/wasm@7.1.0
+        code={`pnpm add @tsrs/wasm@7.1.1
 # 或者不带 tag，从 latest 安装同一版本：
 pnpm add @tsrs/wasm`}
       />
@@ -33,8 +33,10 @@ pnpm exec tsrs-wasm --version`}
       <p>
         内存文件上的编程接口是 <code>tsc(args, {'{ files }'})</code>：<code>args</code>{' '}
         为命令行参数数组， <code>{'{ files }'}</code> 为内存文件表，诊断以 JSON
-        返回；上游记录的就是这一形式（{' '}
-        <Ext href="https://github.com/oxc-project/tsrs/blob/main/docs/STATUS.md">STATUS</Ext>
+        返回；官方记录的就是这一形式（{' '}
+        <Ext href="https://github.com/oxc-project/tsrs/blob/main/npm/tsrs-wasm/README.md">
+          @tsrs/wasm README
+        </Ext>
         ），完整的导入名与返回结构以 <code>@tsrs/wasm</code> 包内 README 为准。
       </p>
 
@@ -76,7 +78,7 @@ pnpm exec tsrs-wasm --version`}
         </p>
       </Callout>
       <p>
-        上游对 WebAssembly 构建的记录见{' '}
+        官方对 WebAssembly 构建的记录见{' '}
         <Ext href="https://github.com/oxc-project/tsrs/blob/main/npm/tsrs-wasm/README.md">
           @tsrs/wasm README
         </Ext>

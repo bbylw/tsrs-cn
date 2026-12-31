@@ -5,16 +5,17 @@ export function Status() {
     <>
       <H2 id="status-now">当前状态</H2>
       <p>
-        最新发布是 <strong>7.1.0</strong>（2026-12-18）。TypeScript 对齐版本从{' '}
-        <strong>7.1.0-beta.tsrs3</strong>（2026-11-18）起直接发布到 npm 的 <code>latest</code>{' '}
-        标签， 取代 <code>0.25.0-ts7.1.0-beta</code> 成为默认安装；更早的 tsrs1 只到达
-        crates.io，tsrs2 是首个 TypeScript 对齐版本的 npm 发布（当时仍在 <code>next</code> 通道）。
-        Cargo crate 与十个 npm 包（主包、八个原生平台包、 WebAssembly）共享同一版本号。
+        最新发布是 <strong>7.1.1</strong>（2026-12-31），为 <code>7.1.0</code> 之后的 tsrs
+        补丁发布，TypeScript 兼容基线仍为 <code>7.1.2</code>。npm 的 <code>latest</code> 标签自{' '}
+        <strong>7.1.0-beta.tsrs3</strong>（2026-11-18）起直接指向 TypeScript 对齐版本， 取代{' '}
+        <code>0.25.0-ts7.1.0-beta</code> 成为默认安装；更早的 tsrs1 只到达 crates.io，tsrs2 是首个
+        TypeScript 对齐版本的 npm 发布（当时仍在 <code>next</code> 通道）。 Cargo crate 与十个 npm
+        包（主包、八个原生平台包、WebAssembly）共享同一版本号。
       </p>
       <DocTable
         head={['npm 标签', '当前指向', '说明']}
         rows={[
-          ['latest', '7.1.0', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
+          ['latest', '7.1.1', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
           ['next', '不再发布', '旧通道，主包最后指向 7.1.0-beta.tsrs2，tsrs3 起不再维护'],
         ]}
       />
@@ -22,7 +23,7 @@ export function Status() {
         <p>
           <code>ci(release): publish npm packages to latest (#1014)</code> 于 2026-11-17
           落地，随后发布的 tsrs3 直接进入 <code>latest</code>
-          ，tsrs4–tsrs9、7.1.0-rc.1–rc.5 与 7.1.0 跟进。需要确定版本时仍建议写精确
+          ，tsrs4–tsrs9、7.1.0-rc.1–rc.5、7.1.0 与 7.1.1 跟进。需要确定版本时仍建议写精确
           版本号，不要把标签走向写进脚本或文档断言里。
         </p>
       </Callout>
@@ -139,7 +140,7 @@ export function Status() {
           [
             '7.1.0-rc.1',
             '2026-12-05',
-            '启用新版本号规则（与 TypeScript 主次版本对齐，补丁号归 tsrs），上游推进至 TypeScript 7.1.1-rc（microsoft/TypeScript@752806420946，同步 200+ 上游提交）；多项类型检查器性能优化（lobehub 联合/交叉 -10.9%、模板字面量 -5.8%，sentry 已知属性查找 -7.4%，export * 缓存 -8.6% CPU，菱形接口链 48s → 0.1s）；Linux 下 lint 模式启用大页内存；默认匹配 tsgo 实例化计数与 TS2589，并不再跨 tsrs 构建复用 .tsbuildinfo',
+            '启用新版本号规则（与 TypeScript 主次版本对齐，补丁号归 tsrs），对齐推进至 TypeScript 7.1.1-rc（microsoft/TypeScript@752806420946，同步 200+ TypeScript 提交）；多项类型检查器性能优化（lobehub 联合/交叉 -10.9%、模板字面量 -5.8%，sentry 已知属性查找 -7.4%，export * 缓存 -8.6% CPU，菱形接口链 48s → 0.1s）；Linux 下 lint 模式启用大页内存；默认匹配 tsgo 实例化计数与 TS2589，并不再跨 tsrs 构建复用 .tsbuildinfo',
           ],
           [
             '7.1.0-rc.2',
@@ -164,7 +165,12 @@ export function Status() {
           [
             '7.1.0',
             '2026-12-18',
-            '首个 TypeScript 7.1 稳定对齐版本：源码钉升至 TypeScript 7.1.2（microsoft/TypeScript@715a8bf8d11b，同步 13 项上游提交，#1426）；温增量运行同样释放已完成叶子文件（hub 编辑后峰值内存再降最高 14%，#1424），tsbuildinfo 引用集改存文件 ID 列表（温运行峰值内存降最高 9%，#1423），binder 压缩单声明切片（#1407）；lint 外部诊断 ID 改用 diagnostic.source() 前缀（#1413）；Fourslash 门槛提升至 4,243 / 4,651，Node API SDK 1,254 / 1,254 通过（协议 212 方法）',
+            '首个 TypeScript 7.1 稳定对齐版本：源码钉升至 TypeScript 7.1.2（microsoft/TypeScript@715a8bf8d11b，同步 13 项 TypeScript 提交，#1426）；温增量运行同样释放已完成叶子文件（hub 编辑后峰值内存再降最高 14%，#1424），tsbuildinfo 引用集改存文件 ID 列表（温运行峰值内存降最高 9%，#1423），binder 压缩单声明切片（#1407）；lint 外部诊断 ID 改用 diagnostic.source() 前缀（#1413）；Fourslash 门槛提升至 4,243 / 4,651，Node API SDK 1,254 / 1,254 通过（协议 212 方法）',
+          ],
+          [
+            '7.1.1',
+            '2026-12-31',
+            'tsrs 补丁发布：新增 tsrs-lint headless --incremental 增量 lint（#1591）、content-mapped 文件 lint 与 Ignore 范围处理（#1257、#1259）；移植 Windows 的 --watch / -b --watch 后端（#1584）；noEmitOnError 下并行 emit 让冷构建最多省 38% 时间（#1586），--noCheck JS emit 快 34%（#1592），paths 查找缓存让 mui-docs 声明 emit 快 24%（#1583），LSP Find Implementations 最多快 13 倍（#1573）且每请求只建一次 import map（#1571）；Linux arm64 支持 ARMv8.0（#1460），musl 构建启用 PGO+BOLT 使 Alpine 检查快 13–16%（#1545）；glibc 要求下调至 2.34（#1499），Node.js 钉到 26.15.1；lint 规则同步 tsgolint 7.1.2000 并修复一批 checker、scanner、emit、watch 与 LSP 边界问题',
           ],
         ]}
       />
@@ -173,14 +179,20 @@ export function Status() {
       <p>
         目标是对 TypeScript 7.1 稳定版做到 100% 一致：以 <code>715a8bf8d11b</code>（TypeScript
         7.1.2）的 Go 实现为规格，诊断内容、顺序、文本或退出码的差异都算 bug。7.1.2 一致性运行在两种
-        checker 历史下各对比 <strong>15,854</strong> 个变体且零意外差异、零崩溃与零超时；记录在案的
-        beta 验证匹配全部 <strong>13,700</strong> 条错误基线、各 <strong>12,998</strong> 条{' '}
-        <code>.types</code> 与 <code>.symbols</code> 基线、<strong>13,626</strong> 条
-        JavaScript/声明基线、<strong>149</strong> 条 JavaScript map 与 <strong>156</strong> 条
-        source map 记录，且在 Go 历史与规范化历史两种模式下都成立；Fourslash 门限要求至少 4,243
-        个被执行的分组且不接受任何失败分组（4,243 / 4,651，其余 408 组为上游跳过）。确定性对比覆盖
-        19 个基准项目的 456 组比较。上游质量门还包含 1,000 个热门仓库的对照运行。自{' '}
-        <code>7.1.0-rc.4</code> 起，<code>tsrs-test</code>{' '}
+        checker 历史下各对比 <strong>15,854</strong> 个变体且零意外差异、零崩溃与零超时。 类型检查（
+        <code>--noEmit</code>）在 Go 历史下匹配 <strong>14,133</strong> 条错误基线、
+        <code>.types</code> 与 <code>.symbols</code> 各 <strong>13,380</strong> 条，fast
+        预设下分别为 <strong>14,122</strong> 与 <strong>13,369</strong>；JavaScript emit 匹配{' '}
+        <strong>14,057</strong> 条 <code>.js</code> 基线（fast 预设 <strong>14,046</strong> 条），
+        source map 为 <strong>153</strong> 条 <code>.js.map</code> 与 <strong>160</strong> 条{' '}
+        <code>.sourcemap.txt</code>。Fourslash 门限要求至少 4,243 个被执行的分组且不接受任何失败分组
+        （4,243 / 4,651，其余 408 组被 TypeScript 自身跳过）；Node API SDK 套件{' '}
+        <strong>1,254 / 1,254</strong> 通过；<code>--build</code> 通过 <strong>297 / 300</strong> 个{' '}
+        <code>tsbuild</code> 与 <strong>342 / 365</strong> 个 <code>tsc</code> 场景；{' '}
+        <code>--watch</code> / <code>-b --watch</code> 在 Linux、macOS 与 Windows 上通过{' '}
+        <strong>40 / 42</strong> 个 <code>tscWatch</code> 与全部 <strong>65</strong> 个{' '}
+        <code>tsbuildWatch</code> 场景。确定性对比覆盖 19 个基准项目的 456 组比较；质量门还包含
+        1,000 个热门代码库的对照运行。自 <code>7.1.0-rc.4</code> 起，<code>tsrs-test</code>{' '}
         改按字节逐一比对参考基线，并将已登记的已知差异（含{' '}
         <code>regexInvalidUtf8WithUnicodeFlag</code> 及两项 fast 模式 work-stealing
         检查顺序敏感案例）收录在 <code>testdata/known-differences.txt</code>。
@@ -189,12 +201,21 @@ export function Status() {
       <H2 id="status-gaps">已知限制入口</H2>
       <ul>
         <li>
-          不支持的命令：<code>--init</code>；Windows 上 <code>--watch</code> 未移植。
+          不支持的命令：<code>--init</code>（报错并以状态码 5 退出）；<code>--locale</code>{' '}
+          被接受但消息始终为英文；<code>--generateTrace</code> 只警告后照常检查。
         </li>
-        <li>语言服务器未移植自动类型获取、性能/项目遥测与 profiling 请求。</li>
+        <li>
+          语言服务器未移植自动类型获取、性能/项目遥测与 profiling 请求；Linux 的 fanotify
+          后端未移植，改用 inotify（macOS 的 FSEvents/kqueue 与 Windows 的{' '}
+          <code>ReadDirectoryChangesW</code> 可用）。
+        </li>
         <li>
           fast 预设在已知历史/深度上限案例中可能改变诊断与退出码；<code>--lsp</code> /{' '}
           <code>--api</code> 与 linter 读取 <code>TSRS_FAST</code> 的方式不同。
+        </li>
+        <li>
+          旧版 glibc Linux 需改用 musl 静态包并通过 <code>TSRS_BINARY</code> 指向它；详见
+          <a href="#/docs/install">安装页</a>。
         </li>
         <li>
           逐项支持状态见{' '}
@@ -212,10 +233,10 @@ export function Status() {
       </ul>
       <p>
         完整发布说明按版本收录在{' '}
-        <Ext href="https://github.com/oxc-project/tsrs/blob/main/docs/STATUS.md">
-          docs/STATUS.md
-        </Ext>
-        ， 本站 <a href="#/docs/install">安装</a> 页给出各版本的安装命令。
+        <Ext href="https://github.com/oxc-project/tsrs/tree/main/docs/releases">docs/releases</Ext>
+        （最新为{' '}
+        <Ext href="https://github.com/oxc-project/tsrs/blob/main/docs/releases/7.1.1.md">7.1.1</Ext>
+        ），<a href="#/docs/install">安装</a> 页给出各版本的安装命令。
       </p>
     </>
   );

@@ -9,7 +9,7 @@ export function Story() {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="lg:sticky lg:top-24">
             <SectionHead
-              tag="The Port"
+              tag="No. 08 — The Port"
               title={
                 <>
                   同一副字义，
@@ -48,6 +48,7 @@ export function Story() {
                 />
               </div>
               <figcaption className="border-t border-seam px-4 py-3 text-xs leading-relaxed text-ash">
+                <span className="num mr-2 text-[10px] tracking-[0.12em] text-ember">FIG. 01</span>
                 <span className="font-medium text-fog">字盘</span>：同一批字，按格归位 · Willi
                 Heidelbach 摄，CC BY 2.5
               </figcaption>
@@ -69,6 +70,7 @@ export function Story() {
                 />
               </div>
               <figcaption className="border-t border-seam px-4 py-3 text-xs leading-relaxed text-ash">
+                <span className="num mr-2 text-[10px] tracking-[0.12em] text-ember">FIG. 02</span>
                 <span className="font-medium text-fog">排字手盘</span>：字要反着排，印出来才是正的 ·
                 Paul_012 摄，CC BY-SA 4.0
               </figcaption>

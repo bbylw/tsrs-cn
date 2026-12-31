@@ -5,11 +5,11 @@ export function Cli() {
     <>
       <H2 id="cli-basic">基本用法</H2>
       <p>
-        安装 7.1.0 后，用它取代 <code>tsc</code>：
+        安装 7.1.1 后，用它取代 <code>tsc</code>：
       </p>
       <CodeBlock
         lang="sh"
-        code={`pnpm add -D tsrs@7.1.0
+        code={`pnpm add -D tsrs@7.1.1
 pnpm exec tsrs -p path/to/project           # 编译
 pnpm exec tsrs -p path/to/project --noEmit  # 只做类型检查
 pnpm exec tsrs -p path/to/project --fast    # 启用 tsrs 的性能模式
@@ -46,8 +46,9 @@ pnpm exec tsrs --version`}
           <code>TSRS_WATCH_BACKEND=kqueue</code> 强制该回退。
         </li>
         <li>
-          <strong>Windows</strong>：watch 后端未移植，<code>--watch</code> 直接以 “not supported”
-          退出。
+          <strong>Windows</strong>（<code>ReadDirectoryChangesW</code>）：7.1.1 移植了完整的{' '}
+          <code>--watch</code> 与 <code>-b --watch</code> 后端（#1584）。非递归监视使用 128 KB
+          缓冲区；被监视目录本身被删除时一定会触发下一轮重建；保存时文件仍为空也会等待写入完成。
         </li>
       </ul>
       <p>
@@ -55,15 +56,16 @@ pnpm exec tsrs --version`}
         不再漏掉保持相同修改时间（mtime）的编辑：mtime
         未变且无事件点名该文件时直接复用已解析结果、免去重新读取，否则仅在文本实际变化时重新解析；
         <code>--watch</code> 在首次输出就绪行后的保存只触发一次重建，watch 模式下的 checker
-        区域也会复用已释放的内存块。
+        区域也会复用已释放的内存块。<code>7.1.1</code>{' '}
+        还修复了被移动或删除文件的等待、真实路径与项目路径不同时看不到新文件等问题。
       </p>
 
       <H2 id="cli-fast-table">性能选项：默认 vs fast 预设</H2>
       <p>
-        7.1.0 的默认值就是被钉住的 TypeScript 的四 checker、文件分配与 checker
-        历史，类型成员沿用参考布局按需实例化； 保持行为不变的内部优化（控制流记忆化、inference-walk
-        缓存、直接应用条件类型 mapper、并行解析，以及符合条件的 <code>--noEmit</code>{' '}
-        叶子文件释放）在两种模式下都启用。
+        7.1.1 的默认值就是被钉住的 TypeScript 的四 checker、文件分配与 checker
+        历史，类型成员沿用参考布局按需实例化； 保持行为不变的内部优化（控制流记忆化、union-front 与
+        inference-walk 缓存、保持计数的 exact <code>keyof</code> 缓存、并行解析，以及符合条件的
+        <code>--noEmit</code> 叶子文件释放）在两种模式下都启用。
         <code>--fast</code> 或 <code>TSRS_FAST=1</code> 为编译、watch 与 <code>--build</code>{' '}
         开启预设：
       </p>
@@ -84,8 +86,13 @@ pnpm exec tsrs --version`}
           ['Checker 历史', 'Go 的行为', '对选定的历史依赖案例做规范化处理'],
           [
             '额外 checker 缓存',
-            'union-front、indexed-access 关闭（inference-walk 缓存两种模式均开，仅跳过无副作用遍历）',
-            '开启 union-front、indexed-access，以及 keyof/重映射类型检查与成员解析顶层别名实例化的稳态缓存；跳过部分无必要实例化',
+            'union-front、inference-walk 与 exact keyof 缓存开启（只跳过无效工作、保留实例化计数）；indexed-access 关闭',
+            'indexed-access 开启，以及映射/联合类型 keyof、重映射泛型检查与成员解析顶层别名实例化的稳态缓存；跳过部分无必要实例化',
+          ],
+          [
+            '联合成员遍历顺序',
+            '按 Go 顺序逐个检查',
+            '联合同时含 indexed access 与条件类型时，若检查失败即可停止则先试条件类型；会报错的检查、按位置匹配联合成员或使用 --checkerAssignment go 时仍按 Go 顺序',
           ],
           [
             '返回类型推断',
@@ -99,8 +106,8 @@ pnpm exec tsrs --version`}
           ],
           [
             '类型成员',
-            '沿用参考布局：类、接口与元组按需实例化，条件类型直接应用 mapper',
-            '同左，叠加惰性 keyof 映射成员以及推理 mapper 与元组字面量索引快捷路径',
+            '沿用参考布局：类、接口与元组按需实例化',
+            '同左，叠加惰性 keyof 映射成员以及条件/inference mapper 与元组字面量索引快捷路径',
           ],
           [
             '声明解析',
@@ -109,8 +116,8 @@ pnpm exec tsrs --version`}
           ],
           [
             '已完成的叶子文件',
-            '在符合条件的一次性 --noEmit 运行中释放，含冷与温 --incremental 检查（TSRS_FREE_LEAVES=0 可关）',
-            '在符合条件的非增量一次性 --noEmit 运行中释放',
+            '在符合条件的 --noEmit 运行中释放；增量检查仅在尚无 .tsbuildinfo 时释放（TSRS_FREE_LEAVES=0 可关）',
+            '仅对符合条件的非增量一次性 --noEmit 运行释放',
           ],
         ]}
       />
@@ -185,7 +192,9 @@ pnpm exec tsrs -p . --fast --noLazyMembers      # fast 预设 + eager 类型成�
         <li>
           <code>--checkers N</code>：checker 线程数（默认 4）。fast 模式下 16 核以内每核一个，之后取
           16 与核数一半的较大值， 上限 32；平均每个 checker 少于 32 个待检查文件时递减，最少
-          4，且从不超过文件数。<code>--build</code> 两种模式下都是每项目 4。
+          4，且从不超过文件数。<code>--build</code> 默认每项目 4 个；<code>--build --fast</code>{' '}
+          按每 32 个待检查文件分配 1 个 checker，至少为每 8 核 1 个（1–4），上限与普通 fast
+          模式相同。
         </li>
         <li>
           <code>--singleThreaded</code>：单线程运行，避免在多个 checker 间复制状态。

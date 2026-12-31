@@ -8,7 +8,7 @@ export function Contributing() {
         <Ext href="https://github.com/oxc-project/tsrs/issues">issue 跟踪</Ext>是开放的，欢迎报
         bug； 请附上<strong>最小复现</strong>、tsrs
         与参考编译器的版本、你运行的命令、期望输出与实际输出。 <strong>PR 保持关闭</strong>
-        ——团队没有精力审查外部提交。上游说明该移植主要由 AI 编码代理撰写、 由 Max Schwenk
+        ——团队没有精力审查外部提交。项目说明该移植主要由 AI 编码代理撰写、 由 Max Schwenk
         指导与审阅，其正确性依赖一致性测试结果而非人工 review。
       </p>
       <Callout kind="info">
@@ -25,7 +25,7 @@ export function Contributing() {
       <p>
         需要 rustup（安装 <code>rust-toolchain.toml</code> 钉住的 Rust 版本）、{' '}
         <Ext href="https://viteplus.dev/guide/global-cli">Vite+</Ext>（管理{' '}
-        <code>.node-version</code> 指定的 Node.js 24 与 <code>package.json</code> 指定的 pnpm
+        <code>.node-version</code> 指定的 Node.js 26.15.1 与 <code>package.json</code> 指定的 pnpm
         12.15.0）和 git。Fourslash 套件另外需要 Node.js 24+ 以及带 <code>GOTOOLCHAIN=auto</code> 的
         Go。
       </p>
@@ -41,9 +41,10 @@ tools/lint/source.mjs                              # unsafe Send/Sync 清单、�
 tools/gen-check.sh                                 # 生成代码与其生成器一致（改生成器后用 --write）`}
       />
       <p>
-        编辑与测试时用 <code>dev</code> profile；CI 用关闭 LTO、带 debug assertion 与 overflow check
-        的优化 <code>ci</code> profile；性能测量要 <code>--release</code>（fat LTO、单一 codegen
-        unit，与发布产物一致）。 语言服务器测试服务器与 WebAssembly 模块有独立构建：
+        编辑与测试时用 <code>dev</code> profile（opt-level 1，不带 LTO 与调试信息）；CI 用关闭
+        LTO、带 debug assertion 与 overflow check 的优化 <code>ci</code> profile；性能测量要{' '}
+        <code>--release</code>（fat LTO、单一 codegen unit，与发布产物一致）。
+        语言服务器测试服务器与 WebAssembly 模块有独立构建：
       </p>
       <CodeBlock
         lang="sh"
@@ -112,7 +113,7 @@ cargo test --locked                                               # 各 crate �
       <ul>
         <li>
           变更目标分支是 <code>main</code>；CI 必须通过，fork 的 PR 用只读 token
-          运行且拿不到仓库密钥。
+          运行且拿不到项目密钥。{' '}
         </li>
         <li>
           提交信息格式 <code>&lt;area&gt;: &lt;what and why&gt;</code>

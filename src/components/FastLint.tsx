@@ -4,15 +4,16 @@ import { docHref } from '../lib/router';
 import { Cmd, Reveal, SectionHead } from './ui';
 
 const PRESET_ROWS: { what: string; def: string; fast: string }[] = [
-  { what: 'checker 数量', def: '固定 4 个', fast: '自适应 · 每核一个 · 上限 32' },
-  { what: '文件分配', def: 'Go 分配顺序', fast: '目录局部性 + work stealing' },
-  { what: 'checker 历史', def: 'Go 历史', fast: '规范化历史' },
+  { what: 'checker 数量', def: '固定 4 个', fast: '每 32 个待检文件 1 个 · 自适配 4–32' },
+  { what: '文件分配', def: 'Go / FENNEL 顺序', fast: '目录子树 + work stealing' },
+  { what: 'checker 历史', def: 'Go 历史', fast: '规范化历史 + 增量缓存' },
   { what: '类型成员', def: '参考布局（类/接口/元组按需）', fast: '叠加惰性 keyof 与快捷路径' },
   {
     what: '额外缓存',
-    def: 'inference-walk（两模式均开）',
-    fast: '叠加 union-front · indexed-access · keyof 等',
+    def: 'inference-walk · union-front',
+    fast: '再开 indexed-access · exact keyof',
   },
+  { what: '联合遍历顺序', def: 'Go 顺序', fast: 'indexed access + conditional 先试 conditional' },
   { what: '.d.ts 解析', def: 'eager', fast: '惰性（需 skipLibCheck / noCheck）' },
 ];
 
@@ -30,7 +31,7 @@ export function FastLint() {
     <section id="fast" tabIndex={-1} className="deferred-section relative py-16 md:py-24">
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionHead
-          tag="--fast · tsrs-lint"
+          tag="No. 06 — --fast · tsrs-lint"
           title={
             <>
               默认对齐，<span className="fire-text">--fast 全速。</span>
@@ -51,7 +52,7 @@ export function FastLint() {
               <div className="flex items-center justify-between gap-3 border-b border-seam bg-coal/40 px-5 py-3.5">
                 <h3 className="font-semibold text-bone">一个开关，两类默认值</h3>
                 <a className="link-u num text-xs font-semibold" href={docHref('fast')}>
-                  完整对照 <span aria-hidden="true">→</span>
+                  完整对照
                 </a>
               </div>
               <div
@@ -101,8 +102,8 @@ export function FastLint() {
               </div>
             </div>
             <p className="lead-pretty border-t border-seam bg-coal/30 px-5 py-4 text-[13px] leading-relaxed text-ash">
-              19 个项目上 --fast 快 1.71×–6.62×，诊断与 TypeScript 逐项相同。少数依赖 checker
-              历史的场景有已知边界，文档里逐个记录。
+              19 个项目上 --fast 快 1.71×–6.62×，诊断与 TypeScript 逐项相同；--build --fast
+              按项目另设 1–4 个 checker。少数依赖 checker 历史的场景有已知边界，文档里逐个记录。
             </p>
           </Reveal>
 
@@ -114,14 +115,15 @@ export function FastLint() {
               <div className="flex items-center justify-between gap-3 border-b border-seam bg-coal/40 px-5 py-3.5">
                 <h3 className="font-semibold text-bone">lint + 类型检查，一次跑完</h3>
                 <a className="link-u num text-xs font-semibold" href={docHref('lint')}>
-                  接入 Oxlint <span aria-hidden="true">→</span>
+                  接入 Oxlint
                 </a>
               </div>
               <div className="px-5 py-4">
                 <Cmd compact wrap text="TSRS_FAST=1 pnpm exec oxlint --type-aware --type-check" />
                 <p className="lead-pretty mt-3 text-[13px] leading-relaxed text-ash">
-                  tsrs-lint 实现 tsgolint 的全部 62 条规则，Oxlint ≥ 1.92.0 自动发现它。下面是
-                  Outline 的 7 条规则、8 核下的墙钟时间：
+                  tsrs-lint 实现 tsgolint 的全部 62 条规则，Oxlint ≥ 1.92.0 自动发现它；7.1.1 起
+                  headless 模式支持 <code className="num text-flare">--incremental</code> 增量
+                  lint。下面是 Outline 的 7 条规则、8 核下的墙钟时间：
                 </p>
 
                 <div className="mt-5 space-y-5">
@@ -151,7 +153,7 @@ export function FastLint() {
                                         ? { width: `${width(v, max)}%` }
                                         : {
                                             width: `${width(v, max)}%`,
-                                            background: 'linear-gradient(90deg,#3a4152,#5a6478)',
+                                            background: 'linear-gradient(90deg,#c9bfae,#9c907d)',
                                           }
                                     }
                                   />
@@ -173,7 +175,7 @@ export function FastLint() {
             <p className="num border-t border-seam bg-coal/30 px-5 py-4 text-[11px] leading-relaxed text-ash">
               {LINT_META.machine} · {LINT_META.caveat}{' '}
               <a className="link-u" href={LINT_META.source} rel="noreferrer" target="_blank">
-                来源 <span aria-hidden="true">↗</span>
+                来源
               </a>
             </p>
           </Reveal>

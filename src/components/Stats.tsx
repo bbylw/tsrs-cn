@@ -64,7 +64,7 @@ export function Stats() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-12">
           <div>
-            <p className="tag mb-3">Scoreboard</p>
+            <p className="tag mb-3">No. 01 — Scoreboard</p>
             <h2 className="h2">
               <span className="text-ash">同一条命令，</span>
               <br />
@@ -72,8 +72,8 @@ export function Stats() {
             </h2>
           </div>
           <p className="lead-pretty max-w-sm text-sm leading-relaxed text-ash">
-            前四项来自上游公开基准（2026-10-28，Apple M3 Max 14 核 / 36 GB，19 个项目）；watch 与
-            lint 数据各自在对应区块标注环境。
+            前四项来自公开基准（2026-10-28，Apple M3 Max 14 核 / 36 GB，19 个项目）；watch 与 lint
+            数据各自在对应区块标注环境。
           </p>
         </Reveal>
 
@@ -88,7 +88,7 @@ export function Stats() {
                 <span className="chip">mikro-orm</span>
               </div>
               <div className="my-6 flex flex-wrap items-baseline justify-between gap-6">
-                <p className="num text-5xl font-bold tracking-tight text-bone md:text-6xl">
+                <p className="stat-figure text-5xl font-bold tracking-tight text-bone md:text-7xl">
                   <CountMetric target={6.62} decimals={2} unit="×" start={inView} />
                 </p>
                 <div className="min-w-[200px] flex-1 space-y-2 sm:max-w-xs">
@@ -122,7 +122,7 @@ export function Stats() {
                 <span className="chip">TypeScript = tsrs</span>
               </div>
               <div className="my-6">
-                <p className="num text-5xl font-bold tracking-tight text-acid md:text-6xl">
+                <p className="stat-figure text-5xl font-bold tracking-tight text-acid md:text-7xl">
                   <CountMetric target={19} decimals={0} unit="/19" start={inView} />
                 </p>
                 <div className="mt-4 flex flex-wrap gap-1.5" aria-hidden="true">
@@ -148,7 +148,9 @@ export function Stats() {
             {COMPACT_STATS.map((s) => (
               <div key={s.label} className="flex flex-col justify-between bg-soot p-5 md:p-6">
                 <div>
-                  <p className={`num text-3xl font-bold tracking-tight md:text-4xl ${s.tone}`}>
+                  <p
+                    className={`stat-figure text-3xl font-bold tracking-tight md:text-5xl ${s.tone}`}
+                  >
                     <CountMetric target={s.n} decimals={s.decimals} unit={s.unit} start={inView} />
                   </p>
                   <p className="mt-2 text-sm font-semibold text-bone">{s.label}</p>

@@ -13,13 +13,13 @@ export function Playground() {
           rel="noreferrer"
           style={{ textDecoration: 'none' }}
         >
-          打开 tsrs playground ↗
+          打开 tsrs playground
         </a>
       </p>
       <p>
         这是官方托管在 Void 上的浏览器版本，每次发布部署成功之后自动更新。它跑的就是{' '}
         <a href="#/docs/wasm">@tsrs/wasm</a> 构建，因此是<strong>单线程</strong>的，与本地原生 CLI
-        不同；也可以按 上游的 <code>playground/README.md</code> 做本地 / 静态构建，它带官方
+        不同；也可以按项目里的 <code>playground/README.md</code> 做本地 / 静态构建，它带官方
         TypeScript Playground 的页面与样式。
       </p>
 
@@ -31,7 +31,7 @@ export function Playground() {
           并兼容官方 playground 的插件。
         </li>
         <li>
-          上游为这个托管版本做了视觉源固定校验、与原生等价性的集成检查，以及本地与托管环境的生产浏览器检查。
+          项目为这个托管版本做了视觉源固定校验、与原生等价性的集成检查，以及本地与托管环境的生产浏览器检查。
         </li>
       </ul>
 
@@ -39,7 +39,7 @@ export function Playground() {
       <ul>
         <li>快速验证一个行为或一条诊断，不必装包、不必等构建。</li>
         <li>
-          报 bug 前把复现缩到最小：上游要求 issue 附最小复现、tsrs
+          报 bug 前把复现缩到最小：提交 issue 时请附最小复现、tsrs
           与参考编译器版本、运行的命令与期望 / 实际输出，playground
           里的文件树与分享链接正适合产出这样的复现。
         </li>
@@ -99,7 +99,7 @@ export function Playground() {
       </Callout>
       <Cmd text="pnpm add -D tsrs" />
       <p>
-        WASM 构建在 Node 与浏览器里的用法见 <a href="#/docs/wasm">WebAssembly</a>；也可以按上游的{' '}
+        WASM 构建在 Node 与浏览器里的用法见 <a href="#/docs/wasm">WebAssembly</a>；也可以按{' '}
         <Ext href="https://github.com/oxc-project/tsrs/blob/main/playground/README.md">
           playground/README.md
         </Ext>{' '}

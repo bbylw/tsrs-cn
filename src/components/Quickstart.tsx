@@ -23,8 +23,9 @@ const FLAGS: { code: string; desc: string; ok: boolean }[] = [
   { code: '--maxMemory 12G', desc: '内存上限（--noEmit）', ok: true },
   { code: '--lazyMembers / --noLazyMembers', desc: '惰性成员单独开关', ok: true },
   { code: 'TSRS_LAZY_DTS=1', desc: '惰性 .d.ts 解析', ok: true },
+  { code: '--showConfig', desc: '打印解析后的配置', ok: true },
+  { code: '--watch / -b --watch', desc: 'Linux、macOS、Windows 均支持', ok: true },
   { code: '--init', desc: '暂不支持 · 退出码 5', ok: false },
-  { code: '--watch（Windows）', desc: '暂不支持', ok: false },
 ];
 
 const SAMPLE = [
@@ -146,7 +147,7 @@ function SplitDemo() {
               <div className="rounded-lg border border-dashed border-seam2 bg-coal/50 px-5 py-10 text-center">
                 <p className="num text-sm font-medium text-fog">准备就绪</p>
                 <p className="mt-1.5 text-xs text-ash">
-                  点击右上角「运行 tsrs」，对比它与 TypeScript 7.1 beta 的逐行诊断结果。
+                  点击右上角「运行 tsrs」，对比它与 TypeScript 7.1 的逐行诊断结果。
                 </p>
               </div>
             )}
@@ -179,7 +180,7 @@ function SplitDemo() {
                       diff
                     </span>
                     <p className="text-sm font-semibold text-acid">
-                      空输出 · 与 TypeScript 7.1 beta 逐项相同
+                      空输出 · 与 TypeScript 7.1 逐项相同
                     </p>
                   </div>
                 )}
@@ -203,10 +204,10 @@ export function Quickstart() {
     <section id="start" tabIndex={-1} className="deferred-section relative py-16 md:py-24">
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionHead
-          tag="Quickstart"
+          tag="No. 07 — Quickstart"
           title={
             <>
-              从装上，<span className="ice-text">到跑通。</span>
+              从装上，<span className="fire-text">到跑通。</span>
             </>
           }
           lead="它是替代品，不是新工具：同一条命令、同一份 tsconfig，把可执行文件换成 tsrs。默认行为对齐 TypeScript；加 --fast 打开性能预设。编辑器里通过 LSP 接上。"
@@ -214,7 +215,7 @@ export function Quickstart() {
 
         <Reveal className="mb-6 flex flex-wrap items-center gap-3">
           <span className="num text-xs text-ash">包管理器</span>
-          <div className="seg seg-blue" role="group" aria-label="包管理器">
+          <div className="seg" role="group" aria-label="包管理器">
             {PMS.map((p) => (
               <button key={p} type="button" aria-pressed={pm === p} onClick={() => setPm(p)}>
                 {p}
@@ -232,9 +233,10 @@ export function Quickstart() {
             <h3 className="mb-3 text-lg font-semibold text-bone">先装上它</h3>
             <Cmd compact text={addCmd(pm)} />
             <p className="lead-pretty mt-4 text-sm leading-relaxed text-ash">
-              <code className="num text-molten">latest</code> 指向 7.1.0。包本身只是入口，
+              <code className="num text-molten">latest</code> 指向 7.1.1。包本身只是入口，
               二进制按平台分发：macOS arm64/x64、Linux x64/arm64（gnu 与 musl）、Windows
-              x64/arm64，共八个原生包。无原生包平台用 <b className="text-fog">@tsrs/wasm</b> 兜底。
+              x64/arm64，共八个原生包；Linux glibc 最低 2.34，旧系统可改用静态 musl
+              包。无原生包平台用 <b className="text-fog">@tsrs/wasm</b> 兜底。
             </p>
           </Reveal>
 

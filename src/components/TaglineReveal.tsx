@@ -5,7 +5,7 @@ const SEGMENTS: { text: string; accent?: boolean; br?: boolean }[] = [
   { text: '同一套 ' },
   { text: 'TypeScript 语义，' },
   { text: '零改配置直替。', br: true },
-  { text: '13,700 条编译基线与千仓验证，', accent: true },
+  { text: '14,133 条编译基线与千仓验证，', accent: true },
   { text: '把分钟级全量检查，' },
   { text: '压进毫秒与秒级响应。', accent: true },
 ];
@@ -62,13 +62,10 @@ export function TaglineReveal() {
   }, []);
 
   return (
-    <section
-      ref={ref}
-      className="deferred-section relative border-y border-seam/70 bg-soot/40 py-20 md:py-28"
-    >
-      <div className="mx-auto max-w-5xl px-5 md:px-8">
-        <p className="tag mb-6">Drop-in Promise</p>
-        <p className="max-w-[680px] text-3xl leading-[1.32] font-bold tracking-tight md:text-5xl md:leading-[1.24]">
+    <section ref={ref} className="deferred-section tagline-band relative py-20 md:py-28">
+      <div className="relative mx-auto max-w-5xl px-5 md:px-8">
+        <p className="tag mb-6">No. 02 — The Promise</p>
+        <p className="max-w-[960px] text-3xl leading-[1.34] font-bold tracking-tight md:text-[2.75rem] md:leading-[1.32]">
           {SEGMENTS.map((seg, i) => (
             <span key={seg.text}>
               <span

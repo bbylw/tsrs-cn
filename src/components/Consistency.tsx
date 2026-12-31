@@ -16,7 +16,7 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
     >
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionHead
-          tag="Conformance"
+          tag="No. 04 — Conformance"
           headingLevel={docPage ? 'h1' : 'h2'}
           title={
             <>
@@ -121,7 +121,7 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
               </div>
               <p className="lead-pretty text-sm leading-relaxed text-ash">
                 激进的 checker 分配与 lazy members 在少数依赖 checker
-                历史或推导深度的场景可能改变诊断，上游在{' '}
+                历史或推导深度的场景可能改变诊断，tsrs 在{' '}
                 <a
                   className="link-u"
                   href="https://github.com/oxc-project/tsrs/blob/main/notes/open-history-dependence.md"
@@ -134,7 +134,7 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
               </p>
             </Reveal>
             <Reveal delay={160} className="panel p-5">
-              <CardHeading className="mb-2 font-semibold text-bone">证据在仓库里</CardHeading>
+              <CardHeading className="mb-2 font-semibold text-bone">证据可逐项核对</CardHeading>
               <p className="lead-pretty text-sm leading-relaxed text-ash">
                 哪些功能已支持、哪些还有差距，写在{' '}
                 <a
@@ -146,30 +146,30 @@ export function Consistency({ docPage = false }: { docPage?: boolean }) {
                   兼容性与证据
                 </a>{' '}
                 里，每次发布都跟着改。
-                <code className="num rounded bg-coal px-1.5 py-0.5 text-[12px] text-fog">
+                <code className="num rounded-sm border border-seam bg-slab px-1.5 py-0.5 text-[12px] text-fog">
                   --init
                 </code>{' '}
-                暂不支持（退出码 5），Windows 上{' '}
-                <code className="num rounded bg-coal px-1.5 py-0.5 text-[12px] text-fog">
+                暂不支持（退出码 5）；Windows 的{' '}
+                <code className="num rounded-sm border border-seam bg-slab px-1.5 py-0.5 text-[12px] text-fog">
                   --watch
                 </code>{' '}
-                也还没有。
+                已在 7.1.1 补全，三平台均支持。
               </p>
             </Reveal>
           </div>
         </div>
 
         <Reveal className="mt-12">
-          <p className="tag mb-5">仓库里的六份证据</p>
+          <p className="tag mb-5">证据清单 — {CONFORMANCE.length} 份</p>
         </Reveal>
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-seam bg-seam sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-seam2 bg-seam2 sm:grid-cols-2 lg:grid-cols-4">
           {CONFORMANCE.map((c) => (
             <div key={c.id} className="flex flex-col justify-between bg-soot p-5 md:p-6">
               <div>
                 <p className="num mb-2 text-[11px] tracking-wider text-ash uppercase">{c.label}</p>
-                <p className="num mb-2 text-3xl font-bold text-bone">
+                <p className="stat-figure mb-2 text-4xl font-bold text-bone">
                   {c.big}
-                  <span className="ml-2 text-sm font-normal text-molten">{c.unit}</span>
+                  <span className="ml-2 font-sans text-sm font-normal text-molten">{c.unit}</span>
                 </p>
               </div>
               <p className="lead-pretty text-[13px] leading-relaxed text-ash">{c.detail}</p>

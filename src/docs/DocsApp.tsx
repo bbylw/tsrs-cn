@@ -289,15 +289,15 @@ export function DocsApp({ route }: { route: string }) {
           </nav>
           <div className="mt-2 border-t border-seam px-3 pt-4">
             <p className="num text-[11px] leading-relaxed text-ash">
-              跟随上游同步 · {SYNC_DATE}
+              内容校样 · {SYNC_DATE}
               <br />
               <a
-                className="text-tsgo hover:text-info"
+                className="link-u"
                 href="https://github.com/oxc-project/tsrs"
                 rel="noreferrer"
                 target="_blank"
               >
-                oxc-project/tsrs <span aria-hidden="true">↗</span>
+                oxc-project/tsrs
               </a>
             </p>
           </div>
@@ -340,18 +340,12 @@ export function DocsApp({ route }: { route: string }) {
                     )}
                     {page.source && (
                       <p className="num mt-4 text-xs text-ash">
-                        上游来源：
-                        <a
-                          className="text-tsgo hover:text-info"
-                          href={page.source}
-                          rel="noreferrer"
-                          target="_blank"
-                        >
+                        资料来源：
+                        <a className="link-u" href={page.source} rel="noreferrer" target="_blank">
                           {page.source.replace(
                             'https://github.com/oxc-project/tsrs/blob/main/',
                             '',
-                          )}{' '}
-                          <span aria-hidden="true">↗</span>
+                          )}
                         </a>
                         <span className="mx-2 text-seam2" aria-hidden="true">
                           ·
@@ -373,8 +367,8 @@ export function DocsApp({ route }: { route: string }) {
                       href={docHref(prev.slug)}
                       className="panel group p-4 transition-transform hover:-translate-y-0.5"
                     >
-                      <span className="num text-[11px] text-ash">
-                        <span aria-hidden="true">← </span>上一页
+                      <span className="num text-[10px] tracking-[0.14em] text-ash uppercase">
+                        Prev · 上一页
                       </span>
                       <span className="mt-1 block font-bold text-fog group-hover:text-flare">
                         {prev.title}
@@ -388,8 +382,8 @@ export function DocsApp({ route }: { route: string }) {
                       href={docHref(next.slug)}
                       className="panel group p-4 text-right transition-transform hover:-translate-y-0.5"
                     >
-                      <span className="num text-[11px] text-ash">
-                        下一页 <span aria-hidden="true">→</span>
+                      <span className="num text-[10px] tracking-[0.14em] text-ash uppercase">
+                        Next · 下一页
                       </span>
                       <span className="mt-1 block font-bold text-fog group-hover:text-flare">
                         {next.title}
@@ -406,7 +400,7 @@ export function DocsApp({ route }: { route: string }) {
                 <h1 className="mt-4 text-lg font-bold text-bone" tabIndex={-1}>
                   这一页不存在。
                 </h1>
-                <p className="mt-2 text-sm text-ash">地址可能拼错了，或者上游还没有这份文档。</p>
+                <p className="mt-2 text-sm text-ash">地址可能拼错了，或者这份文档尚未收录。</p>
                 <a className="btn-fire mt-8 inline-flex" href={docHref(PAGES[0].slug)}>
                   回到文档首页
                 </a>
