@@ -21,9 +21,11 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
 
       <H2 id="fast-checkers">自适应 checker 数量</H2>
       <p>
-        默认模式固定 4 个 checker（按文件数封顶）。fast 模式下：16 核以内每核一个，之后取 16
-        与核数一半的较大值， 上限 <strong>32</strong>；若平均每个 checker 分到的待检查文件少于 32
-        个，数量会递减，最少 4， 且永远不会超过文件数。<code>--build</code> 默认仍是每个项目 4 个；
+        默认模式固定 4 个 checker（按文件数封顶）。fast 模式下按<strong>可用核心数</strong>
+        自适应：16 核以内每核一个（1 核机器上只用 1 个；容器的 CPU 配额也算核，Linux cgroup v2
+        向上取整、v1 向下取整），之后取 16 与核数一半的较大值，上限 <strong>32</strong>；超过 4
+        个时，若平均每个 checker 分到的待检查文件少于 32 个，数量会递减，最少 4，
+        且永远不会超过文件数。<code>--build</code> 默认仍是每个项目 4 个；
         <code>--build --fast</code> 则按每 32 个待检查文件分配 1 个 checker，至少为每 8 核 1
         个（1–4），上限与普通 fast 模式相同。两种编译器最终都把数量夹在 1–256 与文件数之间。
       </p>
@@ -103,6 +105,14 @@ TSRS_FAST=1 pnpm exec tsrs -p . --fast false`}
           <code>TSRS_FREE_LEAVES=1</code> 只绕过这个数量上限，<code>TSRS_FREE_LEAVES=0</code>{' '}
           可关闭）。<strong>默认模式</strong>
           还会在符合条件的增量检查中释放干净的叶子文件（冷、热运行均可）。
+        </li>
+        <li>
+          <strong>Linux 大页堆</strong>：自 <code>7.1.2</code> 起，Linux 上的一次性 CLI 构建在 256
+          MiB 之后默认把后续 mimalloc 堆切换到 2 MiB 透明大页（短命令、小型与中型构建、
+          <code>--watch</code>、<code>--lsp</code> 与 <code>--api</code> 仍停留在 4 KiB
+          堆页）。大构建峰值内存最多增加约 6%，同时跑多个构建最多约 10%；若升级后因内存被杀，设{' '}
+          <code>TSRS_HUGE_HEAP_PAGES=0</code> 可恢复 4 KiB 堆并保留 arena THP，
+          <code>TSRS_HUGE_HEAP_PAGES=1</code> 则从一开始就启用；lint 运行默认全程使用大页。
         </li>
         <li>
           另有显式内存目标 <code>--fast --maxMemory &lt;size&gt;</code>：超过后用一个新 checker

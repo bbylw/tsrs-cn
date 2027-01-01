@@ -102,7 +102,7 @@ export function Nav({ docs = false }: { docs?: boolean }) {
             ts<span className="wordmark-rs">rs</span>
           </span>
           <span className="num hidden text-[10px] tracking-[0.08em] text-ash sm:inline">
-            v7.1.1
+            v7.1.2
           </span>
         </a>
 
@@ -281,7 +281,7 @@ export function Nav({ docs = false }: { docs?: boolean }) {
         </nav>
 
         <p className="num mt-8 border-t border-seam pt-4 text-[10px] leading-relaxed tracking-[0.06em] text-ash">
-          7.1.1 / Apache-2.0
+          7.1.2 / Apache-2.0
           <br />
           19/19 基准诊断逐项相同
         </p>

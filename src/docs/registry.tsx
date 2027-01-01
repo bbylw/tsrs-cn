@@ -12,7 +12,7 @@ import { Contributing } from './pages/Contributing';
 import { Playground } from './pages/Playground';
 import { BenchDoc, ConsistencyDoc, WatchDoc } from './pages/Evidence';
 
-export const SYNC_DATE = '2026-12-31';
+export const SYNC_DATE = '2027-01-01';
 
 const blob = (path: string) => `https://github.com/oxc-project/tsrs/blob/main/${path}`;
 
@@ -124,7 +124,7 @@ export const PAGES: DocPage[] = [
     title: '状态与发布',
     keywords: '状态 路线图 roadmap 发布 release 版本 dist-tag next latest 限制',
     lead: '发布节奏、版本号策略与已知限制，跟随官方发布说明同步。',
-    source: blob('docs/releases/7.1.1.md'),
+    source: blob('docs/releases/7.1.2.md'),
     Component: Status,
   },
   {

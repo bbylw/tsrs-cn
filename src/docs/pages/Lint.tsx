@@ -41,7 +41,7 @@ export function Lint() {
       <H2 id="lint-typecheck">--type-check 的语义</H2>
       <p>
         <code>--type-check</code> 让同一次运行顺带报告编译器类型错误。
-        <strong>当前版本（7.1.1）的语义是：只报告 Oxlint 选定用于 lint 的文件</strong>
+        <strong>当前版本（7.1.2）的语义是：只报告 Oxlint 选定用于 lint 的文件</strong>
         ，与 tsgolint 一致——README 的原话是「Oxlint 不 lint 的文件不会被类型检查，
         因此请保留一次单独的 <code>tsrs --noEmit</code> 来检查整个 tsconfig
         program」。范围历史上调整过几次：
@@ -93,7 +93,7 @@ export function Lint() {
         </p>
       </Callout>
 
-      <H2 id="lint-incremental">增量 lint（7.1.1）</H2>
+      <H2 id="lint-incremental">增量 lint（7.1.1 引入，7.1.2 提速）</H2>
       <p>
         <code>tsrs-lint headless --incremental</code>{' '}
         只对自上次运行以来发生变化、可能受影响的文件做类型检查与 lint，其余文件直接报告上次的结果；
@@ -115,7 +115,8 @@ export function Lint() {
           新增导出或删除文件会重跑导入它的文件。
         </li>
         <li>
-          修改全局声明，或影响超过项目五分之一的变更，会重跑所有文件；修改规则、规则顺序或选项时重跑这些规则覆盖的文件，
+          修改全局声明或 ambient module（<code>declare module &quot;name&quot;</code>
+          ），或影响超过项目五分之一的变更，会重跑所有文件；修改规则、规则顺序或选项时重跑这些规则覆盖的文件，
           修改 tsconfig 或换用另一个 tsrs 构建时也全量重跑。<code>--fix</code>{' '}
           会重跑有报告的文件；首次运行因要计算各模块声明而慢于普通运行。
         </li>
@@ -123,6 +124,12 @@ export function Lint() {
           带 <code>contentMappers</code> 或引用这类项目的工程始终全量 lint。
           <code>TSRS_LINT_INCREMENTAL_STATS=1</code> 会打印每个 tsconfig 实际 lint 的文件数。
           <code>--incremental</code> 需要知道自己 commit 的 tsrs 构建，否则退回全量 lint。
+        </li>
+        <li>
+          <code>7.1.2</code> 起，重叠 tsconfig 上的增量 lint 提速 3–11
+          倍并缩小缓存：只对缓存条目的反向依赖闭包保留更新签名；对根文件不少于 512 个的大
+          tsconfig，若一次请求只 lint 不到 1/64
+          的根文件，会复用已有缓存但不再新建缓存，避免为少数文件写出超大缓存（#1626）。
         </li>
       </ul>
 
@@ -157,7 +164,8 @@ OXLINT_TSGOLINT_PATH="$PWD/target/debug/tsrs-lint" oxlint --type-aware`}
         引入的 <code>.d.ts</code> 文件改用项目 <code>tsconfig</code>（避免排除 DOM 时的误报
         TS2403，#1401）。<code>7.1.0</code> 起，外部诊断 ID 改用 <code>diagnostic.source()</code>{' '}
         前缀（#1413）。<code>7.1.1</code> 在 16 核机器上把冷启动 lint 墙钟时间削减
-        5–37%，并让同一文件内的规则共享表达式类型（指令数最多再降 4%）。
+        5–37%，并让同一文件内的规则共享表达式类型（指令数最多再降 4%）。<code>7.1.2</code> 把重叠
+        tsconfig 上的 <code>--incremental</code> 提速 3–11 倍（#1626）。
       </p>
 
       <H2 id="lint-bench">基准</H2>

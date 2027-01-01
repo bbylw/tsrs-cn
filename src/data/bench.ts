@@ -482,8 +482,13 @@ export const CONFORMANCE = [
   },
 ];
 
-/** Recent releases (GitHub releases API, fetched 2026-12-31). */
+/** Recent releases (GitHub releases API, fetched 2027-01-01). */
 export const RELEASES = [
+  {
+    v: '7.1.2',
+    date: '2027-01-01',
+    note: 'tsrs 补丁发布（TypeScript 基线仍为 7.1.2）：重叠 tsconfig 上的 --incremental lint 提速 3–11 倍并裁剪缓存（#1626）；--fast 默认 checker 数改按可用核心数封顶，1 核机器只用 1 个、容器 CPU 配额计入核心数（#1633）；Linux 一次性大构建在 256 MiB 后默认把 mimalloc 堆切到 2 MiB 大页（TSRS_HUGE_HEAP_PAGES=0 可关闭，#1634）；并行预加载扩展到 helper、lib、@types 与引用项目文件（#1638），Linux arm64 改用零基址压缩指针使 ulimit -v 下少占 2–4 GiB 地址空间（#1639），CLI 构建跳过仅编辑器需要的 suggestion 检查与未使用符号跟踪（#1637），checker 直接按 mapper 列表实例化类型参数并复用单成员交叉类型属性（#1632、#1635、#1636、#1640）；watch 修复被替换的 config 与构建任务 program、symlink 缓存、引用项目 extends 配置等内存驻留，签名作业复用文件系统缓存，共享引用集只反转一次（#1609、#1611–#1615）；修复 exports/imports 前后缀重叠的包模式与畸形 tsconfig 空 files 列表（#1654、#1655，钉住的 tsgo 在这两种输入上会 panic）；WASM 的 WASI 时钟保留纳秒精度（#1610）。',
+  },
   {
     v: '7.1.1',
     date: '2026-12-31',

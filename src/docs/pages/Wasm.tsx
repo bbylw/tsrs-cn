@@ -12,7 +12,7 @@ export function Wasm() {
       </p>
       <CodeBlock
         lang="sh"
-        code={`pnpm add @tsrs/wasm@7.1.1
+        code={`pnpm add @tsrs/wasm@7.1.2
 # 或者不带 tag，从 latest 安装同一版本：
 pnpm add @tsrs/wasm`}
       />
@@ -47,6 +47,11 @@ pnpm exec tsrs-wasm --version`}
         <a href="#/docs/play">playground 页</a>可查看能力与限制）。0.9.0 引入该构建时模块大小为 9.15
         MB， gzip 2.58 MB、brotli 1.74 MB。宿主路径大于 128 MiB 时使用直接内存视图（#718）， 0.20.1
         起把宿主与 WASI 中 ≥2 GiB 的指针按无符号处理（#812）。
+      </p>
+      <p>
+        <code>7.1.2</code> 修复了 WASI 时钟的纳秒精度（<code>nowNs</code> 改用 BigInt 换算整毫秒），
+        并像 TypeScript 的 WASI 宿主一样对 CPU 时间时钟返回 <code>EINVAL</code>
+        ，而不是用单调时钟作答（#1610）。
       </p>
 
       <H2 id="wasm-limits">限制</H2>

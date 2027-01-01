@@ -24,11 +24,11 @@ export function Introduction() {
 
       <H2 id="intro-status">当前状态</H2>
       <p>
-        截至同步日期（2026-12-31），最新发布为 <code>7.1.1</code>（2026-12-31）。这是
-        <code>7.1.0</code> 之后的 tsrs 补丁发布：补齐 Windows 的 <code>--watch</code> 后端，加入增量
-        type-aware lint 与 content-mapped 文件支持，并带入一批 checker、emit 与 LSP
-        的性能优化和修复。TypeScript 兼容基线仍是 <code>7.1.2</code>，源码钉在{' '}
-        <code>microsoft/TypeScript@715a8bf8d11b</code>。
+        截至同步日期（2027-01-01），最新发布为 <code>7.1.2</code>（2027-01-01）。这是
+        <code>7.1.1</code> 之后的 tsrs 补丁发布：重叠 tsconfig 上的增量 lint 提速 3–11 倍，
+        <code>--fast</code> 的 checker 数改为按可用核心数封顶，Linux 大构建默认启用 2 MiB
+        大页堆，并带入一批 checker、并行预加载与 watch 内存修复。TypeScript 兼容基线仍是{' '}
+        <code>7.1.2</code>，源码钉在 <code>microsoft/TypeScript@715a8bf8d11b</code>。
       </p>
 
       <H2 id="intro-defaults">默认模式与 --fast</H2>

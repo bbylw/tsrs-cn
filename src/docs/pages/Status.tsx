@@ -5,7 +5,7 @@ export function Status() {
     <>
       <H2 id="status-now">当前状态</H2>
       <p>
-        最新发布是 <strong>7.1.1</strong>（2026-12-31），为 <code>7.1.0</code> 之后的 tsrs
+        最新发布是 <strong>7.1.2</strong>（2027-01-01），为 <code>7.1.1</code> 之后的 tsrs
         补丁发布，TypeScript 兼容基线仍为 <code>7.1.2</code>。npm 的 <code>latest</code> 标签自{' '}
         <strong>7.1.0-beta.tsrs3</strong>（2026-11-18）起直接指向 TypeScript 对齐版本， 取代{' '}
         <code>0.25.0-ts7.1.0-beta</code> 成为默认安装；更早的 tsrs1 只到达 crates.io，tsrs2 是首个
@@ -15,7 +15,7 @@ export function Status() {
       <DocTable
         head={['npm 标签', '当前指向', '说明']}
         rows={[
-          ['latest', '7.1.1', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
+          ['latest', '7.1.2', 'TypeScript 对齐版本，裸装默认得到；tsrs3 起直接发布到这里'],
           ['next', '不再发布', '旧通道，主包最后指向 7.1.0-beta.tsrs2，tsrs3 起不再维护'],
         ]}
       />
@@ -23,7 +23,7 @@ export function Status() {
         <p>
           <code>ci(release): publish npm packages to latest (#1014)</code> 于 2026-11-17
           落地，随后发布的 tsrs3 直接进入 <code>latest</code>
-          ，tsrs4–tsrs9、7.1.0-rc.1–rc.5、7.1.0 与 7.1.1 跟进。需要确定版本时仍建议写精确
+          ，tsrs4–tsrs9、7.1.0-rc.1–rc.5、7.1.0、7.1.1 与 7.1.2 跟进。需要确定版本时仍建议写精确
           版本号，不要把标签走向写进脚本或文档断言里。
         </p>
       </Callout>
@@ -50,7 +50,8 @@ export function Status() {
           ['tsrs 修复', '7.1.1-rc', '7.1.0-rc.2'],
           ['TypeScript 7.1 稳定版', '7.1.2', '7.1.0'],
           ['tsrs 修复', '7.1.2', '7.1.1'],
-          ['跟进 TypeScript 补丁', '7.1.3', '7.1.2'],
+          ['tsrs 修复', '7.1.2', '7.1.2'],
+          ['跟进 TypeScript 补丁', '7.1.3', '7.1.3'],
           ['TypeScript 7.2 beta', '7.2.0-beta', '7.2.0-beta.1'],
           ['TypeScript 7.2 RC', '7.2.1-rc', '7.2.0-rc.1'],
           ['TypeScript 7.2 稳定版', '7.2.2', '7.2.0'],
@@ -172,6 +173,11 @@ export function Status() {
             '2026-12-31',
             'tsrs 补丁发布：新增 tsrs-lint headless --incremental 增量 lint（#1591）、content-mapped 文件 lint 与 Ignore 范围处理（#1257、#1259）；移植 Windows 的 --watch / -b --watch 后端（#1584）；noEmitOnError 下并行 emit 让冷构建最多省 38% 时间（#1586），--noCheck JS emit 快 34%（#1592），paths 查找缓存让 mui-docs 声明 emit 快 24%（#1583），LSP Find Implementations 最多快 13 倍（#1573）且每请求只建一次 import map（#1571）；Linux arm64 支持 ARMv8.0（#1460），musl 构建启用 PGO+BOLT 使 Alpine 检查快 13–16%（#1545）；glibc 要求下调至 2.34（#1499），Node.js 钉到 26.15.1；lint 规则同步 tsgolint 7.1.2000 并修复一批 checker、scanner、emit、watch 与 LSP 边界问题',
           ],
+          [
+            '7.1.2',
+            '2027-01-01',
+            'tsrs 补丁发布（TypeScript 基线仍为 7.1.2）：重叠 tsconfig 上的 --incremental lint 提速 3–11 倍并裁剪缓存（#1626）；--fast 默认 checker 数改按可用核心数封顶，1 核机器只用 1 个、容器 CPU 配额计入核心数（#1633）；Linux 一次性大构建在 256 MiB 后默认把 mimalloc 堆切到 2 MiB 大页（TSRS_HUGE_HEAP_PAGES=0 可关闭，#1634）；并行预加载扩展到 helper、lib、@types 与引用项目文件（#1638），Linux arm64 改用零基址压缩指针使 ulimit -v 下少占 2–4 GiB 地址空间（#1639），CLI 构建跳过仅编辑器需要的 suggestion 检查与未使用符号跟踪（#1637），checker 直接按 mapper 列表实例化类型参数并复用单成员交叉类型属性（#1632、#1635、#1636、#1640）；watch 修复被替换的 config 与构建任务 program、symlink 缓存、引用项目 extends 配置等内存驻留，签名作业复用文件系统缓存，共享引用集只反转一次（#1609、#1611–#1615）；修复 exports/imports 前后缀重叠的包模式与畸形 tsconfig 空 files 列表（#1654、#1655，钉住的 tsgo 在这两种输入上会 panic）；WASM 的 WASI 时钟保留纳秒精度（#1610）',
+          ],
         ]}
       />
 
@@ -235,7 +241,7 @@ export function Status() {
         完整发布说明按版本收录在{' '}
         <Ext href="https://github.com/oxc-project/tsrs/tree/main/docs/releases">docs/releases</Ext>
         （最新为{' '}
-        <Ext href="https://github.com/oxc-project/tsrs/blob/main/docs/releases/7.1.1.md">7.1.1</Ext>
+        <Ext href="https://github.com/oxc-project/tsrs/blob/main/docs/releases/7.1.2.md">7.1.2</Ext>
         ），<a href="#/docs/install">安装</a> 页给出各版本的安装命令。
       </p>
     </>

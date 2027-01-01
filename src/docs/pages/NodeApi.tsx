@@ -10,7 +10,7 @@ export function NodeApi() {
         客户端代码来自 TypeScript 7 的 <code>packages/typescript</code>，按相同的子路径导出，
         编译器与 SDK 都跟随 <code>715a8bf8d11b</code>（TypeScript 7.1.2）。
       </p>
-      <Cmd text="pnpm add -D tsrs@7.1.1" />
+      <Cmd text="pnpm add -D tsrs@7.1.2" />
       <p>
         <code>require("tsrs")</code> 导出 <code>version</code>、<code>typescriptVersion</code> 和{' '}
         <code>typescriptCommit</code>。

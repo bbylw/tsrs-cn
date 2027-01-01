@@ -69,7 +69,7 @@ export function Story() {
               <div className="flex items-center gap-2.5">
                 <i className="status-led green" aria-hidden="true" />
                 <span className="num text-[11px] tracking-[0.12em] text-fog uppercase">
-                  Port map / TSRS 7.1.1
+                  Port map / TSRS 7.1.2
                 </span>
               </div>
               <span className="chip">Rust workspace</span>

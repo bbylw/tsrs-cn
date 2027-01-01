@@ -113,8 +113,8 @@ export function Foot() {
 
           <div>
             <p className="num mb-3 text-[11px] tracking-wider text-ash uppercase">版本与构建</p>
-            <p className="num text-[13px] leading-relaxed text-fog">7.1.1</p>
-            <p className="num mt-1 text-xs leading-relaxed text-ash">2026-12-31 发布</p>
+            <p className="num text-[13px] leading-relaxed text-fog">7.1.2</p>
+            <p className="num mt-1 text-xs leading-relaxed text-ash">2027-01-01 发布</p>
             <p className="num mt-3 text-xs leading-relaxed text-ash">
               由 Vite+ 构建 · 类型检查由 tsrs 完成
             </p>

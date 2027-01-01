@@ -15,10 +15,10 @@ export function Hero() {
         <div className="hero-status stage-in flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 font-mono text-[10px] tracking-[0.12em] text-ash uppercase">
           <span className="flex items-center gap-2 text-ember">
             <i className="status-led" aria-hidden="true" />
-            TSRS 7.1.1 / Release
+            TSRS 7.1.2 / Release
           </span>
           <span className="hidden md:inline">Rust Engine for TypeScript 7</span>
-          <span>2026-12-31 / Apache-2.0</span>
+          <span>2027-01-01 / Apache-2.0</span>
         </div>
       </div>
 
@@ -41,7 +41,7 @@ export function Hero() {
             className="lead-pretty stage-in mt-6 max-w-[56ch] text-base leading-[1.8] text-fog md:text-[17px]"
             style={{ '--sd': '140ms' } as CSSProperties}
           >
-            tsrs 7.1.1 是 TypeScript 7 编译器与语言服务器的 Rust
+            tsrs 7.1.2 是 TypeScript 7 编译器与语言服务器的 Rust
             直替。默认模式与官方行为逐项对齐；开启{' '}
             <code className="num nw border border-seam bg-slab px-1.5 py-0.5 text-sm text-bone">
               --fast
@@ -76,7 +76,7 @@ export function Hero() {
             className="stage-in num mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] tracking-[0.03em] text-ash sm:text-[11px]"
             style={{ '--sd': '380ms' } as CSSProperties}
           >
-            <span>7.1.1</span>
+            <span>7.1.2</span>
             <span className="text-seam2" aria-hidden="true">
               /
             </span>

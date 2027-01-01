@@ -5,11 +5,11 @@ export function Cli() {
     <>
       <H2 id="cli-basic">基本用法</H2>
       <p>
-        安装 7.1.1 后，用它取代 <code>tsc</code>：
+        安装 7.1.2 后，用它取代 <code>tsc</code>：
       </p>
       <CodeBlock
         lang="sh"
-        code={`pnpm add -D tsrs@7.1.1
+        code={`pnpm add -D tsrs@7.1.2
 pnpm exec tsrs -p path/to/project           # 编译
 pnpm exec tsrs -p path/to/project --noEmit  # 只做类型检查
 pnpm exec tsrs -p path/to/project --fast    # 启用 tsrs 的性能模式
@@ -58,11 +58,15 @@ pnpm exec tsrs --version`}
         <code>--watch</code> 在首次输出就绪行后的保存只触发一次重建，watch 模式下的 checker
         区域也会复用已释放的内存块。<code>7.1.1</code>{' '}
         还修复了被移动或删除文件的等待、真实路径与项目路径不同时看不到新文件等问题。
+        <code>7.1.2</code> 继续修复 watch 会话的内存驻留：被替换的 <code>tsconfig</code>{' '}
+        与构建任务的 program、完整构建的 symlink 缓存都会释放，引用项目缓存的 <code>extends</code>{' '}
+        配置保持存活，签名作业复用构建的文件系统缓存，共享引用集只反转一次，
+        <code>TSRS_MEM_SPLIT</code> 在 watch 会话中跳过分配器遍历。
       </p>
 
       <H2 id="cli-fast-table">性能选项：默认 vs fast 预设</H2>
       <p>
-        7.1.1 的默认值就是被钉住的 TypeScript 的四 checker、文件分配与 checker
+        7.1.2 的默认值就是被钉住的 TypeScript 的四 checker、文件分配与 checker
         历史，类型成员沿用参考布局按需实例化； 保持行为不变的内部优化（控制流记忆化、union-front 与
         inference-walk 缓存、保持计数的 exact <code>keyof</code> 缓存、并行解析，以及符合条件的
         <code>--noEmit</code> 叶子文件释放）在两种模式下都启用。
@@ -75,7 +79,7 @@ pnpm exec tsrs --version`}
           [
             'Checker 数量',
             '4，按文件数封顶',
-            '随 CPU 与项目规模自适应，最多 32；--build 为每个项目每 32 个受检文件分配 1 个 checker，至少每 8 核 1 个（1–4）',
+            '随可用核心数与项目规模自适应，最多 32（1 核机器 1 个；容器的 CPU 配额计入核心数）；超过 4 个后要求每个 checker 至少 32 个待检查文件；--build 为每个项目每 32 个受检文件分配 1 个 checker，至少每 8 核 1 个（1–4）',
           ],
           ['--build builder 数量', '4', '核心数（上限 8）与四分之一核心数中较大者，范围 4–16'],
           [
@@ -150,6 +154,14 @@ pnpm exec tsrs --version`}
           改动 checker 历史或惰性成员设置会拒绝不兼容的 <code>.tsbuildinfo</code>{' '}
           缓存，因此开关预设后，下一次增量编译或 构建可能需要一次全新检查。
         </li>
+        <li>
+          Linux 上的一次性 CLI 构建自 <code>7.1.2</code> 起在 256 MiB 之后默认把后续 mimalloc
+          堆切换到 2 MiB 透明大页（短命令、小型与中型构建、<code>--watch</code>、<code>--lsp</code>{' '}
+          与 <code>--api</code> 仍停留在 4 KiB 堆页）：大构建峰值内存最多增加约
+          6%，同时跑多个构建最多约 10%；若升级后因内存被杀，设 <code>TSRS_HUGE_HEAP_PAGES=0</code>{' '}
+          可恢复 4 KiB 堆（保留 arena THP），<code>TSRS_HUGE_HEAP_PAGES=1</code>{' '}
+          则从一开始就启用大页堆。
+        </li>
       </ul>
 
       <H2 id="cli-precedence">优先级与作用域</H2>
@@ -190,11 +202,12 @@ pnpm exec tsrs -p . --fast --noLazyMembers      # fast 预设 + eager 类型成�
       <H2 id="cli-controls">单项控制</H2>
       <ul>
         <li>
-          <code>--checkers N</code>：checker 线程数（默认 4）。fast 模式下 16 核以内每核一个，之后取
-          16 与核数一半的较大值， 上限 32；平均每个 checker 少于 32 个待检查文件时递减，最少
-          4，且从不超过文件数。<code>--build</code> 默认每项目 4 个；<code>--build --fast</code>{' '}
-          按每 32 个待检查文件分配 1 个 checker，至少为每 8 核 1 个（1–4），上限与普通 fast
-          模式相同。
+          <code>--checkers N</code>：checker 线程数（默认 4）。fast 模式下按可用核心数：16
+          核以内每核一个（1 核机器上为 1 个；容器的 CPU 配额也算核，Linux cgroup v2 向上取整、v1
+          向下取整），之后取 16 与核数一半的较大值，上限 32；超过 4 个时，若平均每个 checker 少于 32
+          个待检查文件则递减，最少 4，且从不超过文件数。<code>--build</code> 默认每项目 4 个；
+          <code>--build --fast</code> 按每 32 个待检查文件分配 1 个 checker，至少为每 8 核 1
+          个（1–4），上限与普通 fast 模式相同。
         </li>
         <li>
           <code>--singleThreaded</code>：单线程运行，避免在多个 checker 间复制状态。
