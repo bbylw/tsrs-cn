@@ -1,5 +1,6 @@
 overrides:
   vite@*: 'catalog:'
+  tsrs: 7.1.2
 
 publicHoistPattern:
   - '*eslint*'
@@ -20,15 +21,15 @@ minimumReleaseAgeExclude:
   - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.12.0'
   - '@voidzero-dev/vite-plus-win32-x64-msvc@1.12.0'
   - vite-plus@1.12.0
-  - '@tsrs/darwin-arm64@7.1.1'
-  - '@tsrs/darwin-x64@7.1.1'
-  - '@tsrs/linux-arm64-gnu@7.1.1'
-  - '@tsrs/linux-arm64-musl@7.1.1'
-  - '@tsrs/linux-x64-gnu@7.1.1'
-  - '@tsrs/linux-x64-musl@7.1.1'
-  - '@tsrs/win32-arm64@7.1.1'
-  - '@tsrs/win32-x64@7.1.1'
-  - tsrs@7.1.1
+  - '@tsrs/darwin-arm64@7.1.2'
+  - '@tsrs/darwin-x64@7.1.2'
+  - '@tsrs/linux-arm64-gnu@7.1.2'
+  - '@tsrs/linux-arm64-musl@7.1.2'
+  - '@tsrs/linux-x64-gnu@7.1.2'
+  - '@tsrs/linux-x64-musl@7.1.2'
+  - '@tsrs/win32-arm64@7.1.2'
+  - '@tsrs/win32-x64@7.1.2'
+  - tsrs@7.1.2
   - '@typescript/typescript-aix-ppc64@7.1.2'
   - '@typescript/typescript-android-arm64@7.1.2'
   - '@typescript/typescript-darwin-arm64@7.1.2'
